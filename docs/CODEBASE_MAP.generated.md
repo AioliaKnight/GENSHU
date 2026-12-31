@@ -31,9 +31,9 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 
 | File | Lines |
 | :--- | ---: |
-| `scripts/tests/01-classic-engines.mjs` | 3846 |
+| `scripts/tests/01-classic-engines.mjs` | 3932 |
 | `src/app/globals.css` | 3961 |
-| `src/components/home/CompanionDockCard.tsx` | 1956 |
+| `src/components/home/CompanionDockCard.tsx` | 1954 |
 | `src/components/onboarding/RitualOnboardingClient.tsx` | 1549 |
 | `src/components/panels/BaziPanel.tsx` | 1645 |
 | `src/components/panels/BindruneStudio.tsx` | 1697 |
@@ -84,8 +84,8 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/astroTarotBridgeEngine.ts` | 824 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/astro/AstroTarotBridgeSection.tsx`, `src/components/panels/astro/NatalAstrolabeWheelSvg.tsx`, `src/components/panels/NatalChartPanel.tsx` | `src/components/panels/astro/AstroTarotBridgeSection.tsx`, `src/components/panels/astro/NatalAstrolabeWheelSvg.tsx`, `src/components/panels/NatalChartPanel.tsx`, `src/components/panels/tarot/TarotAstroResonanceTab.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/baziBenchmarkDomainEngine.ts` | 575 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx`, `src/lib/engines/aiChartExportEngine.ts` | `src/components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/baziClassicalMechanismEngine.ts` | 272 | — | 3 | `src/components/panels/BaziPanel.tsx`, `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/index.ts` | `src/components/panels/BaziPanel.tsx` | — |
-| `src/lib/engines/baziClassicsAndRules.ts` | 552 | — | 3 | `src/lib/engines/baziEngine.ts`, `src/lib/engines/baziLuckDrilldownEngine.ts`, `src/lib/engines/baziPatternStateEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
-| `src/lib/engines/baziEngine.ts` | 1293 | — | 15 | `scripts/benchmark-baziqa.mjs`, `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs` | `src/components/panels/NamingStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
+| `src/lib/engines/baziClassicsAndRules.ts` | 617 | — | 3 | `src/lib/engines/baziEngine.ts`, `src/lib/engines/baziLuckDrilldownEngine.ts`, `src/lib/engines/baziPatternStateEngine.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/engines/baziEngine.ts` | 1285 | — | 15 | `scripts/benchmark-baziqa.mjs`, `scripts/benchmark-copy-diversity.mjs`, `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs` | `src/components/panels/NamingStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/baziFiveSchoolReasoningEngine.ts` | 529 | — | 5 | `src/components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx`, `src/components/panels/bazi/BaziFiveSchoolAuditCard.tsx`, `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/baziBenchmarkDomainEngine.ts` | `src/components/panels/bazi/BaziBenchmarkDomainLedgerCard.tsx`, `src/components/panels/bazi/BaziFiveSchoolAuditCard.tsx` | — |
 | `src/lib/engines/baziInteractionsEngine.ts` | 877 | — | 13 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs`, `src/components/panels/bazi/BaziInteractionsCard.tsx`, `src/components/panels/bazi/BaziTenGodAndFacetsSection.tsx` | `src/components/panels/bazi/BaziInteractionsCard.tsx`, `src/components/panels/bazi/BaziTenGodAndFacetsSection.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/baziLuckDrilldownEngine.ts` | 944 | — | 7 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`, `src/components/panels/bazi/BaziYongShenTreeCard.tsx`, `src/components/panels/BaziPanel.tsx` | `src/components/panels/bazi/BaziLuckDrilldownCard.tsx`, `src/components/panels/bazi/BaziYongShenTreeCard.tsx`, `src/components/panels/BaziPanel.tsx` | `scripts/tests/01-classic-engines.mjs` |
@@ -94,7 +94,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/baziRealLifeCalibrationEngine.ts` | 906 | — | 3 | `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/index.ts`, `src/lib/engines/overallSynthesisEngine.ts` | — | — |
 | `src/lib/engines/baziReverseAndRectifyEngine.ts` | 449 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/app/api/mcp-export/route.ts`, `src/components/panels/bazi/BaziReverseAndRectifyCard.tsx` | `src/app/api/mcp-export/route.ts`, `src/components/panels/bazi/BaziReverseAndRectifyCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/baziReverseLookupEngine.ts` | 186 | — | 1 | `src/lib/mcp/manifest.ts` | — | — |
-| `src/lib/engines/baziShenShaEngine.ts` | 705 | — | 3 | `src/lib/engines/baziClassicsAndRules.ts`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/index.ts` | — | `scripts/tests/04-editorial-guards.mjs` |
+| `src/lib/engines/baziShenShaEngine.ts` | 715 | — | 4 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/baziClassicsAndRules.ts`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/index.ts` | — | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/baziSiheEngine.ts` | 349 | — | 5 | `src/components/panels/bazi/BaziSiheAuditCard.tsx`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/baziFiveSchoolReasoningEngine.ts`, `src/lib/engines/index.ts` | `src/components/panels/bazi/BaziSiheAuditCard.tsx` | — |
 | `src/lib/engines/bindruneEngine.ts` | 1401 | — | 6 | `scripts/tests/04-editorial-guards.mjs`, `src/components/panels/BindruneStudio.tsx`, `src/components/panels/CrystalBraceletStudio.tsx`, `src/lib/engines/crystalBraceletEngine.ts` | `src/components/panels/BindruneStudio.tsx`, `src/components/panels/CrystalBraceletStudio.tsx` | `scripts/tests/04-editorial-guards.mjs` |
 | `src/lib/engines/bindruneTransliterator.ts` | 123 | — | 1 | `src/lib/engines/bindruneEngine.ts` | — | — |
@@ -116,7 +116,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `src/lib/engines/forecastAuditLedger.ts` | 2 | shim | 1 | `scripts/tests/02-living-chart.mjs` | — | `scripts/tests/02-living-chart.mjs` |
 | `src/lib/engines/hecanCounterEvidenceEngine.ts` | 335 | — | 2 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/HecanCounterEvidenceCard.tsx` | `src/components/panels/HecanCounterEvidenceCard.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/heluoLishuEngine.ts` | 675 | — | 5 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/iching/HeluoLishuStudioTab.tsx`, `src/lib/engines/aiChartExportEngine.ts`, `src/lib/engines/baziMultiYearEventEngine.ts` | `src/components/panels/iching/HeluoLishuStudioTab.tsx` | `scripts/tests/01-classic-engines.mjs` |
-| `src/lib/engines/historicalDstAndDaYunEngine.ts` | 197 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/hecanCounterEvidenceEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
+| `src/lib/engines/historicalDstAndDaYunEngine.ts` | 233 | — | 3 | `scripts/tests/01-classic-engines.mjs`, `src/lib/engines/baziEngine.ts`, `src/lib/engines/hecanCounterEvidenceEngine.ts` | — | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/humanDesignEngine.ts` | 919 | — | 9 | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs`, `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/components/panels/hd/HumanDesignCircuitAndSensitivityCard.tsx` | `src/components/panels/compat/VedicAndHdCompatSection.tsx`, `src/components/panels/hd/HumanDesignCircuitAndSensitivityCard.tsx`, `src/components/panels/hd/HumanDesignTransitCard.tsx` | `scripts/tests/01-classic-engines.mjs`, `scripts/tests/05-golden-and-fuzz.mjs` |
 | `src/lib/engines/ichingStructureEngine.ts` | 276 | — | 6 | `scripts/tests/01-classic-engines.mjs`, `src/components/panels/iching/IchingHexagramDossier.tsx`, `src/components/panels/iching/IchingHexagramMatrix.tsx`, `src/components/panels/iching/IchingReadingModals.tsx` | `src/components/panels/iching/IchingHexagramDossier.tsx`, `src/components/panels/iching/IchingHexagramMatrix.tsx`, `src/components/panels/iching/IchingReadingModals.tsx`, `src/components/panels/IchingBaguaStudioPage.tsx` | `scripts/tests/01-classic-engines.mjs` |
 | `src/lib/engines/idiographicDynamicsEngine.ts` | 2 | shim | 2 | `scripts/tests/02-living-chart.mjs`, `src/components/panels/ActiveInferenceCompassCard.tsx` | `src/components/panels/ActiveInferenceCompassCard.tsx` | `scripts/tests/02-living-chart.mjs` |
@@ -449,10 +449,10 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | `scripts/sync-docs.mjs` | 290 | — | 0 | — | — | — |
 | `scripts/sync-knowledge-db.mjs` | 988 | — | 0 | — | — | — |
 | `scripts/test-engines.mjs` | 128 | — | 0 | — | — | — |
-| `scripts/tests/01-classic-engines.mjs` | 3846 | >1500L | 0 | — | — | — |
+| `scripts/tests/01-classic-engines.mjs` | 3932 | >1500L | 0 | — | — | — |
 | `scripts/tests/02-living-chart.mjs` | 1215 | — | 0 | — | — | — |
 | `scripts/tests/03-api-and-routes.mjs` | 756 | — | 0 | — | — | — |
-| `scripts/tests/04-editorial-guards.mjs` | 1164 | — | 0 | — | — | — |
+| `scripts/tests/04-editorial-guards.mjs` | 1122 | — | 0 | — | — | — |
 | `scripts/tests/05-golden-and-fuzz.mjs` | 489 | — | 0 | — | — | — |
 | `scripts/tests/06-story-parser.mjs` | 107 | — | 1 | `scripts/tests/03-api-and-routes.mjs` | — | `scripts/tests/03-api-and-routes.mjs` |
 | `scripts/verify.mjs` | 31 | — | 0 | — | — | `scripts/tests/03-api-and-routes.mjs`, `scripts/tests/04-editorial-guards.mjs` |

@@ -143,7 +143,7 @@ export function auditPatternIntegrity(
   strengthScore: number,
   xiYong: ElementName[]
 ): PatternAuditResult {
-  const visibleTG = [pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod];
+  const visibleTG = pillars.filter((_, i) => i !== 2).map((p) => p.tenGod);
   const allTG = [
     ...visibleTG,
     ...pillars.flatMap((p) => p.hiddenStems.slice(0, 1).map((h) => h.tenGod)),
@@ -309,7 +309,7 @@ export function detectClassicalCombinations(
   shenShaNames: string[]
 ): ClassicalComboItem[] {
   const combos: ClassicalComboItem[] = [];
-  const visTG = [pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod];
+  const visTG = pillars.filter((_, i) => i !== 2).map((p) => p.tenGod);
   const mainHiddenTG = pillars.map((p) => p.hiddenStems[0]?.tenGod || "");
   const allTG = [...visTG, ...mainHiddenTG];
 

@@ -442,7 +442,16 @@ export function detectStemAndBranchInteractions(pillars: PillarDetail[]): {
       }
     }
   }
-  return { notes: Array.from(new Set(notes)).slice(0, 6), elementBoosts };
+  const uniqueNotes = Array.from(new Set(notes));
+  const interactionPriority = (n: string): number => {
+    if (/三會|三合|三刑|相沖|爭合|妒合/.test(n)) return 1;
+    if (/無禮之刑|自刑|六合/.test(n)) return 2;
+    return 3;
+  };
+  const prioritized = uniqueNotes
+    .sort((a, b) => interactionPriority(a) - interactionPriority(b))
+    .slice(0, 10);
+  return { notes: prioritized, elementBoosts };
 }
 
 export function normalizePctTo100<K extends string>(
@@ -492,8 +501,9 @@ export function buildAdjacentHourAudit(params: {
   timeZhi: string;
   totalOffsetMin: number;
   isUnknownTime?: boolean;
+  baziSect?: 1 | 2;
 }) {
-  const { year, month, day, hour, minute, dayGan, dayZhi, timeZhi, totalOffsetMin, isUnknownTime } = params;
+  const { year, month, day, hour, minute, dayGan, dayZhi, timeZhi, totalOffsetMin, isUnknownTime, baziSect = 1 } = params;
   const baseMs = Date.UTC(year, month - 1, day, hour, minute, 0);
   const calcOffset = (deltaHours: number, label: string) => {
     const d = new Date(baseMs + deltaHours * 3600 * 1000);
@@ -506,7 +516,7 @@ export function buildAdjacentHourAudit(params: {
       0
     );
     const eObj = sObj.getLunar().getEightChar();
-    eObj.setSect(1);
+    eObj.setSect(baziSect === 2 ? 2 : 1);
     const dGan = eObj.getDayGan();
     const dZhi = eObj.getDayZhi();
     const tGan = eObj.getTimeGan();
@@ -549,4 +559,59 @@ export function buildAdjacentHourAudit(params: {
     },
     next,
   };
+}
+
+/**
+ * Symmetric 2-XiYong / 2-JiShen / 1-Neutral (閒神) selector respecting 從格 / 專旺 / 扶抑 × 調候.
+ * Keeps strong and weak charts on the exact same annual/DaYun scoring baseline.
+ */
+export function resolveSymmetricXiYongJiShen(params: {
+  monthZhi: string;
+  dmEl: ElementName;
+  resourceEl: ElementName;
+  outputEl: ElementName;
+  wealthEl: ElementName;
+  powerEl: ElementName;
+  patternKind: string;
+  isStrong: boolean;
+  weights: Record<ElementName, number>;
+  totalW: number;
+}): { xiYong: ElementName[]; jiShen: ElementName[] } {
+  const { monthZhi, dmEl, resourceEl, outputEl, wealthEl, powerEl, patternKind, isStrong, weights, totalW } = params;
+  const seasonUrgencyBonus = (el: ElementName): number => {
+    if ("亥子丑".includes(monthZhi)) return el === "火" ? 3.5 : el === "木" ? 1.2 : el === "水" ? -1.5 : 0;
+    if ("巳午未".includes(monthZhi)) return el === "水" ? 3.5 : el === "金" ? 1.2 : el === "火" ? -1.5 : 0;
+    if ("寅卯辰".includes(monthZhi)) return el === "火" ? 1.0 : el === "金" ? 0.6 : 0;
+    if ("申酉戌".includes(monthZhi)) return el === "火" ? 1.0 : el === "水" ? 0.6 : 0;
+    return 0;
+  };
+  if (patternKind === "真從" || patternKind === "假從") {
+    const dominantNonSupport = ([outputEl, wealthEl, powerEl] as ElementName[]).sort(
+      (a, b) => weights[b] - weights[a]
+    );
+    return { xiYong: dominantNonSupport.slice(0, 2), jiShen: [resourceEl, dmEl] };
+  }
+  if (patternKind === "專旺") {
+    return { xiYong: [dmEl, outputEl], jiShen: [powerEl, resourceEl] };
+  }
+  if (isStrong) {
+    const baseOrder: ElementName[] = [outputEl, wealthEl, powerEl];
+    const ranked = [...baseOrder].sort((a, b) => {
+      const diff = (seasonUrgencyBonus(b) - (weights[b] / totalW) * 4) - (seasonUrgencyBonus(a) - (weights[a] / totalW) * 4);
+      return Math.abs(diff) > 0.15 ? diff : baseOrder.indexOf(a) - baseOrder.indexOf(b);
+    });
+    return { xiYong: ranked.slice(0, 2), jiShen: [dmEl, resourceEl] };
+  }
+  const baseWeak: ElementName[] = [resourceEl, dmEl];
+  const xiYong = [...baseWeak].sort((a, b) => {
+    const scoreA = seasonUrgencyBonus(a) + (a === resourceEl ? 0.35 : 0) - (weights[a] / totalW) * 2;
+    const scoreB = seasonUrgencyBonus(b) + (b === resourceEl ? 0.35 : 0) - (weights[b] / totalW) * 2;
+    return Math.abs(scoreB - scoreA) > 0.15 ? scoreB - scoreA : baseWeak.indexOf(a) - baseWeak.indexOf(b);
+  });
+  const baseWeakJi: ElementName[] = [powerEl, wealthEl, outputEl];
+  const rankedWeakJi = [...baseWeakJi].sort((a, b) => {
+    const diff = ((weights[b] / totalW) * 4 - seasonUrgencyBonus(b)) - ((weights[a] / totalW) * 4 - seasonUrgencyBonus(a));
+    return Math.abs(diff) > 0.15 ? diff : baseWeakJi.indexOf(a) - baseWeakJi.indexOf(b);
+  });
+  return { xiYong, jiShen: rankedWeakJi.slice(0, 2) };
 }

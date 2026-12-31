@@ -148,7 +148,7 @@ export const BEIDOU_SEVEN_STARS: BeiDouStarProfile[] = [
     palaceName: "天權宮",
     branches: ["卯", "酉"],
     archetype: "文采審美・策劃感通・優雅影響力",
-    cultivationTip: "天生富美感、策劃力與表達天賦，宜透過文字、內容、設計或教學建立個人品牌，切忌情緒內耗。",
+    cultivationTip: "天生富美感、策劃力與表達天賦，宜透過文字、內容、設計或教學建立個人品牌，切忌情緒消耗。",
   },
   {
     starName: "廉貞星君",
@@ -371,7 +371,8 @@ export function calculateBoneWeight(
   lunarMonth: number,
   lunarDay: number,
   hourBranch: string,
-  gender: "male" | "female" = "male"
+  gender: "male" | "female" = "male",
+  unknownTime = false
 ): BoneWeightResult {
   const isLeap = lunarMonth < 0;
   const rawMonth = Math.min(12, Math.max(1, Math.abs(lunarMonth)));
@@ -383,17 +384,20 @@ export function calculateBoneWeight(
     ? absDay > 15
       ? `生於閏${LUNAR_MONTH_CN[rawMonth - 1]}下半月（${absDay}日），依古法「上半月歸本月、下半月進下月」按${LUNAR_MONTH_CN[effectiveMonth - 1]}計重。`
       : `生於閏${LUNAR_MONTH_CN[rawMonth - 1]}上半月（${absDay}日），依古法「上半月歸本月、下半月進下月」按${LUNAR_MONTH_CN[rawMonth - 1]}計重。`
+    : unknownTime
+    ? "出生時辰未定，時骨重暫不計入（前三柱小計參考），補填時辰後自動顯示完整骨重。"
     : undefined;
 
   const yw = BONE_YEAR_WEIGHT[lunarYearGanZhi] ?? 8;
   const mw = BONE_MONTH_WEIGHT[effectiveMonth] ?? 9;
   const dw = BONE_DAY_WEIGHT[absDay] ?? 10;
-  const hw = BONE_HOUR_WEIGHT[hourBranch] ?? 8;
+  const hw = unknownTime ? 0 : BONE_HOUR_WEIGHT[hourBranch] ?? 8;
 
-  const total = Math.min(72, Math.max(21, yw + mw + dw + hw));
-  const label = formatTenthsText(total);
-  const maleEntry = YUAN_TIANGANG_BONE_DB[total] || YUAN_TIANGANG_BONE_DB[41];
-  const femaleEntry = YUAN_TIANGANG_FEMALE_BONE_DB[total] || YUAN_TIANGANG_FEMALE_BONE_DB[41];
+  const total = unknownTime ? yw + mw + dw : Math.min(72, Math.max(21, yw + mw + dw + hw));
+  const lookupKey = Math.min(72, Math.max(21, total));
+  const label = unknownTime ? `${formatTenthsText(total)}（未含時）` : formatTenthsText(total);
+  const maleEntry = YUAN_TIANGANG_BONE_DB[lookupKey] || YUAN_TIANGANG_BONE_DB[41];
+  const femaleEntry = YUAN_TIANGANG_FEMALE_BONE_DB[lookupKey] || YUAN_TIANGANG_FEMALE_BONE_DB[41];
   const primary = gender === "female" ? femaleEntry : maleEntry;
   const alt = gender === "female" ? maleEntry : femaleEntry;
 
@@ -418,9 +422,9 @@ export function calculateBoneWeight(
     },
     {
       pillar: "時骨重",
-      sourceLabel: `${hourBranch}時`,
+      sourceLabel: unknownTime ? "時辰未定" : `${hourBranch}時`,
       weightTenths: hw,
-      weightText: formatTenthsText(hw),
+      weightText: unknownTime ? "待補" : formatTenthsText(hw),
     },
   ];
 
@@ -429,10 +433,12 @@ export function calculateBoneWeight(
     weightDecimal: (total / 10).toFixed(1),
     label,
     genderMode: gender === "female" ? "坤造（女命版）" : "乾造（男命版）",
-    percentile: computeBonePercentile(total),
+    percentile: computeBonePercentile(lookupKey),
     leapMonthNote,
     components,
-    breakdown: `年(${(yw / 10).toFixed(1)}) + 月(${(mw / 10).toFixed(1)}) + 日(${(dw / 10).toFixed(1)}) + 時(${(hw / 10).toFixed(1)}) = ${(total / 10).toFixed(1)} 兩`,
+    breakdown: unknownTime
+      ? `年(${(yw / 10).toFixed(1)}) + 月(${(mw / 10).toFixed(1)}) + 日(${(dw / 10).toFixed(1)}) + 時(待補) = ${(total / 10).toFixed(1)} 兩（未含時柱）`
+      : `年(${(yw / 10).toFixed(1)}) + 月(${(mw / 10).toFixed(1)}) + 日(${(dw / 10).toFixed(1)}) + 時(${(hw / 10).toFixed(1)}) = ${(total / 10).toFixed(1)} 兩`,
     tier: primary.tier,
     poem: primary.poem,
     modernNote: primary.modernNote,
@@ -524,9 +530,7 @@ export function evaluateMangPaiWork(
   branchInteractions: string[]
 ): MangPaiWorkSummary {
   const tenGods = [
-    pillars[0].tenGod,
-    pillars[1].tenGod,
-    pillars[3].tenGod,
+    ...pillars.filter((_, i) => i !== 2).map((p) => p.tenGod),
     ...pillars.flatMap((p) => p.hiddenStems.slice(0, 1).map((h) => h.tenGod)),
   ];
   const branches = pillars.map((p) => p.zhi);

@@ -286,7 +286,7 @@ export const PILLAR_DIVERSIFIED_MEANINGS: Record<string, Partial<Record<string, 
   },
   亡神: {
     年柱: "年柱亡神：早年思慮細密早熟，對人情世故與局勢變化具敏銳洞察",
-    月柱: "月柱亡神：職場策略佈局與底層分析能力強，宜保心態透明防過度內耗",
+    月柱: "月柱亡神：職場策略佈局與底層分析能力強，宜保心態透明防過度消耗",
     日柱: "日柱亡神：城府深沉且善於自我保護，親密關係中適度坦誠反而更省力",
     時柱: "時柱亡神：中晚年謀定而後動，把深謀遠慮轉為長線佈局與風控智慧",
   },
@@ -417,21 +417,23 @@ export function evaluateBaziShenSha(params: {
   pillars: PillarDetail[];
   gender: BirthInput["gender"];
   birthSeason: "春" | "夏" | "秋" | "冬";
+  excludeHourPillar?: boolean;
 }): BaziResult["shenSha"] {
-  const { pillars, gender, birthSeason } = params;
+  const { pillars, gender, birthSeason, excludeHourPillar = false } = params;
+  const activePillars = excludeHourPillar ? pillars.slice(0, 3) : pillars;
   const yearGan = pillars[0].gan;
   const yearZhi = pillars[0].zhi;
   const monthZhi = pillars[1].zhi;
   const dayGan = pillars[2].gan;
   const dayZhi = pillars[2].zhi;
-  const timeZhi = pillars[3].zhi;
+  const timeZhi = excludeHourPillar ? "" : pillars[3].zhi;
 
   const shenSha: BaziResult["shenSha"] = [];
   const pushSS = (name: string, pillar: string, fallbackMeaning: string) => {
     shenSha.push({ name, pillar, meaning: diversifyShenShaMeaning(name, pillar, fallbackMeaning) });
   };
 
-  const allBranches = pillars.map((p) => ({ label: p.label, zhi: p.zhi }));
+  const allBranches = activePillars.map((p) => ({ label: p.label, zhi: p.zhi }));
   const tianYiTargets = Array.from(new Set([...(TIAN_YI[dayGan] || []), ...(TIAN_YI[yearGan] || [])]));
   const taiJiTargets = Array.from(new Set([...(TAI_JI_GUIREN[dayGan] || []), ...(TAI_JI_GUIREN[yearGan] || [])]));
   const fuXingTargets = Array.from(new Set([...(FU_XING_GUIREN[dayGan] || []), ...(FU_XING_GUIREN[yearGan] || [])]));
@@ -440,11 +442,14 @@ export function evaluateBaziShenSha(params: {
   const tianDeTarget = TIAN_DE_GUIREN[monthZhi];
   const tianDeHeTarget = TIAN_DE_HE[monthZhi];
   const deXiuRule = DE_XIU_RULES[monthZhi];
-  const allStemsOnly = pillars.map((p) => p.gan);
+  const allStemsOnly = activePillars.map((p) => p.gan);
   const hasTrueDeXiu =
     Boolean(deXiuRule) &&
-    allStemsOnly.some((st) => deXiuRule.de.includes(st)) &&
-    allStemsOnly.some((st) => deXiuRule.xiu.includes(st));
+    allStemsOnly.some(
+      (st, i) =>
+        deXiuRule.de.includes(st) &&
+        allStemsOnly.some((other, j) => j !== i && deXiuRule.xiu.includes(other))
+    );
   const dayKongWang = pillars[2].kongWang || "";
   const yearGanIsYangForSS = YANG_STEMS_SET.has(yearGan);
   const isYangMaleOrYinFemale =
@@ -463,7 +468,7 @@ export function evaluateBaziShenSha(params: {
   if (RI_DE_DAYS.has(pillars[2].ganZhi)) {
     pushSS("日德", "日柱", "《三命通會》日德五日：心地厚道、處事有原則，自帶溫潤貴氣與逢凶化吉護持");
   }
-  if (GONG_LU_PAIRS.has(`${pillars[2].ganZhi}:${pillars[3].ganZhi}`)) {
+  if (!excludeHourPillar && GONG_LU_PAIRS.has(`${pillars[2].ganZhi}:${pillars[3].ganZhi}`)) {
     pushSS("拱祿", "時柱", "日時夾拱暗藏日主祿位：後勁資源深厚，中晚年常在關鍵節點迎來厚積薄發之機");
   }
   if (LIU_XIU_DAYS.has(pillars[2].ganZhi)) {
@@ -505,10 +510,10 @@ export function evaluateBaziShenSha(params: {
   if (JIN_SHEN_PILLARS.has(pillars[2].ganZhi)) {
     pushSS("金神", "日柱", "《三命通會》剛健成器格，性情果敢，行火土暖運最易厚積薄發");
   }
-  if (JIN_SHEN_PILLARS.has(pillars[3].ganZhi)) {
+  if (!excludeHourPillar && JIN_SHEN_PILLARS.has(pillars[3].ganZhi)) {
     pushSS("金神", "時柱", "時柱金神歸宿，中晚年爆發力與抗壓擔當強，逢火暖局富貴自顯");
   }
-  for (const p of pillars) {
+  for (const p of activePillars) {
     if (tianDeTarget && (p.gan === tianDeTarget || p.zhi === tianDeTarget)) {
       pushSS("天德貴人", p.label, `${p.label}逢天德至善護佑：一生逢凶化吉、關鍵時刻常得天時與清望貴人相助`);
     }
@@ -647,7 +652,7 @@ export function evaluateBaziShenSha(params: {
       pushSS("災煞", b.label, `${b.label}見災煞：將星對沖之煞；得吉星護持化為果敢膽識，逢忌神須重行車與合約風控`);
     }
     if (getWangShen(yearZhi) === b.zhi || getWangShen(dayZhi) === b.zhi) {
-      pushSS("亡神", b.label, "城府謀略深沉善於籌劃，宜保心念澄明、切忌過度算計內耗");
+      pushSS("亡神", b.label, "城府謀略深沉善於籌劃，宜保心念澄明、切忌過度算計消耗心神");
     }
     if (LIU_XIA[dayGan] === b.zhi) {
       pushSS("流霞", b.label, `${b.label}逢流霞：行程緊湊或高壓時期宜留意交通與作息安全，保持沉著節奏`);
@@ -680,8 +685,8 @@ export function evaluateBaziShenSha(params: {
     tongZiTargets.add("辰");
     tongZiTargets.add("巳");
   }
-  if (tongZiTargets.has(dayZhi) || tongZiTargets.has(timeZhi)) {
-    const tzPillar = tongZiTargets.has(timeZhi) ? "時柱" : "日柱";
+  if (tongZiTargets.has(dayZhi) || (!excludeHourPillar && tongZiTargets.has(timeZhi))) {
+    const tzPillar = !excludeHourPillar && tongZiTargets.has(timeZhi) ? "時柱" : "日柱";
     pushSS(
       "童子星",
       tzPillar,
@@ -694,7 +699,12 @@ export function evaluateBaziShenSha(params: {
   );
 
   // Attach COMPLETE per-pillar ShenSha BEFORE any global summary cap so NO pillar (especially 日柱/時柱) is ever truncated!
-  for (const p of pillars) {
+  for (let i = 0; i < pillars.length; i++) {
+    const p = pillars[i];
+    if (excludeHourPillar && i === 3) {
+      p.pillarShenSha = [];
+      continue;
+    }
     p.pillarShenSha = allUniqueShenSha
       .filter((s) => s.pillar === p.label)
       .map((s) => s.name)

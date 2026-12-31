@@ -325,7 +325,7 @@ export function WikiEncyclopediaClient({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="搜尋：君臣慶會格"
                 aria-label="搜尋百科條目與術語"
-                className="w-full min-h-[52px] pl-10 pr-10 py-2.5 text-base rounded-2xl surface-card border border-[var(--accent-brand)]/60 focus:outline-none focus:border-[var(--accent-brand)]"
+                className="w-full min-h-[52px] pl-10 pr-10 py-2.5 text-base rounded-2xl surface-card border border-[var(--accent-brand)]/60 focus:outline-none focus:border-[var(--accent-brand)] [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden"
               />
               {query ? (
                 <button

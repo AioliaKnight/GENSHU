@@ -1,6 +1,5 @@
 "use client";
 
-import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m, useAnimationControls, useReducedMotion } from "framer-motion";
 import {
@@ -765,7 +764,6 @@ export function CompanionDockCard({
       aria-label="書房靈獸陪伴閣"
       className="relative overflow-hidden surface-card rounded-2xl border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
     >
-      <SongCornerMarks size="sm" />
       {/* Header: Title + Individual Mascot Level Pill + Switcher with Per-Mascot Levels + Dossier & Help */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-wrap">

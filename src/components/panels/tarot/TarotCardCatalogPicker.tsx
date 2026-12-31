@@ -91,7 +91,7 @@ export function TarotCardCatalogPicker({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="快搜：牌名、編號、花色或簡稱（如 權杖3、聖杯騎、星幣、17、Star）"
             aria-label="搜尋 78 張塔羅牌"
-            className="w-full h-9 pl-8 pr-8 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-base sm:text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)]"
+            className="w-full h-9 pl-8 pr-8 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-reading-well)] text-base sm:text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent-gold)] [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button

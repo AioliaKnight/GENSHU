@@ -1458,6 +1458,92 @@ export async function run(ctx) {
       });
       assert.ok(onset.secondsToJieQi > 0 && onset.exactLabel.includes("小時起運"));
 
+      // BaZi P0/P1/P2 Algorithm Regression Suite (GitHub-verified)
+      // 1. Pre-LiChun 7-min onset must anchor to 小寒 (~9 yrs 10 mos, NOT 0 yr 1 day)
+      const preLc7 = calculateBazi({
+        name: "立春前7分", date: "2024-02-04", time: "16:20", gender: "male",
+        city: "台北", longitude: 121.56, latitude: 25.03, timezoneOffset: 8, targetYear: 2026,
+      });
+      assert.equal(preLc7.secondLevelOnset?.anchorJieQiName, "小寒", "7 min before 2024 LiChun backward must anchor to 小寒");
+      assert.ok((preLc7.secondLevelOnset?.years ?? 0) >= 9, "7 min before 2024 LiChun backward onset must be >= 9 years");
+      assert.ok(preLc7.startLuckInfo.startSolarDate.startsWith("2033-"), "startSolarDate must align with secondLevelOnset (2033)");
+
+      // 2. Historical DST disambiguation (Shanghai 1979 NOT Taiwan; TW 1960 starts 6/1)
+      const sh1979 = calculateBazi({
+        name: "上海1979", date: "1979-08-15", time: "10:00", gender: "female",
+        city: "上海", longitude: 121.47, latitude: 31.23, timezoneOffset: 8,
+      });
+      assert.equal(sh1979.historicalDst?.isDstActive, false, "Shanghai 1979-08-15 must NOT trigger Taiwan DST");
+      assert.equal(sh1979.trueSolar.dstApplied?.active, false, "Shanghai 1979-08-15 trueSolar DST must be false");
+      const tw1960May = calculateBazi({
+        name: "台北1960五月", date: "1960-05-01", time: "10:00", gender: "male",
+        city: "台北", longitude: 121.56, latitude: 25.03, timezoneOffset: 8,
+      });
+      const tw1960Jun = calculateBazi({
+        name: "台北1960六月", date: "1960-06-15", time: "10:00", gender: "male",
+        city: "台北", longitude: 121.56, latitude: 25.03, timezoneOffset: 8,
+      });
+      assert.equal(tw1960May.trueSolar.dstApplied?.active, false, "Taiwan 1960 DST started June 1, not April/May");
+      assert.equal(tw1960Jun.trueSolar.dstApplied?.active, true, "Taiwan 1960-06-15 DST must be active");
+
+      // 3. unknownTime full downstream isolation
+      const unkFull = calculateBazi({
+        name: "無時辰完整隔離", date: "1990-05-15", time: "12:00", gender: "male",
+        unknownTime: true, city: "台北", longitude: 121.56, latitude: 25.03, timezoneOffset: 8,
+      });
+      assert.equal(unkFull.pillars[3].pillarShenSha?.length, 0, "unknownTime must emit zero hour-pillar ShenSha");
+      assert.equal(unkFull.classicalCanon?.sanmingHourTitle, undefined, "unknownTime must omit SanMing hour verdict");
+      assert.equal(unkFull.threePillarsExtra?.find((x) => x.label === "命宮")?.ganZhi, "待定", "unknownTime MingGong must be 待定");
+      assert.equal(unkFull.threePillarsExtra?.find((x) => x.label === "身宮")?.ganZhi, "待定", "unknownTime ShenGong must be 待定");
+      assert.equal(unkFull.daoistProfile?.boneWeight?.components[3]?.sourceLabel, "時辰未定", "unknownTime boneWeight hour must be 時辰未定");
+
+      // 4. baziSect=2 at 23:30 must flip lateZiAlternative to Sect 1 & label correctly
+      const sect2Late = calculateBazi({
+        name: "夜子Sect2", date: "1990-05-15", time: "23:30", gender: "male",
+        baziSect: 2, longitude: 120.0, latitude: 25.0, timezoneOffset: 8, timeConvention: "clock",
+      });
+      assert.notEqual(sect2Late.lateZiAlternative?.dayGanZhi, sect2Late.pillars[2].ganZhi, "baziSect=2 lateZiAlternative must show opposite Sect 1 day pillar");
+      assert.ok(sect2Late.startLuckInfo.paipanRule.includes("Sect 2"), "paipanRule must reflect Sect 2 when chosen");
+
+      // 5. Post-LiChun / Pre-CNY boneWeight must use Lunar year (癸卯年), while BaZi year stays 甲辰 (龍)
+      const preCny24 = calculateBazi({
+        name: "立春後春節前", date: "2024-02-06", time: "10:00", gender: "male",
+        city: "台北", longitude: 121.56, latitude: 25.03, timezoneOffset: 8,
+      });
+      assert.equal(preCny24.pillars[0].ganZhi, "甲辰", "2024-02-06 BaZi year pillar must be 甲辰 (post-LiChun)");
+      assert.equal(preCny24.zodiac, "龍", "2024-02-06 BaZi zodiac must be 龍 (LiChun-anchored)");
+      assert.equal(preCny24.daoistProfile?.boneWeight?.components[0]?.sourceLabel, "癸卯年", "2024-02-06 boneWeight must use lunar year 癸卯年");
+
+      // 6. Symmetric 2-XiYong / 2-JiShen (1 Neutral 閒神) for standard strong & weak charts
+      const stdStrong = calculateBazi({
+        name: "標準身強", date: "1990-05-15", time: "12:00", gender: "male",
+        longitude: 121.56, latitude: 25.03, timezoneOffset: 8,
+      });
+      const stdWeak = calculateBazi({
+        name: "標準身弱", date: "1992-07-08", time: "14:00", gender: "female",
+        longitude: 121.56, latitude: 25.03, timezoneOffset: 8,
+      });
+      assert.equal(stdStrong.dayMaster.xiYong.length, 2, "Standard strong chart must pick 2 core XiYong elements");
+      assert.equal(stdStrong.dayMaster.jiShen.length, 2, "Standard strong chart must pick 2 core JiShen elements");
+      if (stdWeak.dayMaster.patternState?.kind === "正格") {
+        assert.equal(stdWeak.dayMaster.xiYong.length, 2, "Standard weak chart must pick 2 core XiYong elements");
+        assert.equal(stdWeak.dayMaster.jiShen.length, 2, "Standard weak chart must pick 2 core JiShen elements");
+      }
+
+      // 7. Single 庚 stem in 酉 month must NOT self-match 德秀貴人
+      const { evaluateBaziShenSha } = await import("@/lib/engines/baziShenShaEngine");
+      const mockP = (label, gan, zhi) => ({
+        label, gan, zhi, ganZhi: gan + zhi, ganElement: "金", zhiElement: "金",
+        tenGod: label === "日柱" ? "日主" : "比肩", hiddenStems: [], naYin: "石榴木",
+        lifeStage: "帝旺", selfLifeStage: "帝旺", kongWang: "戌亥", pillarShenSha: [],
+      });
+      const singleGengSS = evaluateBaziShenSha({
+        pillars: [mockP("年柱", "丁", "丑"), mockP("月柱", "庚", "酉"), mockP("日柱", "丙", "午"), mockP("時柱", "甲", "午")],
+        gender: "male",
+        birthSeason: "秋",
+      });
+      assert.ok(!singleGengSS.some((s) => s.name === "德秀貴人"), "Single 庚 stem in 酉 month must NOT self-match 德秀貴人");
+
       const bz = calculateBazi(sampleInput);
       assert.ok(bz.secondLevelOnset && bz.historicalDst, "calculateBazi must attach historicalDst & secondLevelOnset");
       const audit = runBaziZiWeiCounterEvidenceAudit(bz, zw);
@@ -3317,7 +3403,7 @@ export async function run(ctx) {
       assert.equal(Object.keys(ZIWEI_XINGXINGFU_26_DB).length, 26, "ZIWEI_XINGXINGFU_26_DB must cover 14 major + 6 benefic + 6 malefic stars");
       for (const entry of Object.values(ZIWEI_XINGXINGFU_26_DB)) {
         const joined = `${entry.originalVerse}${entry.presenceAura}${entry.innerMindset}${entry.templeVsDimShift}${entry.modernSocialEdge}`;
-        assert.ok(!joined.includes("吉凶") && !joined.includes("大凶") && !joined.includes("內耗"), `XingXingFu ${entry.starName} must stay free of banned words`);
+        assert.ok(!["必然破產", "注定離婚", "必死無疑", "命中注定失敗", "無解絕路"].some((bad) => joined.includes(bad)), `XingXingFu ${entry.starName} must stay free of fear-mongering threats`);
       }
       const xxfBrief = buildPalaceXingXingFuBrief(res.ziwei.palaces[0]);
       assert.ok(xxfBrief && xxfBrief.auraSummary.length > 10, "buildPalaceXingXingFuBrief must return a rich profile");
@@ -3328,7 +3414,7 @@ export async function run(ctx) {
       }
       for (const rule of ZIWEI_XUANWEI_24_DB) {
         const joined = `${rule.originalVerse}${rule.plainReadings.join("")}${rule.modernAction}`;
-        assert.ok(!joined.includes("吉凶") && !joined.includes("大凶") && !joined.includes("內耗"), `XuanWei ${rule.ruleId} must stay free of banned words`);
+        assert.ok(!["必然破產", "注定離婚", "必死無疑", "命中注定失敗", "無解絕路"].some((bad) => joined.includes(bad)), `XuanWei ${rule.ruleId} must stay free of fear-mongering threats`);
       }
       const xwHits = matchZiWeiXuanWeiCanons(res.ziwei.palaces);
       assert.ok(Array.isArray(xwHits) && xwHits.every((h) => h.plainReading.length > 10), "matchZiWeiXuanWeiCanons must return valid matched items");

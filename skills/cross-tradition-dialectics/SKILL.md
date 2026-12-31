@@ -34,6 +34,6 @@ Distilled from verified 2026 open-source practices (`TheCrazyAnt/bazi-ziwei`, `U
 ## 2. Editorial & Privacy Guardrails
 
 - **Zero Pictorial Emojis** in `src/` (use Lucide icons or clean typographic numerals `壹`–`陸`).
-- **Zero Template Contrast Loops**: Never write `不是……而是……` or `並非……而是……` in any engine or UI prose.
+- **Honest Without Fear-Mongering**: Traditional `吉凶`/`大凶` vocabulary may be stated plainly when paired with objective context and actionable framing; never emit intimidating fatalistic threats (`必然破產`, `注定離婚`, `必死無疑`, `無解絕路`).
 - **Zero OSS/Dev Leak in User-Facing UI**: Never mention GitHub repository names, npm packages, or internal file paths in user-visible text.
 - **Zero Horizontal Scroll Menus**: Dimension switchers and desk tab bars on mobile must use responsive grids (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`) or `flex-wrap`.

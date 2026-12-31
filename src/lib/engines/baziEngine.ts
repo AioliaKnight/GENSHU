@@ -55,6 +55,7 @@ import {
   yearGanZhi,
   ZHI_ELEMENT,
   buildAdjacentHourAudit,
+  resolveSymmetricXiYongJiShen,
 } from "./baziClassicsAndRules";
 import { evaluateBaziShenSha } from "./baziShenShaEngine";
 import {
@@ -111,7 +112,8 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
   const ec = lunar.getEightChar();
   // BaziQA v2.3.0 & iztro alignment: Sect 1 rolls day pillar over at 23:00 (子初換日)
   // preventing day-pillar / hour-stem misalignment on late-Zi (23:00-23:59) charts.
-  ec.setSect(input.baziSect === 2 ? 2 : 1);
+  const effectiveSect: 1 | 2 = input.baziSect === 2 ? 2 : 1;
+  ec.setSect(effectiveSect);
 
   const yearGan = ec.getYearGan();
   const yearZhi = ec.getYearZhi();
@@ -284,47 +286,10 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
   const strengthTier = dayMasterStrengthTier(strengthScore);
   const wealthCopy = dayMasterWealthCopy(strengthScore);
 
-  // Seasonal TiaoHou urgency score for ranking XiYong candidates (respecting FuYi polarity!)
-  const seasonUrgencyBonus = (el: ElementName): number => {
-    if ("亥子丑".includes(monthZhi)) return el === "火" ? 3.5 : el === "木" ? 1.2 : el === "水" ? -1.5 : 0;
-    if ("巳午未".includes(monthZhi)) return el === "水" ? 3.5 : el === "金" ? 1.2 : el === "火" ? -1.5 : 0;
-    if ("寅卯辰".includes(monthZhi)) return el === "火" ? 1.0 : el === "金" ? 0.6 : 0;
-    if ("申酉戌".includes(monthZhi)) return el === "火" ? 1.0 : el === "水" ? 0.6 : 0;
-    return 0;
-  };
-
-  // True Follow-Weak (從格) follows the dominant non-support elements instead of fighting them!
-  let xiYong: ElementName[];
-  let jiShen: ElementName[];
-  if (isTrueFollow || patternState.kind === "假從") {
-    const dominantNonSupport = ([outputEl, wealthEl, powerEl] as ElementName[]).sort(
-      (a, b) => weights[b] - weights[a]
-    );
-    xiYong = dominantNonSupport.slice(0, 2);
-    jiShen = [resourceEl, dmEl];
-  } else if (patternState.kind === "專旺") {
-    xiYong = [dmEl, outputEl];
-    jiShen = [powerEl, resourceEl];
-  } else if (isStrong) {
-    // Prioritize seasonal climate urgent & scarcer elements among [output, wealth, power] for true balance
-    const baseOrder: ElementName[] = [outputEl, wealthEl, powerEl];
-    xiYong = [...baseOrder].sort((a, b) => {
-      const scoreA = seasonUrgencyBonus(a) - (weights[a] / totalW) * 4;
-      const scoreB = seasonUrgencyBonus(b) - (weights[b] / totalW) * 4;
-      if (Math.abs(scoreB - scoreA) > 0.15) return scoreB - scoreA;
-      return baseOrder.indexOf(a) - baseOrder.indexOf(b);
-    });
-    jiShen = [dmEl, resourceEl];
-  } else {
-    const baseWeak: ElementName[] = [resourceEl, dmEl];
-    xiYong = [...baseWeak].sort((a, b) => {
-      const scoreA = seasonUrgencyBonus(a) + (a === resourceEl ? 0.35 : 0) - (weights[a] / totalW) * 2;
-      const scoreB = seasonUrgencyBonus(b) + (b === resourceEl ? 0.35 : 0) - (weights[b] / totalW) * 2;
-      if (Math.abs(scoreB - scoreA) > 0.15) return scoreB - scoreA;
-      return baseWeak.indexOf(a) - baseWeak.indexOf(b);
-    });
-    jiShen = [powerEl, wealthEl, outputEl];
-  }
+  const { xiYong, jiShen } = resolveSymmetricXiYongJiShen({
+    monthZhi, dmEl, resourceEl, outputEl, wealthEl, powerEl,
+    patternKind: patternState.kind, isStrong, weights, totalW,
+  });
 
   // Authentic《子平真詮》透干取格 +《三命通會》六十甲子日柱精批 + 扶抑×調候無衝突合參
   const pattern = determinePattern(
@@ -341,6 +306,7 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     pillars,
     gender: input.gender,
     birthSeason: getSeasonKey(monthZhi),
+    excludeHourPillar: isUnknownTime,
   });
   const uniqueShenSha = allUniqueShenSha;
 
@@ -493,20 +459,28 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     },
     {
       label: "命宮",
-      ganZhi: mingGongGZ,
-      naYin: SIXTY_JIAZI_DB[mingGongGZ]?.naYin || toTraditionalDaoistText(ec.getMingGongNaYin()),
-      role: "神煞歸宿之所，如人之居室，定一生心性志趣與貴格高低",
+      ganZhi: isUnknownTime ? "待定" : mingGongGZ,
+      naYin: isUnknownTime
+        ? "時辰未定"
+        : SIXTY_JIAZI_DB[mingGongGZ]?.naYin || toTraditionalDaoistText(ec.getMingGongNaYin()),
+      role: isUnknownTime
+        ? "須依出生時辰推算，補填時辰後自動顯示"
+        : "神煞歸宿之所，如人之居室，定一生心性志趣與貴格高低",
     },
     {
       label: "身宮",
-      ganZhi: shenGongGZ,
-      naYin: SIXTY_JIAZI_DB[shenGongGZ]?.naYin || toTraditionalDaoistText(ec.getShenGongNaYin()),
-      role: "後天行運落腳處，主 35 歲後中晚年事業定型與安身之道",
+      ganZhi: isUnknownTime ? "待定" : shenGongGZ,
+      naYin: isUnknownTime
+        ? "時辰未定"
+        : SIXTY_JIAZI_DB[shenGongGZ]?.naYin || toTraditionalDaoistText(ec.getShenGongNaYin()),
+      role: isUnknownTime
+        ? "須依出生時辰推算，補填時辰後自動顯示"
+        : "後天行運落腳處，主 35 歲後中晚年事業定型與安身之道",
     },
   ];
 
-  // MangPai Work Mechanics (盲派做功與六穿評估)
-  const mangPaiWork = evaluateMangPaiWork(pillars, interactions);
+  // MangPai Work Mechanics (盲派做功與六穿評估 — strictly activePillars when time unknown)
+  const mangPaiWork = evaluateMangPaiWork(activePillars, interactions);
 
   // Authentic Daoist Metaphysics Profile (道曆・太歲・北斗本命・袁天罡稱骨・下元九運)
   const tao = lunar.getTao();
@@ -532,14 +506,21 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     },
     taiSui: evaluateTaiSui(birthYearGZ, targetYearVal, targetYearGZ),
     beiDouStar: getBeiDouBenMingStar(yearZhi),
-    boneWeight: calculateBoneWeight(birthYearGZ, lunar.getMonth(), lunar.getDay(), timeZhi, input.gender),
+    boneWeight: calculateBoneWeight(
+      toTraditionalDaoistText(lunar.getYearInGanZhi()),
+      lunar.getMonth(),
+      lunar.getDay(),
+      timeZhi,
+      input.gender,
+      isUnknownTime
+    ),
     jiuYun: evaluateJiuYunResonance(dmEl, xiYong, jiShen),
   };
 
   // 《子平真詮》格局成敗救應 + 18 經典十神組合格局 + 日柱納音精義
-  const patternAudit = auditPatternIntegrity(pattern.name, pillars, strengthScore, xiYong);
+  const patternAudit = auditPatternIntegrity(pattern.name, activePillars, strengthScore, xiYong);
   const classicalCombos = detectClassicalCombinations(
-    pillars,
+    activePillars,
     elements,
     strengthScore,
     allUniqueShenSha.map((s) => s.name)
@@ -566,7 +547,7 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
   const dominantVisTG =
     pillars[1].tenGod !== "日主"
       ? pillars[1].tenGod
-      : pillars[3].tenGod !== "日主"
+      : !isUnknownTime && pillars[3].tenGod !== "日主"
       ? pillars[3].tenGod
       : pillars[0].tenGod;
   const wealthModeBase = TEN_GOD_WEALTH_MODES[dominantVisTG] || TEN_GOD_WEALTH_MODES["食神"];
@@ -620,12 +601,16 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
       book: "《三命通會》",
       topic: `六十甲子日柱精批：${pillars[2].ganZhi}（${pillars[2].naYin} · ${jiaziInfo?.archetype || "本命日柱"}）`,
       excerpt: `「日干為己身，日支為配偶與根基。」${jiaziInfo ? `【${pillars[2].ganZhi}日柱】：${jiaziInfo.classicalNote}` : ""}`,
-      interpretation: `日柱【${pillars[2].ganZhi}】坐下主氣【${pillars[2].hiddenStems[0]?.tenGod || "比肩"}】，十二長生居【${pillars[2].lifeStage}】（${lookupLifeStageCanon(pillars[2].lifeStage)?.dayBranchInsight || "氣機自成節奏"}），時干【${pillars[3].tenGod}】主中晚運收成。${
+      interpretation: `日柱【${pillars[2].ganZhi}】坐下主氣【${pillars[2].hiddenStems[0]?.tenGod || "比肩"}】，十二長生居【${pillars[2].lifeStage}】（${lookupLifeStageCanon(pillars[2].lifeStage)?.dayBranchInsight || "氣機自成節奏"}）${
+        isUnknownTime ? "（時柱未定，中晚運待補填時辰覆核）。" : `，時干【${pillars[3].tenGod}】主中晚運收成。`
+      }${
         interactions.length > 0
           ? `原局地支呈現【${interactions.join("、")}】，對事業節奏與關係互動具顯著牽動。`
           : "原局四支無劇烈六沖，結構相對平穩內斂。"
       }`,
-      plainTranslation: `日柱就是你的「核心個性＋親密關係底色」：你屬於【${jiaziInfo?.archetype || "穩健自主型"}】，伴侶與長期夥伴最看重【${pillars[2].hiddenStems[0]?.tenGod || "比肩"}】式的互動頻率，中晚年則靠【${pillars[3].tenGod}】累積長線回報。`,
+      plainTranslation: `日柱就是你的「核心個性＋親密關係底色」：你屬於【${jiaziInfo?.archetype || "穩健自主型"}】，伴侶與長期夥伴最看重【${pillars[2].hiddenStems[0]?.tenGod || "比肩"}】式的互動頻率${
+        isUnknownTime ? "（補填時辰後可精算中晚年走向）。" : `，中晚年則靠【${pillars[3].tenGod}】累積長線回報。`
+      }`,
       basis: `日柱納音【${pillars[2].naYin}】${jiaziInfo?.specialTags?.length ? `｜日柱特徵：${jiaziInfo.specialTags.join("、")}` : ""}｜旬空【${pillars[2].kongWang}】`,
     },
     {
@@ -650,16 +635,19 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     })),
   ];
 
-  // DaYun calculation via lunar-typescript (exact solar-term 3-day = 1-year 起運算法)
+  // DaYun calculation via lunar-typescript (exact solar-term second-level sect=2 起運算法)
   const genderFlag = input.gender === "male" ? 1 : 0;
-  const yun = ec.getYun(genderFlag);
+  const yun = ec.getYun(genderFlag, 2);
   const yearGanIsYang = GAN_POLARITY[yearGan] === "陽";
+  const [rawY, rawM, rawD] = input.date.split("-").map(Number);
   const historicalDst = detectHistoricalDst(
-    trueSolar.solarDate.year,
-    trueSolar.solarDate.month,
-    trueSolar.solarDate.day,
+    rawY || trueSolar.solarDate.year,
+    rawM || trueSolar.solarDate.month,
+    rawD || trueSolar.solarDate.day,
     input.city,
-    input.longitude
+    input.longitude,
+    input.latitude,
+    input.timeConvention !== "clock" && Boolean(trueSolar.dstApplied?.active)
   );
   const secondLevelOnset = computeSecondLevelDaYunOnset({
     year: trueSolar.solarDate.year,
@@ -670,13 +658,15 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     gender: input.gender,
     yearGan,
   });
+  const sectLabel =
+    effectiveSect === 2 ? "晚子時 Sect 2 夜子不換日" : "晚子時 Sect 1 子初換日，對齊紫微";
   const startLuckInfo: StartLuckInfo = {
     direction: `${yearGanIsYang ? "陽" : "陰"}${input.gender === "male" ? "男" : "女"}${yun.isForward() ? "順排" : "逆排"}`,
     startAgeText: secondLevelOnset.exactLabel,
-    startSolarDate: yun.getStartSolar().toYmd(),
+    startSolarDate: secondLevelOnset.onsetSolarDate,
     paipanRule: historicalDst.isDstActive
-      ? `節氣真太陽時換柱（${historicalDst.region} ${historicalDst.periodLabel} 提示覆核）`
-      : "節氣真太陽時換柱（晚子時 Sect 1 子初換日，對齊紫微）",
+      ? `節氣真太陽時換柱（${sectLabel}；${historicalDst.region} ${historicalDst.periodLabel}${input.timeConvention !== "clock" && trueSolar.dstApplied?.active ? " 已自動校正" : " 提示覆核"}）`
+      : `節氣真太陽時換柱（${sectLabel}）`,
   };
   const rawDaYun = yun.getDaYun();
   const daYun: DaYunItem[] = [];
@@ -884,7 +874,7 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
   const sixBreakCheck: [string, string][] = [
     ["子", "酉"], ["卯", "午"], ["辰", "丑"], ["未", "戌"],
   ];
-  pillars.forEach((p) => {
+  activePillars.forEach((p) => {
     const sc = stemCombineCheck.find(([a, b]) => (tyGan === a && p.gan === b) || (tyGan === b && p.gan === a));
     if (sc) natalInteractions.push(`流年天干【${tyGan}】與${p.label}【${p.gan}】五合${sc[2]}（牽動合作與主題資源）`);
     if (clashPairsCheck.some(([a, b]) => (tyZhi === a && p.zhi === b) || (tyZhi === b && p.zhi === a))) {
@@ -1047,7 +1037,11 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
         )
       ),
       badge: `${pillars[2].ganZhi}日柱 · ${dmEd.archetype}`,
-      analysis: `以【${dayGan}${dmEl}】立命、呈「${strengthLabel}・${pattern.name}」結構（日主強弱 ${strengthScore}/100，${deLing ? "得月令生扶" : "月令未直接助旺"}）。${jiaziInfo ? `古籍評【${pillars[2].ganZhi}】日柱：${jiaziInfo.classicalNote}` : ""} 四柱天干透【${[pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod].join("、")}】，表面處事帶有${pillars[1].tenGod}作風，內心底層則受${pillars[3].tenGod}思維牽引。`,
+      analysis: `以【${dayGan}${dmEl}】立命、呈「${strengthLabel}・${pattern.name}」結構（日主強弱 ${strengthScore}/100，${deLing ? "得月令生扶" : "月令未直接助旺"}）。${jiaziInfo ? `古籍評【${pillars[2].ganZhi}】日柱：${jiaziInfo.classicalNote}` : ""} ${
+        isUnknownTime
+          ? `前三柱天干透【${[pillars[0].tenGod, pillars[1].tenGod].join("、")}】，外顯處事帶有${pillars[1].tenGod}作風（時柱未定，待補填時辰覆核）。`
+          : `四柱天干透【${[pillars[0].tenGod, pillars[1].tenGod, pillars[3].tenGod].join("、")}】，表面處事帶有${pillars[1].tenGod}作風，內心底層則受${pillars[3].tenGod}思維牽引。`
+      }`,
       pros: `${dmEd.gift}`,
       cons: `${dmEd.shadow}`,
       verdict: `直斷：${dmEd.bottomLine}`,
@@ -1069,7 +1063,9 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
         )
       ),
       badge: `${pattern.name} · 月令${monthZhi}`,
-      analysis: `${pattern.desc} ${dmEd.careerTruth} 原局${hasTianYi ? "帶天乙貴人，關鍵轉折點容易獲得前輩或高層資源拉一把；" : "天乙貴人不顯，靠的是硬底子實力與長期履約口碑，別指望走捷徑或靠人情；"}時干【${pillars[3].tenGod}】定調中晚年事業歸宿，優先深耕【${xiYong.join("、")}】產業。`,
+      analysis: `${pattern.desc} ${dmEd.careerTruth} 原局${hasTianYi ? "帶天乙貴人，關鍵轉折點容易獲得前輩或高層資源拉一把；" : "天乙貴人不顯，靠的是硬底子實力與長期履約口碑，別指望走捷徑或靠人情；"}${
+        isUnknownTime ? "時柱未定（中晚運細節待補填時辰），" : `時干【${pillars[3].tenGod}】定調中晚年事業歸宿，`
+      }優先深耕【${xiYong.join("、")}】產業。`,
       pros: `${patEd.upside}`,
       cons: `${patEd.downside}`,
       verdict: `${patEd.verdict}`,
@@ -1239,13 +1235,13 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     classicalCanon: (() => {
       const monthBranch = pillars[1]?.zhi || "寅";
       const hourBranch = pillars[3]?.zhi || "子";
-      const allStemsAndHidden = pillars.flatMap((p) => [p.gan, ...p.hiddenStems.map((h) => h.gan)]);
+      const allStemsAndHidden = activePillars.flatMap((p) => [p.gan, ...p.hiddenStems.map((h) => h.gan)]);
       const qt = auditQiongtongAndDitiansui({
         dayMaster: dayGan,
         monthBranch,
         allStemsAndHidden,
       });
-      const sm = lookupSanmingRishi(dayGan, hourBranch);
+      const sm = isUnknownTime ? undefined : lookupSanmingRishi(dayGan, hourBranch);
       if (!qt) return undefined;
       return {
         qiongtongGrade: qt.grade,
@@ -1260,10 +1256,11 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
     lateZiAlternative:
       hour === 23
         ? (() => {
+            const altSect: 1 | 2 = effectiveSect === 2 ? 1 : 2;
             const altEc = Solar.fromYmdHms(year, month, day, hour, minute, 0)
               .getLunar()
               .getEightChar();
-            altEc.setSect(2);
+            altEc.setSect(altSect);
             const altDayGan = altEc.getDayGan();
             const altDayZhi = altEc.getDayZhi();
             const altTimeGan = altEc.getTimeGan();
@@ -1273,21 +1270,16 @@ export function calculateBazi(input: BirthInput, precomputedTrueSolar?: TrueSola
               timeGanZhi: `${altTimeGan}${altTimeZhi}`,
               dayMasterGan: altDayGan,
               dayMasterElement: GAN_ELEMENT[altDayGan],
-              note: `本盤依紫微斗數與現代子平標準採「23:00 子初換日（日柱 ${dayGan}${dayZhi}）」；若採傳統夜子不換日派，日柱為「${altDayGan}${altDayZhi}（${altDayGan}${GAN_ELEMENT[altDayGan]}日主）」、時柱為「${altTimeGan}${altTimeZhi}」，建議搭配過往流年事件交互校驗。`,
+              note:
+                effectiveSect === 2
+                  ? `本盤目前採傳統「Sect 2 夜子不換日（日柱 ${dayGan}${dayZhi}）」；若切換為現代子平與紫微標準「23:00 子初換日（Sect 1）」，日柱為「${altDayGan}${altDayZhi}（${altDayGan}${GAN_ELEMENT[altDayGan]}日主）」、時柱為「${altTimeGan}${altTimeZhi}」，建議搭配過往流年事件交互校驗。`
+                  : `本盤依紫微斗數與現代子平標準採「23:00 子初換日（Sect 1，日柱 ${dayGan}${dayZhi}）」；若採傳統夜子不換日派（Sect 2），日柱為「${altDayGan}${altDayZhi}（${altDayGan}${GAN_ELEMENT[altDayGan]}日主）」、時柱為「${altTimeGan}${altTimeZhi}」，建議搭配過往流年事件交互校驗。`,
             };
           })()
         : undefined,
     adjacentHourAudit: buildAdjacentHourAudit({
-      year,
-      month,
-      day,
-      hour,
-      minute,
-      dayGan,
-      dayZhi,
-      timeZhi,
-      totalOffsetMin: trueSolar.totalOffsetMin,
-      isUnknownTime,
+      year, month, day, hour, minute, dayGan, dayZhi, timeZhi,
+      totalOffsetMin: trueSolar.totalOffsetMin, isUnknownTime, baziSect: effectiveSect,
     }),
   };
 }
