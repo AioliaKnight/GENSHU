@@ -807,31 +807,43 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
     if (activeGroup) {
       setCollapsedNavGroups((prev) => (prev[activeGroup.group] ? { ...prev, [activeGroup.group]: false } : prev));
     }
-    const rafId = window.requestAnimationFrame(() => {
-      const aside = sidebarAsideRef.current;
-      const btn = activeNavBtnRef.current;
-      if (!aside || !btn || aside.clientHeight === 0) return;
-      const asideRect = aside.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      const pad = 20;
-      if (btnRect.top < asideRect.top + pad) {
-        aside.scrollTo({
-          top: Math.max(0, aside.scrollTop - (asideRect.top + pad - btnRect.top)),
-          behavior: "smooth",
-        });
-      } else if (btnRect.bottom > asideRect.bottom - pad) {
-        aside.scrollTo({
-          top: aside.scrollTop + (btnRect.bottom - (asideRect.bottom - pad)),
-          behavior: "smooth",
-        });
-      }
+    const isInitial = isInitialTabMount.current;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const aside = sidebarAsideRef.current;
+        const btn = activeNavBtnRef.current;
+        if (!aside || !btn || aside.clientHeight === 0) return;
+        const asideRect = aside.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        const pad = 20;
+        const behavior: ScrollBehavior = isInitial ? "auto" : "smooth";
+        if (btnRect.top < asideRect.top + pad) {
+          aside.scrollTo({
+            top: Math.max(0, aside.scrollTop - (asideRect.top + pad - btnRect.top)),
+            behavior,
+          });
+        } else if (btnRect.bottom > asideRect.bottom - pad) {
+          aside.scrollTo({
+            top: aside.scrollTop + (btnRect.bottom - (asideRect.bottom - pad)),
+            behavior,
+          });
+        }
+      });
     });
-    if (isInitialTabMount.current) {
+    if (isInitial) {
       isInitialTabMount.current = false;
-      return () => window.cancelAnimationFrame(rafId);
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+      };
     }
     scrollPageToTop();
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
   }, [activeTab]);
 
   useEffect(() => {
@@ -912,7 +924,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
           {/* Serene 2-Column Editorial Layout on Desktop (lg+) */}
           <div className="lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-7 items-start">
             {/* Minimalist Left Sticky Sidebar */}
-            <aside ref={sidebarAsideRef} className="hidden lg:block sticky top-[calc(4.75rem+env(safe-area-inset-top))] max-h-[calc(100dvh-5.25rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
+            <m.aside layoutScroll ref={sidebarAsideRef} className="hidden lg:block sticky top-[calc(4.75rem+env(safe-area-inset-top))] max-h-[calc(100dvh-5.25rem-env(safe-area-inset-top))] overflow-y-auto overscroll-auto pr-1.5 pb-6 desktop-sidebar-scroll space-y-3.5 no-print">
               {/* Upgraded Editorial Profile & Collection Switcher Card */}
               <div className="antique-frame rounded-xl p-3.5 space-y-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1158,7 +1170,7 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
 
 
               </div>
-            </aside>
+            </m.aside>
 
             {/* Main Reading & Analysis Column */}
             <main id="main-content" className="min-w-0 space-y-2 sm:space-y-5">

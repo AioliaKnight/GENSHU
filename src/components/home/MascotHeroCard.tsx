@@ -7,10 +7,8 @@ import { composeMascotGreeting, type MascotGreeting } from "@/lib/mascotGreeting
 import { GenshuHero } from "@/components/home/GenshuHero";
 
 /**
- * 首頁主角：三獸同框 HERO 隨機池（不分靈獸切換）與節氣敘事。
- * HERO 已壓品牌 VI，下方不重複眉標；Q 版互動入口為「陪互動」鈕進陪伴閣，不另設陪伴卡；
- * 問候依日主喜用流日節氣時段與靈獸性格組句。
- * 品牌英文 GENSHU 單行主導（.brand-wordmark nowrap），中文輔助。
+ * 首頁主角：原封維持 0e06892 的三獸同框 4:5 立繪與問候卡片比例，
+ * 並優化右側閱讀層次、時辰眉標、生活小事引導條與語義 h1。
  */
 export function MascotHeroCard({
   seasonal: seasonalProp,
@@ -19,16 +17,24 @@ export function MascotHeroCard({
   xiYong,
   dayMasterGan,
   dayMasterElement,
+  shichenLabel,
+  lunarDateLabel,
+  dayGanZhi,
+  halo,
   onOpenDaily,
   onOpenCompanion,
 }: {
   seasonal?: SeasonalGreetingResult | null;
   activeMascot: MascotId;
-  onSelectMascot: (id: MascotId) => void;
+  onSelectMascot?: (id: MascotId) => void;
   userName?: string;
   xiYong?: string[] | null;
   dayMasterGan?: string | null;
   dayMasterElement?: string | null;
+  shichenLabel?: string;
+  lunarDateLabel?: string;
+  dayGanZhi?: string;
+  halo?: React.ReactNode;
   onOpenDaily?: () => void;
   onOpenCompanion?: () => void;
 }) {
@@ -56,6 +62,10 @@ export function MascotHeroCard({
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
+  const dateLine =
+    seasonal?.dateLabel ||
+    (lunarDateLabel && dayGanZhi ? `${lunarDateLabel} · ${dayGanZhi}日` : lunarDateLabel || "");
+
   return (
     <section
       aria-label="靈獸問候"
@@ -65,46 +75,72 @@ export function MascotHeroCard({
       <div className="w-full md:border-r md:border-[var(--border-subtle)]/70">
         <GenshuHero seasonal={seasonal} />
       </div>
-      <div className="flex flex-col justify-center">
-        <div className="min-w-0 space-y-2.5 px-4 py-4 sm:px-7 sm:py-6 lg:px-8">
-          <h2 className="type-title text-[var(--text-main)]">
+
+      <div className="relative flex flex-col justify-center overflow-hidden">
+        {halo}
+
+        <div className="relative z-10 min-w-0 space-y-3.5 px-5 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
+          {/* Eyebrow metadata row */}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
+            {shichenLabel && (
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] font-medium shrink-0">
+                {shichenLabel}
+              </span>
+            )}
+            {dateLine && (
+              <span className="font-mono tracking-[0.06em] text-[var(--text-muted)] tabular-nums">
+                {dateLine}
+              </span>
+            )}
+            <span className="text-[var(--text-muted)] sm:ml-auto">
+              由 {mascot.nameZh} 陪伴
+            </span>
+          </div>
+
+          {/* Primary greeting heading */}
+          <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-medium tracking-[0.02em] text-[var(--text-main)] leading-snug">
             {greeting?.headline ?? `${userName ? `${userName}，` : ""}早安。`}
-          </h2>
-          {seasonal && greeting ? (
-            <p className="text-[length:var(--type-meta)] tracking-[0.14em] text-[var(--accent-brand)]">
-              {seasonal.dateLabel}
-            </p>
-          ) : null}
-          {greeting?.paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className={
-                p.startsWith("「")
-                  ? "font-serif-editorial text-[15px] leading-[1.7] text-[var(--text-main)] sm:text-[16px] sm:leading-[1.85]"
-                  : "text-[13.5px] leading-[1.65] text-[var(--text-secondary)] sm:leading-[1.8]"
-              }
-            >
-              {p}
-            </p>
-          ))}
+          </h1>
+
+          {/* Warm editorial paragraphs */}
+          {greeting?.paragraphs && greeting.paragraphs.length > 0 && (
+            <div className="space-y-2">
+              {greeting.paragraphs.map((p, i) => (
+                <p
+                  key={i}
+                  className={
+                    p.startsWith("「")
+                      ? "font-serif-editorial text-[15px] leading-[1.82] text-[var(--text-main)] sm:text-[16px]"
+                      : "text-[13.5px] sm:text-sm leading-[1.82] text-[var(--text-secondary)]"
+                  }
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {/* Warm life-tip accent bar */}
           {greeting?.lifeTip ? (
-            <p className="text-[13.5px] leading-relaxed text-[var(--text-main)]">
-              <span className="text-[var(--text-muted)]">今天的小事：</span>
-              {greeting.lifeTip}
-            </p>
+            <div className="rounded-lg bg-[var(--bg-card-elevated)]/75 border-l-2 border-l-[var(--accent-gold)]/70 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--text-main)]">
+              <span className="text-[var(--accent-gold)] font-medium mr-1">今天的小事：</span>
+              <span>{greeting.lifeTip}</span>
+            </div>
           ) : null}
-          <div className="flex flex-wrap gap-2 pt-0.5">
+
+          {/* Two signature tactile pill actions */}
+          <div className="flex flex-wrap gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => (onOpenCompanion ? onOpenCompanion() : scrollTo("spirit-sanctuary"))}
-              className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-medium text-white"
+              className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-medium text-white cursor-pointer touch-manipulation"
             >
               陪{mascot.nameZh}互動
             </button>
             <button
               type="button"
               onClick={() => (onOpenDaily ? onOpenDaily() : scrollTo("daily-hub"))}
-              className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full border border-[var(--accent-brand)]/50 px-5 py-2.5 text-sm font-medium text-[var(--accent-brand)]"
+              className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full border border-[var(--accent-brand)]/45 px-5 py-2.5 text-sm font-medium text-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)]/50 transition-colors cursor-pointer touch-manipulation"
             >
               看今日運勢
             </button>

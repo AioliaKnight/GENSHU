@@ -2,7 +2,6 @@
 
 import React, { useMemo } from "react";
 import type { ZiWeiPalaceView, ZiWeiPlateType, ZiWeiResult } from "@/lib/types";
-import { InfoExplainer } from "@/components/common/InfoExplainer";
 import {
   HIGHLIGHT_FILTER_OPTIONS,
   SIHUA_BADGE,
@@ -430,18 +429,6 @@ export function ZiWeiChartControls({
               ))}
             </div>
           </div>
-
-          <InfoExplainer
-            compact
-            label="看盤要訣"
-            title="「三代疊宮 × 分宮星曜語境 × 飛星四化」紫微看盤導覽"
-            summary="點擊十二宮任一格，即時展開該宮專屬的「白話總結 × 主星與雙星化學 × 避雷直斷與飛星落宮 × 雜曜與神煞」。"
-            details={[
-              "盤面上方常駐「本命原局 / 大限疊宮 / 流年」切換與「飛星連線」開關；切到大限層還可滑選任一十年大限。",
-              "點盤心格局名展開成格條件與實戰策論；點盤下「四化」任一顆直接跳轉落宮。",
-              "下方「流年與流月運限」點選農曆流月時，盤面會同步亮出「月命」標記，方便對照三方四正。",
-            ]}
-          />
         </div>
       )}
     </div>

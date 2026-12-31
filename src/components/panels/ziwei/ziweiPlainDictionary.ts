@@ -196,6 +196,9 @@ export function explainSpecialPalacePlain(
 
 export function explainStanceFriendly(stance: string): string {
   const s = stance.trim();
+  if (s.includes("先守後攻")) {
+    return "上半年先穩住節奏、把基本盤顧好，等條件明朗再逐步推進。";
+  }
   if (s.includes("攻") || s.includes("進取") || s.includes("開拓") || s.includes("順風")) {
     return "適合把想做的事情往前推進，但記得留好底牌。";
   }

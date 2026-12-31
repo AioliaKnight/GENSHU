@@ -42,10 +42,12 @@ export function LiuYaoPanel({
   pendingCast,
   onConsumePendingCast,
   onOpenIching,
+  embedded = false,
 }: {
   pendingCast?: LiuYaoHandoffPayload | null;
   onConsumePendingCast?: () => void;
   onOpenIching?: (binary: string, movingLines: number[], openModal?: boolean) => void;
+  embedded?: boolean;
 } = {}) {
   const [oracleMode, setOracleModeState] = useState<"liuyao" | "daliuren">(() =>
     readUrlSubTab(["liuyao", "daliuren"] as const, "liuyao")
@@ -132,6 +134,57 @@ export function LiuYaoPanel({
     }
   };
 
+  const renderFrame = ({
+    backdropMotif,
+    eyebrow,
+    sealLabel,
+    title,
+    icon,
+    subtitle,
+    actions,
+    children,
+  }: {
+    backdropMotif: "iching";
+    eyebrow: string;
+    sealLabel: string;
+    title: string;
+    icon: React.ReactNode;
+    subtitle: string;
+    actions: React.ReactNode;
+    children: React.ReactNode;
+  }) => {
+    if (embedded) {
+      return (
+        <section className="surface-card rounded-lg p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]/75">
+            <div className="space-y-1 min-w-0">
+              <h3 className="font-serif-editorial text-base sm:text-lg font-medium text-[var(--text-main)] flex items-center gap-2">
+                <span className="tone-brand shrink-0 inline-flex items-center">{icon}</span>
+                <span>{title}</span>
+              </h3>
+              <p className="text-[12.5px] text-[var(--text-muted)] leading-[1.65]">{subtitle}</p>
+            </div>
+            <div className="shrink-0">{actions}</div>
+          </div>
+          {children}
+        </section>
+      );
+    }
+    return (
+      <SongFolioHero
+        backdropMotif={backdropMotif}
+        eyebrow={eyebrow}
+        sealLabel={sealLabel}
+        title={title}
+        icon={icon}
+        subtitle={subtitle}
+        actions={actions}
+      >
+        {children}
+      </SongFolioHero>
+    );
+  };
+
   return (
     <div className="space-y-4 sm:space-y-5 pb-16 md:pb-4 pr-1 sm:pr-0">
       {/* Dual Eastern Oracle Switcher: LiuYao | DaLiuRen */}
@@ -176,14 +229,14 @@ export function LiuYaoPanel({
 
       {oracleMode === "daliuren" ? (
         <div className="space-y-5 animate-tab-enter">
-          <SongFolioHero
-          backdropMotif="iching"
-            eyebrow="04 · DA LIU REN ORACLE"
-            sealLabel="卷十三・大六壬課"
-            title="《大六壬指南》即時月將三傳起課"
-            icon={<Shield className="w-4 h-4" />}
-            subtitle="節氣月將加臨占時，排出九宗門課體與三傳十二天將。"
-            actions={
+          {renderFrame({
+            backdropMotif: "iching",
+            eyebrow: "04 · DA LIU REN ORACLE",
+            sealLabel: "卷十三・大六壬課",
+            title: "《大六壬指南》即時月將三傳起課",
+            icon: <Shield className="w-4 h-4" />,
+            subtitle: "節氣月將加臨占時，排出九宗門課體與三傳十二天將。",
+            actions: (
               <InfoExplainer
                 compact
                 label="斷課要訣"
@@ -194,42 +247,45 @@ export function LiuYaoPanel({
                   "十二天將：貴人、青龍、六合、太常、太陰、天后為六吉將；騰蛇、勾陳、白虎、玄武為風險警戒將，能精準點出隱患來源。",
                 ]}
               />
-            }
-          >
-            <div className="flex flex-wrap gap-1.5">
-              {SAMPLE_QUESTIONS.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => {
-                    setQuestion(q);
-                    runDaLiuRen(q);
-                  }}
-                  className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-md btn-secondary cursor-pointer whitespace-normal text-left leading-snug max-w-full"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
+            ),
+            children: (
+              <>
+                <div className="flex flex-wrap gap-1.5">
+                  {SAMPLE_QUESTIONS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => {
+                        setQuestion(q);
+                        runDaLiuRen(q);
+                      }}
+                      className="text-[length:var(--type-meta)] px-2.5 py-1.5 rounded-md btn-secondary cursor-pointer whitespace-normal text-left leading-snug max-w-full"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
 
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <input
-                type="text"
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="輸入想占測的人事合作、事業走向或談判決策..."
-                className="flex-1 px-3.5 py-2.5 rounded-lg mingli-field text-sm"
-              />
-              <button
-                type="button"
-                onClick={() => runDaLiuRen()}
-                className="px-5 py-2.5 rounded-lg btn-imperial font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-              >
-                <Sparkles className="w-4 h-4" />
-                立即起大六壬課
-              </button>
-            </div>
-          </SongFolioHero>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    type="text"
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="輸入想占測的人事合作、事業走向或談判決策..."
+                    className="flex-1 px-3.5 py-2.5 rounded-lg mingli-field text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => runDaLiuRen()}
+                    className="px-5 py-2.5 rounded-lg btn-imperial font-medium text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    立即起大六壬課
+                  </button>
+                </div>
+              </>
+            ),
+          })}
 
           {daliurenResult && (
             <div className="space-y-4">
@@ -359,14 +415,14 @@ export function LiuYaoPanel({
       ) : (
         <div className="space-y-5 animate-tab-enter">
       {/* Casting Controls */}
-      <SongFolioHero
-          backdropMotif="iching"
-        eyebrow="04 · LIU YAO HEXAGRAM ORACLE"
-        sealLabel="卷十三・京房六爻"
-        title="京房八宮傳統六爻（納甲筮法）"
-        icon={<Coins className="w-4 h-4" />}
-        subtitle="自動完成京房八宮定世應、納甲地支、六親、六神、旬空與動變推算。"
-        actions={
+      {renderFrame({
+        backdropMotif: "iching",
+        eyebrow: "04 · LIU YAO HEXAGRAM ORACLE",
+        sealLabel: "卷十三・京房六爻",
+        title: "京房八宮傳統六爻（納甲筮法）",
+        icon: <Coins className="w-4 h-4" />,
+        subtitle: "自動完成京房八宮定世應、納甲地支、六親、六神、旬空與動變推算。",
+        actions: (
           <div className="flex flex-wrap items-center gap-1.5">
             <div className="inline-flex rounded-lg p-0.5 segmented-track text-xs">
               {(
@@ -380,7 +436,7 @@ export function LiuYaoPanel({
                   key={m}
                   type="button"
                   onClick={() => setMethod(m)}
-                  className={`px-2.5 py-1 rounded-md cursor-pointer font-semibold transition-colors ${
+                  className={`min-h-[40px] px-2.5 py-1 rounded-md cursor-pointer font-medium transition-colors ${
                     method === m
                       ? "btn-imperial"
                       : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -402,8 +458,9 @@ export function LiuYaoPanel({
               ]}
             />
           </div>
-        }
-      >
+        ),
+        children: (
+          <>
 
         {/* Recent Saved Divination History */}
         {history.length > 0 && (
@@ -500,7 +557,9 @@ export function LiuYaoPanel({
             }}
           />
         )}
-      </SongFolioHero>
+          </>
+        ),
+      })}
 
       {/* Hexagram Display */}
       {result ? (

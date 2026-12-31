@@ -1,6 +1,5 @@
 "use client";
 
-import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -148,7 +147,6 @@ export function DailyBriefingCard({
       aria-label="今日運勢與黃曆簡報"
       className="relative overflow-hidden surface-card rounded-2xl p-4 sm:p-5 border border-[var(--border-subtle)] space-y-4"
     >
-      <SongCornerMarks size="sm" />
       {/* Header Row: Segmented Switcher + Date / Lunar Stamp */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div

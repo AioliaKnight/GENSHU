@@ -3,33 +3,23 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import {
-  Activity,
-  ArrowUpRight,
   Bell,
   BellRing,
   BookOpen,
-  Calendar,
   ChevronRight,
-  Columns2,
-  Grid2x2,
-  HardDrive,
   Search,
-  ShieldCheck,
-  Sparkles,
   Star,
-  Wand2,
-  X,
 } from "lucide-react";
-import { BrandEmblem, BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
+import { BrandLockup, SongColophonRule } from "@/components/common/BrandEmblem";
 import { GenshuHallIcon, getHallIconByRoute } from "@/components/brand/GenshuHallIcons";
 import { MascotHeroCard } from "@/components/home/MascotHeroCard";
+import { HomeEditorialShowcaseSection } from "@/components/home/HomeEditorialShowcaseSection";
+import { HomeStudioDirectorySection } from "@/components/home/HomeStudioDirectorySection";
 import { useHomeGreeting } from "@/components/home/useHomeGreeting";
-import { SongCornerMarks } from "@/components/common/EditorialPrimitives";
 import { TaijiThemeToggle } from "@/components/common/TaijiThemeToggle";
 import {
   CORE_STUDIO_QUICK_LINKS,
@@ -145,42 +135,6 @@ const SettlingAchievementsModal = dynamic(
 
 const SONG_EASE = [0.22, 1, 0.36, 1] as const;
 
-const FLAGSHIP_TILES = [
-  {
-    kiln: "flagship" as const,
-    href: "/overview",
-    title: "十脈總論",
-    sub: "天賦全貌",
-  },
-  {
-    kiln: "bazi" as const,
-    href: "/bazi",
-    title: "子平八字",
-    sub: "真太陽時",
-  },
-  {
-    kiln: "ziwei" as const,
-    href: "/ziwei",
-    title: "紫微斗數",
-    sub: "飛星四化",
-  },
-  {
-    kiln: "tarot" as const,
-    href: "/tarot",
-    title: "玄樞塔羅",
-    sub: "今日與占卜",
-  },
-] as const;
-
-const LAYER_SHORT_LABELS: Record<string, string> = {
-  "01": "總覽",
-  "02": "東方",
-  "03": "西方",
-  "04": "占決",
-  "05": "行運",
-  "06": "造物",
-};
-
 /**
  * Ambient Song-Edition Celestial Orbital Ring for the App Home Hero.
  * Echoes the Login armillary aesthetic while remaining whisper-quiet & reduced-motion safe.
@@ -254,7 +208,6 @@ export function AppHomeClient() {
   const [emaDaysCount, setEmaDaysCount] = useState(0);
 
   const [dailyHubTab, setDailyHubTab] = useState<"briefing" | "companion">("briefing");
-  const [showBothDaily, setShowBothDaily] = useState(false);
   const [shelfTab, setShelfTab] = useState<"profiles" | "logs">("profiles");
   const [activeLayerCode, setActiveLayerCode] = useState<string>(NAV_GROUPS[0]?.code ?? "01");
   const [showAllLayers, setShowAllLayers] = useState(false);
@@ -289,7 +242,6 @@ export function AppHomeClient() {
   const [showAchievementsModal, setShowAchievementsModal] = useState(false);
   const [achievementsModalTab, setAchievementsModalTab] = useState<"checkin" | "achievements">("checkin");
   const [activeMascot, setActiveMascot] = useState<MascotId>("yaoni");
-  const [heroMascotWhisper, setHeroMascotWhisper] = useState<MascotBubblePayload | null>(null);
   const [mascotBondXp, setMascotBondXp] = useState<MascotBondXpMap>({ ...DEFAULT_MASCOT_BOND_XP });
   const bondXp = mascotBondXp.xuanhu + mascotBondXp.shuhe + mascotBondXp.yaoni;
   const [sealStreak, setSealStreak] = useState<number>(0);
@@ -921,9 +873,6 @@ export function AppHomeClient() {
     .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
     .slice(0, 4);
 
-  const selectedLayer =
-    NAV_GROUPS.find((g) => g.code === activeLayerCode) ?? NAV_GROUPS[0];
-
   const fadeUp = (delay = 0) =>
     prefersReduced
       ? {}
@@ -948,7 +897,7 @@ export function AppHomeClient() {
           center={
             <nav
               aria-label="桌面精選工具導覽"
-              className={`hidden lg:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
+              className={`hidden xl:flex ${MASTHEAD_NAV_TRACK_CLASS}`}
             >
               {CORE_STUDIO_QUICK_LINKS.map((navItem) => {
                 const hallId = getHallIconByRoute(navItem.href);
@@ -1025,405 +974,137 @@ export function AppHomeClient() {
 
         <main
           id="main-content"
-          className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5"
+          className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-7"
         >
           <PwaInstallBanner />
-          <MascotHeroCard seasonal={homeSeasonal} activeMascot={activeMascot} onSelectMascot={setActiveMascot} userName={activeName || undefined} onOpenDaily={() => { setDailyHubTab("briefing"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} onOpenCompanion={() => { setDailyHubTab("companion"); requestAnimationFrame(() => document.getElementById("daily-hub")?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
 
-          {/* 1. Unified Celestial Shichen Hero & Active Profile Card — CIS v7.6 Song Monograph */}
+          {/* Preserved 0e06892 MascotHeroCard (4:5 artwork + refined editorial greeting) */}
+          <m.div {...fadeUp(0)}>
+            <MascotHeroCard
+              seasonal={homeSeasonal}
+              activeMascot={activeMascot}
+              onSelectMascot={setActiveMascot}
+              userName={activeName || undefined}
+              shichenLabel={timeMeta.shichen}
+              lunarDateLabel={hydrated ? dailyBriefing.lunarDateLabel : undefined}
+              dayGanZhi={hydrated ? dailyBriefing.almanac.dayGanZhi : undefined}
+              halo={<ShichenCelestialHalo />}
+              onOpenDaily={() => {
+                setDailyHubTab("briefing");
+                window.requestAnimationFrame(() =>
+                  document.getElementById("daily-hub")?.scrollIntoView({
+                    behavior: prefersReduced ? "auto" : "smooth",
+                    block: "start",
+                  })
+                );
+              }}
+              onOpenCompanion={() => {
+                setDailyHubTab("companion");
+                window.requestAnimationFrame(() =>
+                  document.getElementById("daily-hub")?.scrollIntoView({
+                    behavior: prefersReduced ? "auto" : "smooth",
+                    block: "start",
+                  })
+                );
+              }}
+            />
+          </m.div>
+
+          {/* Zone A & Zone B: Minimalist Ribbon + 3-Column Feature Showcase + Ritual/Intent Bar */}
+          <m.div {...fadeUp(0.05)}>
+            <HomeEditorialShowcaseSection
+              shichenLabel={timeMeta.shichen}
+              dayGanZhi={hydrated ? dailyBriefing.almanac.dayGanZhi : undefined}
+              dailyBriefing={dailyBriefing}
+              hydrated={hydrated}
+              isAuthenticated={authSession.authenticated}
+              onOpenCloudDialog={() => setShowCloudDialog(true)}
+              activeName={activeName}
+              activeBirthSummary={activeBirthSummary || ""}
+              activeGender={activeForm?.gender}
+              hasActiveForm={Boolean(activeForm)}
+              sealedToday={sealedToday}
+              settlingStreak={settlingMetrics.currentStreak}
+              emaDaysCount={emaDaysCount}
+              onOpenSettlingModal={() => setShowSettlingModal(true)}
+            />
+          </m.div>
+
+          {/* Zone C: Dual-Column Modern Dashboard (Daily Hub + Sticky Study Card) */}
           <m.section
-            {...fadeUp(0)}
-            className="relative antique-frame archival-corner-frame rounded-2xl p-5 sm:p-6 overflow-hidden"
+            {...fadeUp(0.1)}
+            id="daily-hub"
+            aria-label="今日中樞與我的書房"
+            className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"
           >
-            <div className="song-hero-glaze" aria-hidden="true" />
-            {/* Bespoke Song-Dynasty Misty Celadon Mountain Horizon Backdrop */}
-            <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-              <Image
-                src="/brand/home-study-horizon.jpg"
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 1152px"
-                className={`object-cover object-right transition-opacity duration-500 ${
-                  isYin ? "opacity-[0.12] mix-blend-screen" : "opacity-[0.52]"
-                }`}
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-card)]/90 via-[var(--bg-card)]/55 to-transparent" />
-            </div>
-            <SongCornerMarks size="md" className="z-10" />
-            <ShichenCelestialHalo />
-
-            <div className="relative z-10 space-y-4">
-              {/* Top Shichen & Storage Status Pill Row */}
-              <div className="flex items-center justify-between gap-2 text-[length:var(--type-meta)] font-mono tracking-[0.12em] text-[var(--text-muted)]">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="px-2 py-0.5 rounded-md pill-brand font-bold shrink-0">
-                    {timeMeta.shichen}
-                  </span>
-                  {timeMeta.dateLabel && <span className="truncate">{timeMeta.dateLabel}</span>}
-                  {hydrated && (
-                    <span className="hidden sm:inline-flex items-center gap-1 text-xs font-serif-editorial text-[var(--text-secondary)] shrink-0">
-                      <span>·</span>
-                      <span>{dailyBriefing.lunarDateLabel}</span>
-                      <span>·</span>
-                      <span>{dailyBriefing.almanac.dayGanZhi}日</span>
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowCloudDialog(true)}
-                  className="inline-flex min-h-[40px] items-center gap-1 px-2 -mr-2 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer shrink-0 touch-manipulation"
-                >
-                  {authSession.authenticated ? (
-                    <>
-                      <ShieldCheck className="w-3 h-3 tone-jade" />
-                      <span>雲端已連</span>
-                    </>
-                  ) : (
-                    <>
-                      <HardDrive className="w-3 h-3 tone-gold" />
-                      <span>本機金庫</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Clean Greeting + Shichen-Aware GENSHU Mascot Trio Companion */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <h1 className="font-serif-editorial text-2xl sm:text-[28px] font-bold tracking-[0.03em] text-[var(--text-main)] leading-snug">
-                      {activeName ? `${activeName}，${timeMeta.greeting}` : timeMeta.greeting}
-                    </h1>
-                  </div>
-                  <p className="text-xs sm:text-[13px] text-[var(--text-secondary)]">
-                    {timeMeta.cue}
-                  </p>
-                </div>
-                <GenshuMascotScene
-                  scene={
-                    !activeForm
-                      ? "home-newcomer"
-                      : timeMeta.shichen === "亥時" ||
-                        timeMeta.shichen === "子時" ||
-                        timeMeta.shichen === "丑時" ||
-                        timeMeta.shichen === "寅時"
-                      ? "home-night"
-                      : timeMeta.shichen === "卯時" ||
-                        timeMeta.shichen === "辰時" ||
-                        timeMeta.shichen === "巳時"
-                      ? "home-morning"
-                      : timeMeta.shichen === "午時" || timeMeta.shichen === "未時"
-                      ? "home-midday"
-                      : "home-dusk"
-                  }
-                  preferredMascot={activeMascot}
-                  size={64}
-                  showFloatingBubble={false}
-                  onBubbleChange={setHeroMascotWhisper}
-                />
-              </div>
-
-              {/* Zero-Clip Inline Hero Mascot Whisper Drawer */}
-              <AnimatePresence>
-                {heroMascotWhisper && (
-                  <m.div
-                    key={`hero-whisper-${heroMascotWhisper.mascotName}`}
-                    role="status"
-                    initial={prefersReduced ? false : { opacity: 0, height: 0, y: -4 }}
-                    animate={{ opacity: 1, height: "auto", y: 0 }}
-                    exit={prefersReduced ? undefined : { opacity: 0, height: 0, y: -4 }}
-                    transition={{ duration: 0.22, ease: SONG_EASE }}
-                    className="overflow-visible"
-                  >
-                    <div className="relative rounded-xl surface-elevated border border-[var(--accent-brand)]/40 px-3.5 py-2.5 flex items-start justify-between gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-1.5 right-7 w-2.5 h-2.5 rotate-45 bg-[var(--bg-card-elevated)] border-t border-l border-[var(--accent-brand)]/40"
-                      />
-                      <m.p
-                        key={heroMascotWhisper.seq}
-                        initial={prefersReduced ? false : { opacity: 0.45, y: 2 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.16, ease: SONG_EASE }}
-                        className="relative text-[13px] sm:text-[13.5px] font-serif-editorial text-[var(--text-main)] leading-[1.75]"
-                      >
-                        <span className="tone-brand font-bold mr-1">
-                          {heroMascotWhisper.mascotName}：
-                        </span>
-                        <span>{heroMascotWhisper.text}</span>
-                      </m.p>
-                      <button
-                        type="button"
-                        onClick={() => setHeroMascotWhisper(null)}
-                        aria-label="關閉靈獸對話"
-                        className="relative shrink-0 min-w-[36px] min-h-[40px] inline-flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </m.div>
-                )}
-              </AnimatePresence>
-
-              {/* Quiet Daily One-Liner Divider */}
-              {hydrated && dailyBriefing?.headline && (
-                <div className="pt-3 border-t border-[var(--accent-gold)]/25 flex items-baseline gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 text-[length:var(--type-meta)] font-mono tracking-[0.12em] tone-gold font-medium shrink-0">
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[var(--accent-gold)]/80 shrink-0" aria-hidden="true" />
-                    <span>{dailyBriefing.focusTag || "今日一句"}</span>
-                  </span>
-                  <p className="text-[13.5px] sm:text-sm font-serif-editorial text-[var(--text-main)] leading-[1.78]">
-                    {dailyBriefing.headline}
-                  </p>
-                </div>
-              )}
-
-              {/* Compact Embedded Active Profile & Primary Action */}
-              <m.div
-                whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-                transition={{ duration: 0.14 }}
-              >
-                <Link
-                  href={activeForm ? "/overview" : "/onboarding"}
-                  className="flex items-center justify-between gap-3 rounded-xl surface-elevated border border-[var(--border-strong)]/70 border-l-2 border-l-[var(--accent-brand)]/75 hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-serif-editorial font-bold text-sm shrink-0 ${
-                        activeForm?.gender === "female"
-                          ? "monogram-seal-female"
-                          : "monogram-seal-male"
-                      }`}
-                    >
-                      {(activeName || "玄").slice(0, 1)}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-bold text-[13.5px] text-[var(--text-main)] truncate">
-                        {activeName || "建立你的專屬命盤"}
-                      </div>
-                      <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] truncate mt-0.5">
-                        {activeBirthSummary || "輸入出生時間，同步開啟東西方十脈與每日運勢"}
-                      </div>
-                    </div>
-                  </div>
-
-                  <span className="min-h-[40px] px-3.5 py-1.5 rounded-lg btn-imperial text-xs font-semibold inline-flex items-center gap-1 shrink-0">
-                    <span>{activeForm ? "十脈總論" : "開始排盤"}</span>
-                    <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              </m.div>
-
-              {/* Above-the-Fold 4-Tile Daily Quick-Action Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => setShowSettlingModal(true)}
-                  className={`min-h-[56px] rounded-xl px-3 py-2.5 border text-left transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2.5 cursor-pointer group ${
-                    sealedToday
-                      ? "pill-jade border-[var(--accent-jade)]/45 hover:opacity-90"
-                      : "surface-elevated border-[var(--accent-cinnabar)]/40 hover:border-[var(--accent-cinnabar)]"
-                  }`}
-                >
-                  <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                    <Sparkles className={`w-4 h-4 ${sealedToday ? "tone-jade" : "tone-cinnabar"}`} />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="font-serif-editorial font-semibold text-xs text-[var(--text-main)] truncate">
-                      {sealedToday ? "今日已定心" : "今日定心"}
-                    </div>
-                    <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
-                      {hydrated && settlingMetrics.currentStreak > 0
-                        ? `連續 ${settlingMetrics.currentStreak} 天`
-                        : "1 分鐘靜心"}
-                    </div>
-                  </div>
-                </button>
-
-                {[
-                  {
-                    href: "/tarot",
-                    icon: Wand2,
-                    useTarotEmblem: true,
-                    title: "玄樞塔羅",
-                    sub: "今日一牌與占卜",
-                    tone: "tone-gold",
-                  },
-                  {
-                    href: "/timing",
-                    icon: Calendar,
-                    useTarotEmblem: false,
-                    title: "今日吉時",
-                    sub: "時辰與方位",
-                    tone: "tone-brand",
-                  },
-                  {
-                    href: "/living-chart",
-                    icon: Activity,
-                    useTarotEmblem: false,
-                    title: "活盤脈搏",
-                    sub: hydrated && emaDaysCount > 0 ? `已記 ${emaDaysCount} 天` : "15 秒打卡",
-                    tone: "tone-jade",
-                  },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="rounded-xl surface-elevated px-3 py-2.5 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-center gap-2.5 group min-w-0"
-                    >
-                      {item.useTarotEmblem ? (
-                        <BrandEmblem size={32} kiln="tarot" />
-                      ) : (
-                        <span className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                          <Icon className={`w-4 h-4 ${item.tone}`} />
-                        </span>
-                      )}
-                      <div className="min-w-0">
-                        <div className="font-serif-editorial font-semibold text-xs text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors truncate">
-                          {item.title}
-                        </div>
-                        <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
-                          {item.sub}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </m.section>
-
-          {/* 01. Unified Progressive-Disclosure Daily Hub (Briefing | Mascot Companion + Live Sky Strip) */}
-          <m.section {...fadeUp(0.04)} id="daily-hub" aria-label="今日中樞" className="scroll-mt-20 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold tone-gold tracking-[0.14em]">01</span>
-                <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
-                <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
+            {/* Left 8 cols: Today's Hub */}
+            <div className="lg:col-span-8 space-y-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
+                <h2 className="font-serif-editorial text-base font-medium text-[var(--text-main)] tracking-[0.02em]">
                   今日中樞
                 </h2>
-              </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {!showBothDaily && (
-                  <div
-                    role="tablist"
-                    aria-label="今日中樞切換"
-                    className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
-                  >
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={dailyHubTab === "briefing"}
-                      onClick={() => setDailyHubTab("briefing")}
-                      className={`relative min-h-[40px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
-                        dailyHubTab === "briefing"
-                          ? "text-[var(--text-main)]"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      {dailyHubTab === "briefing" && (
-                        <m.span
-                          layoutId="home-daily-hub-pill"
-                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                          className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
-                        />
-                      )}
-                      <span className="relative z-10 inline-flex items-center gap-1.5">
-                        <span>氣運與黃曆</span>
-                        {hydrated && (
-                          <span className="text-[length:var(--type-meta)] font-mono tone-gold">
-                            {dailyBriefing.almanac.dayGanZhi}日
-                          </span>
-                        )}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={dailyHubTab === "companion"}
-                      onClick={() => setDailyHubTab("companion")}
-                      className={`relative min-h-[40px] px-3 py-1.5 rounded-[10px] text-xs font-serif-editorial font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
-                        dailyHubTab === "companion"
-                          ? "text-[var(--text-main)]"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                      }`}
-                    >
-                      {dailyHubTab === "companion" && (
-                        <m.span
-                          layoutId="home-daily-hub-pill"
-                          transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                          className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
-                        />
-                      )}
-                      <span className="relative z-10 inline-flex items-center gap-1.5">
-                        <span>靈獸陪伴閣</span>
-                        <span className="text-[length:var(--type-meta)] font-mono tone-brand">
-                          {GENSHU_MASCOT_TRIO[activeMascot].nameZh}
-                        </span>
-                      </span>
-                    </button>
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setShowBothDaily((v) => !v)}
-                  className="min-h-[40px] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-card border border-[var(--border-subtle)] cursor-pointer transition-colors touch-manipulation"
+                <div
+                  role="tablist"
+                  aria-label="今日中樞切換"
+                  className="inline-flex flex-wrap items-center gap-1 p-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)]"
                 >
-                  <Columns2 className="w-3.5 h-3.5" />
-                  <span>{showBothDaily ? "單區聚焦" : "雙區展開"}</span>
-                </button>
-              </div>
-            </div>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={dailyHubTab === "briefing"}
+                    onClick={() => setDailyHubTab("briefing")}
+                    className={`relative min-h-[40px] px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+                      dailyHubTab === "briefing"
+                        ? "text-[var(--text-main)]"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {dailyHubTab === "briefing" && (
+                      <m.span
+                        layoutId="home-daily-hub-pill"
+                        transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                        className="absolute inset-0 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      <span>氣運與黃曆</span>
+                      {hydrated && (
+                        <span className="text-[length:var(--type-meta)] font-mono tone-gold">
+                          {dailyBriefing.almanac.dayGanZhi}日
+                        </span>
+                      )}
+                    </span>
+                  </button>
 
-            {showBothDaily ? (
-              <div className="space-y-4">
-                <DailyBriefingCard
-                  briefing={dailyBriefing}
-                  selectedSignId={selectedSignId}
-                  natalSignId={natalSignId}
-                  onSelectSign={(id) => {
-                    setSelectedSignId(id);
-                    setHasCustomSign(true);
-                  }}
-                  notificationEnabled={isNotifActive}
-                  morningTime={notifSettings.morningTime || "08:00"}
-                  onOpenNotifications={() => setShowNotifModal(true)}
-                  sealedTodayOverride={sealedToday}
-                  onOpenSettlingRitual={() => setShowSettlingModal(true)}
-                />
-                <div id="spirit-sanctuary" className="scroll-mt-20">
-                <CompanionDockCard
-                  activeMascot={activeMascot}
-                  onSelectMascot={handleSelectMascot}
-                  mascotBondXp={mascotBondXp}
-                  dailyQuota={dailyQuota}
-                  streakCount={settlingMetrics.currentStreak}
-                  sealedToday={sealedToday}
-                  onOpenSettlingRitual={() => setShowSettlingModal(true)}
-                  onOpenAchievements={handleOpenAchievements}
-                  onAttemptInteraction={handleAttemptCompanionInteraction}
-                  onClaimComboBonus={handleClaimComboBonus}
-                  recent7Days={recent7Days}
-                  unlockedAchievementCount={unlockedAchievementCount}
-                  totalAchievementCount={evaluatedAchievements.length}
-                  unclaimedAchievementCount={unclaimedRewards.count}
-                  activeName={activeName || undefined}
-                  activeBirth={activeBirth}
-                  daysSinceLastVisit={daysSinceLastVisit}
-                  onClaimOccasionBonus={handleClaimOccasionBonus}
-                  onTrackCompanionActivity={handleTrackCompanionActivity}
-                />
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={dailyHubTab === "companion"}
+                    onClick={() => setDailyHubTab("companion")}
+                    className={`relative min-h-[40px] px-3 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
+                      dailyHubTab === "companion"
+                        ? "text-[var(--text-main)]"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    }`}
+                  >
+                    {dailyHubTab === "companion" && (
+                      <m.span
+                        layoutId="home-daily-hub-pill"
+                        transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                        className="absolute inset-0 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      <span>靈獸陪伴閣</span>
+                      <span className="text-[length:var(--type-meta)] font-mono tone-brand">
+                        {GENSHU_MASCOT_TRIO[activeMascot].nameZh}
+                      </span>
+                    </span>
+                  </button>
                 </div>
               </div>
-            ) : (
+
               <AnimatePresence mode="wait">
                 {dailyHubTab === "briefing" ? (
                   <m.div
@@ -1432,6 +1113,7 @@ export function AppHomeClient() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
                     transition={{ duration: 0.2, ease: SONG_EASE }}
+                    className="space-y-3"
                   >
                     <DailyBriefingCard
                       briefing={dailyBriefing}
@@ -1447,10 +1129,12 @@ export function AppHomeClient() {
                       sealedTodayOverride={sealedToday}
                       onOpenSettlingRitual={() => setShowSettlingModal(true)}
                     />
+                    <HomeLiveSkyStrip />
                   </m.div>
                 ) : (
                   <m.div
-                    key="daily-companion-pane" id="spirit-sanctuary"
+                    key="daily-companion-pane"
+                    id="spirit-sanctuary"
                     initial={prefersReduced ? false : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
@@ -1480,89 +1164,60 @@ export function AppHomeClient() {
                   </m.div>
                 )}
               </AnimatePresence>
-            )}
+            </div>
 
-            <HomeLiveSkyStrip />
-          </m.section>
-
-          {/* 02. Core Flagship Studios & Personal Shelf (Responsive 2-Column Pairing) */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between px-0.5">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold tone-gold tracking-[0.14em]">02</span>
-                <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
-                <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  核心工具與書房紀錄
+            {/* Right 4 cols: Modern Clean Study Card (Saved Profiles | Recent Logs) */}
+            <aside
+              aria-label="我的書房"
+              className="lg:col-span-4 lg:sticky lg:top-20 rounded-lg surface-card border border-[var(--border-subtle)] p-4 sm:p-5 space-y-3.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-serif-editorial text-base font-medium text-[var(--text-main)]">
+                  我的書房
                 </h2>
-              </div>
-              <Link
-                href="/cross"
-                className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline inline-flex items-center gap-0.5"
-              >
-                <span>十脈對照</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-          {/* 3. Four-Kiln Signature Grid (2×2 Balanced Flagship Cards) */}
-          <m.section {...fadeUp(0.08)} aria-label="四大工具">
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-              {FLAGSHIP_TILES.map((tile) => (
-                <m.div
-                  key={tile.href}
-                  whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                >
-                  <Link
-                    href={tile.href}
-                    className="relative overflow-hidden h-full surface-card rounded-2xl p-3.5 sm:p-4 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 transition-colors duration-200 flex flex-col justify-between gap-3 group"
+                {shelfTab === "profiles" ? (
+                  <div className="flex items-center gap-2.5 text-xs">
+                    {activeForm && (
+                      <Link
+                        href="/onboarding"
+                        className="min-h-[40px] inline-flex items-center font-medium tone-gold hover:underline"
+                      >
+                        新增命造
+                      </Link>
+                    )}
+                    <Link
+                      href="/overview"
+                      className="min-h-[40px] inline-flex items-center font-medium text-[var(--accent-brand)] hover:underline"
+                    >
+                      管理
+                    </Link>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowCloudDialog(true)}
+                    className="min-h-[40px] inline-flex items-center text-xs font-medium text-[var(--accent-brand)] hover:underline cursor-pointer"
                   >
-                    <SongCornerMarks size="sm" />
-                    <div className="relative z-10 flex items-start justify-between gap-2">
-                      <span className="inline-flex items-center justify-center rounded-full p-1 border border-[var(--accent-gold)]/30 bg-[var(--bg-card-elevated)]/65">
-                        <BrandEmblem size={30} kiln={tile.kiln} />
-                      </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                    <div>
-                      <div className="font-serif-editorial font-bold text-sm text-[var(--text-main)] group-hover:text-[var(--accent-brand)] transition-colors">
-                        {tile.title}
-                      </div>
-                      <div className="text-[length:var(--type-body)] text-[var(--text-muted)] mt-0.5">
-                        {tile.sub}
-                      </div>
-                    </div>
-                  </Link>
-                </m.div>
-              ))}
-            </div>
-          </m.section>
+                    備份
+                  </button>
+                )}
+              </div>
 
-            </div>
-          {/* 4. Unified Personal Shelf (Animated Segmented Switcher: 收藏命造 | 近期日誌) */}
-          <m.section
-            {...fadeUp(0.16)}
-            className="relative overflow-hidden lg:col-span-5 antique-frame rounded-2xl p-4 sm:p-5 space-y-3.5"
-          >
-            <SongCornerMarks size="sm" />
-            <div className="flex items-center justify-between gap-2">
               <div
                 role="tablist"
                 aria-label="我的書房紀錄"
-                className="inline-grid grid-cols-2 p-0.5 rounded-xl surface-elevated border border-[var(--border-subtle)]"
+                className="grid grid-cols-2 p-0.5 rounded-lg surface-elevated border border-[var(--border-subtle)]"
               >
                 {[
                   {
                     id: "profiles" as const,
-                    label: "命造",
+                    label: "收藏命造",
                     count: hydrated ? savedProfiles.length : 0,
                     icon: Star,
                   },
                   {
                     id: "logs" as const,
-                    label: "日誌",
+                    label: "近期日誌",
                     count: hydrated ? recentLogs.length : 0,
                     icon: BookOpen,
                   },
@@ -1576,7 +1231,7 @@ export function AppHomeClient() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setShelfTab(tab.id)}
-                      className={`relative px-3 py-1.5 rounded-[10px] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                      className={`relative min-h-[40px] px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors touch-manipulation ${
                         active ? "text-[var(--text-main)]" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                       }`}
                     >
@@ -1584,10 +1239,10 @@ export function AppHomeClient() {
                         <m.span
                           layoutId="home-shelf-pill"
                           transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                          className="absolute inset-0 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                          className="absolute inset-0 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)]"
                         />
                       )}
-                      <span className="relative z-10 inline-flex items-center gap-1">
+                      <span className="relative z-10 inline-flex items-center gap-1 whitespace-nowrap">
                         <Icon className="w-3.5 h-3.5 tone-brand" />
                         <span>{tab.label}</span>
                         {tab.count > 0 && (
@@ -1601,367 +1256,144 @@ export function AppHomeClient() {
                 })}
               </div>
 
-              {shelfTab === "profiles" ? (
-                <div className="flex items-center gap-3">
-                  {activeForm && (
-                    <Link
-                      href="/onboarding"
-                      className="text-[length:var(--type-meta)] font-medium tone-gold hover:underline"
-                    >
-                      新增命造
-                    </Link>
-                  )}
-                  <Link
-                    href="/overview"
-                    className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline"
-                  >
-                    管理
-                  </Link>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowCloudDialog(true)}
-                  className="text-[length:var(--type-meta)] font-medium tone-brand hover:underline cursor-pointer"
-                >
-                  備份
-                </button>
-              )}
-            </div>
-
-            <AnimatePresence mode="wait" initial={false}>
-              {shelfTab === "profiles" ? (
-                <m.div
-                  key="profiles"
-                  initial={prefersReduced ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18, ease: SONG_EASE }}
-                >
-                  {pinnedProfiles.length === 0 ? (
-                    activeForm ? (
-                      <Link
-                        href="/onboarding"
-                        className="flex items-center justify-between gap-3 rounded-xl reading-well border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3.5 py-3 transition-colors group"
-                      >
-                        <span className="text-xs text-[var(--text-muted)]">
-                          還沒有釘選的人，把最常惦記的那位放前面
-                        </span>
-                        <span className="text-xs font-semibold tone-brand inline-flex items-center gap-0.5 shrink-0">
-                          新增
-                          <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                        </span>
-                      </Link>
-                    ) : (
-                      <div className="flex items-center gap-3 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
-                        <GenshuMascotScene scene="home-empty-shelf" size={46} bubbleAlign="left" />
-                        <span>建立個人或親友檔案後，會自動收錄於此，方便隨時切換對照。</span>
-                      </div>
-                    )
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {pinnedProfiles.map((p) => (
-                        <m.button
-                          key={p.id}
-                          type="button"
-                          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                          onClick={() => handleQuickSwitchProfile(p)}
-                          className="text-left rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 flex items-center gap-2.5 cursor-pointer transition-colors"
-                        >
-                          <span
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center font-serif-editorial font-semibold text-xs shrink-0 ${
-                              p.gender === "female"
-                                ? "monogram-seal-female"
-                                : "monogram-seal-male"
-                            }`}
-                          >
-                            {(p.name || "緣").slice(0, 1)}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-xs font-semibold text-[var(--text-main)] truncate">
-                              {p.name}
-                            </div>
-                            <div className="text-xs font-mono text-[var(--text-muted)] truncate">
-                              {p.date} · {p.tag || "本人"}
-                            </div>
-                          </div>
-                          <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-                        </m.button>
-                      ))}
-                    </div>
-                  )}
-                </m.div>
-              ) : (
-                <m.div
-                  key="logs"
-                  initial={prefersReduced ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18, ease: SONG_EASE }}
-                >
-                  {recentLogs.length === 0 ? (
-                    <div className="flex items-center justify-between gap-2 rounded-xl reading-well border border-[var(--border-subtle)] px-3.5 py-3 text-xs">
-                      <span className="text-[var(--text-muted)]">尚無近期占卜紀錄</span>
-                      <div className="flex items-center gap-3 font-bold shrink-0">
-                        <Link href="/tarot" className="tone-brand hover:underline">
-                          塔羅
-                        </Link>
-                        <Link href="/runes" className="tone-gold hover:underline">
-                          盧恩
-                        </Link>
-                        <Link href="/liuyao" className="text-[var(--text-main)] hover:underline">
-                          六爻
-                        </Link>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-1.5">
-                      {recentLogs.map((log) => (
-                        <Link
-                          key={log.id}
-                          href={
-                            log.kind === "tarot"
-                              ? "/tarot"
-                              : log.kind === "runes"
-                              ? "/runes"
-                              : "/liuyao"
-                          }
-                          className="flex items-center justify-between gap-2 rounded-xl surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] px-3 py-2.5 transition-colors"
-                        >
-                          <div className="min-w-0">
-                            <div className="text-xs font-semibold text-[var(--text-main)] truncate">
-                              {log.title}
-                            </div>
-                            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
-                              {log.question || log.summary}
-                            </div>
-                          </div>
-                          <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
-                            {log.createdAt}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </m.div>
-              )}
-            </AnimatePresence>
-          </m.section>
-
-          </div>
-          </div>
-
-          {/* 5. Interactive 6-Layer Studio Index + Instant 20-Studio Filter (Zero Scroll Wall) */}
-          <m.section ref={studioSectionRef} {...fadeUp(0.21)} className="studio-index-panel relative overflow-hidden rounded-[20px] px-3.5 py-4 sm:px-5 sm:py-5 space-y-3.5 scroll-mt-20">
-            <div className="flex items-center justify-between px-0.5">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold tone-gold tracking-[0.14em]">03</span>
-                <span className="w-1 h-1 rotate-45 bg-[var(--accent-gold)]/75 shrink-0" aria-hidden="true" />
-                <h2 className="font-serif-editorial text-[15px] font-bold text-[var(--text-main)] tracking-[0.04em]">
-                  想看哪一門，直接進去
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowAllLayers((v) => !v)}
-                className="text-[length:var(--type-meta)] font-medium text-[var(--text-muted)] hover:text-[var(--accent-brand)] inline-flex items-center gap-1 cursor-pointer transition-colors"
-              >
-                <Grid2x2 className="w-3.5 h-3.5" />
-                <span>{showAllLayers ? "分層收合" : "展開全部"}</span>
-              </button>
-            </div>
-
-            {/* Inline 20-Studio Quick Search Bar */}
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                ref={studioSearchRef}
-                type="search"
-                value={studioQuery}
-                onChange={(e) => setStudioQuery(e.target.value)}
-                placeholder="搜尋：八字、塔羅、合盤"
-                aria-label="搜尋功能"
-                className="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl surface-card border border-[var(--border-subtle)] focus:border-[var(--accent-brand)] focus:outline-none text-base sm:text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] transition-colors"
-              />
-              {studioQuery && (
-                <button
-                  type="button"
-                  onClick={() => setStudioQuery("")}
-                  aria-label="清除搜尋字詞"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-
-            {normalizedStudioQuery ? (
-              filteredStudioItems.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                  {filteredStudioItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.key}
-                        href={getPathForTab(item.key)}
-                        className="surface-card rounded-xl px-3.5 py-3 border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] transition-colors flex items-start justify-between gap-2.5 group"
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <span className="w-8 h-8 rounded-lg surface-elevated border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5">
-                            <Icon className="w-4 h-4 tone-brand" />
-                          </span>
-                          <div className="min-w-0">
-                            <div className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors">
-                              {item.label}
-                            </div>
-                            <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] line-clamp-1 mt-0.5">
-                              {item.desc}
-                            </div>
-                          </div>
-                        </div>
-                        <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0 mt-1" />
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="rounded-xl reading-well border border-[var(--border-subtle)] px-4 py-3 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
-                  <span>找不到符合「{studioQuery}」的工具，試試八字、紫微、塔羅或合盤。</span>
-                  <button
-                    type="button"
-                    onClick={() => setStudioQuery("")}
-                    className="font-bold tone-brand hover:underline shrink-0 cursor-pointer"
-                  >
-                    重設
-                  </button>
-                </div>
-              )
-            ) : !showAllLayers ? (
-              <div className="space-y-3">
-                {/* 6-Layer Wrapped Grid (Zero Horizontal Scroll) */}
-                <div
-                  role="tablist"
-                  aria-label="工具分類"
-                  className="flex flex-nowrap items-baseline justify-between gap-x-2 border-b border-[var(--border-subtle)]"
-                >
-                  {NAV_GROUPS.map((group) => {
-                    const active = group.code === activeLayerCode;
-                    return (
-                      <button
-                        key={group.code}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveLayerCode(group.code)}
-                        className={`relative min-h-[40px] px-0.5 pt-1.5 pb-2.5 text-[12.5px] whitespace-nowrap cursor-pointer transition-colors ${
-                          active
-                            ? "font-semibold text-[var(--text-main)]"
-                            : "font-medium text-[var(--text-muted)] hover:text-[var(--text-main)]"
-                        }`}
-                      >
-                        {active && (
-                          <m.span
-                            layoutId="home-layer-pill"
-                            transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                            className="absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-[linear-gradient(90deg,var(--accent-brand),var(--accent-gold))]"
-                          />
-                        )}
-                        <span className="relative z-10 inline-flex items-center justify-center gap-1">
-                          <span className="font-mono text-[length:var(--type-meta)] tone-gold">{group.code}</span>
-                          <span>{LAYER_SHORT_LABELS[group.code] ?? group.group.slice(0, 2)}</span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Selected Layer Tiles */}
-                <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence mode="wait" initial={false}>
+                {shelfTab === "profiles" ? (
                   <m.div
-                    key={selectedLayer.code}
-                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    key="profiles"
+                    initial={prefersReduced ? false : { opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
-                    transition={{ duration: 0.2, ease: SONG_EASE }}
-                    className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
+                    transition={{ duration: 0.18, ease: SONG_EASE }}
                   >
-                    {selectedLayer.items.map((item, itemIdx) => {
-                      const Icon = item.icon;
-                      return (
-                        <m.div
-                          key={item.key}
-                          whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                          className={itemIdx === 0 ? "col-span-2 sm:col-span-3" : itemIdx === selectedLayer.items.length - 1 && (selectedLayer.items.length - 1) % 2 === 1 ? "col-span-2 sm:col-span-1" : ""}
+                    {pinnedProfiles.length === 0 ? (
+                      <div className="rounded-lg bg-[var(--bg-card-elevated)]/60 border border-[var(--border-subtle)] px-3.5 py-3.5 text-xs space-y-2.5">
+                        <p className="text-[var(--text-muted)] leading-relaxed">
+                          {activeForm
+                            ? "還沒有釘選的人，把最常惦記的那位放前面。"
+                            : "建立個人或親友檔案後，會自動收錄於此，方便隨時切換對照。"}
+                        </p>
+                        <Link
+                          href="/onboarding"
+                          className="min-h-[40px] px-3 rounded-full bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] text-xs font-medium inline-flex items-center gap-1 hover:opacity-90 transition-opacity"
                         >
-                          <Link
-                            href={getPathForTab(item.key)}
-                            className={`h-full rounded-xl border transition-colors flex items-center justify-between gap-2 group ${itemIdx === 0 ? "studio-tile-hero px-4 py-3.5" : "surface-card px-3.5 py-3 border-[var(--border-subtle)] hover:border-[var(--accent-brand)]"}`}
+                          <span>新增命造</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {pinnedProfiles.map((p) => (
+                          <m.button
+                            key={p.id}
+                            type="button"
+                            whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                            onClick={() => handleQuickSwitchProfile(p)}
+                            className="w-full min-h-[52px] text-left rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 px-3 py-2 flex items-center gap-2.5 cursor-pointer transition-colors"
                           >
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <Icon className={`${itemIdx === 0 ? "w-7 h-7" : "w-6 h-6"} tone-brand shrink-0`} />
-                              <span className="min-w-0">
-                                <span className={`block font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate transition-colors ${itemIdx === 0 ? "font-serif-editorial text-[15px]" : "text-xs"}`}>
-                                  {item.label}
-                                </span>
-                                {itemIdx === 0 && item.desc && (
-                                  <span className="block text-[length:var(--type-body)] leading-snug text-[var(--text-muted)] line-clamp-2 mt-0.5">{item.desc}</span>
-                                )}
-                              </span>
+                            <span
+                              className={`w-8 h-8 rounded-full flex items-center justify-center font-serif-editorial font-medium text-xs shrink-0 ${
+                                p.gender === "female"
+                                  ? "monogram-seal-female"
+                                  : "monogram-seal-male"
+                              }`}
+                            >
+                              {(p.name || "緣").slice(0, 1)}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-medium text-[var(--text-main)] truncate">
+                                {p.name}
+                              </div>
+                              <div className="text-xs font-mono text-[var(--text-muted)] truncate">
+                                {p.date} · {p.tag || "本人"}
+                              </div>
                             </div>
-                            <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-brand)] shrink-0 transition-transform group-hover:translate-x-0.5" />
-                          </Link>
-                        </m.div>
-                      );
-                    })}
+                            <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                          </m.button>
+                        ))}
+                      </div>
+                    )}
                   </m.div>
-                </AnimatePresence>
-              </div>
-            ) : (
-              <m.div
-                initial={prefersReduced ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.22 }}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-              >
-                {NAV_GROUPS.map((group) => (
-                  <div
-                    key={group.code}
-                    className="relative overflow-hidden surface-card rounded-2xl p-3.5 border border-[var(--border-subtle)] space-y-2"
+                ) : (
+                  <m.div
+                    key="logs"
+                    initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18, ease: SONG_EASE }}
                   >
-                    <div className="flex items-center gap-2 pb-1.5 border-b border-[var(--border-subtle)]/70">
-                      <span className="font-mono text-[length:var(--type-meta)] font-medium tone-gold">
-                        {group.code}
-                      </span>
-                      <span className="font-serif-editorial font-semibold text-xs text-[var(--text-main)]">
-                        {LAYER_SHORT_LABELS[group.code] ?? group.group}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {group.items.map((item) => {
-                        const Icon = item.icon;
-                        return (
+                    {recentLogs.length === 0 ? (
+                      <div className="rounded-lg bg-[var(--bg-card-elevated)]/60 border border-[var(--border-subtle)] px-3.5 py-3.5 text-xs space-y-2.5">
+                        <p className="text-[var(--text-muted)]">尚無近期占卜紀錄</p>
+                        <div className="flex flex-wrap items-center gap-2 font-medium">
                           <Link
-                            key={item.key}
-                            href={getPathForTab(item.key)}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[var(--bg-card-elevated)] transition-colors group"
+                            href="/tarot"
+                            className="min-h-[40px] px-3 rounded-full bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] inline-flex items-center"
                           >
-                            <Icon className="w-6 h-6 tone-brand shrink-0" />
-                            <span className="text-xs font-semibold text-[var(--text-main)] group-hover:text-[var(--accent-brand)] truncate">
-                              {item.label}
+                            塔羅
+                          </Link>
+                          <Link
+                            href="/runes"
+                            className="min-h-[40px] px-3 rounded-full pill-gold inline-flex items-center"
+                          >
+                            盧恩
+                          </Link>
+                          <Link
+                            href="/liuyao"
+                            className="min-h-[40px] px-3 rounded-full surface-card border border-[var(--border-subtle)] text-[var(--text-main)] inline-flex items-center"
+                          >
+                            六爻
+                          </Link>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {recentLogs.map((log) => (
+                          <Link
+                            key={log.id}
+                            href={
+                              log.kind === "tarot"
+                                ? "/tarot"
+                                : log.kind === "runes"
+                                ? "/runes"
+                                : "/liuyao"
+                            }
+                            className="flex min-h-[52px] items-center justify-between gap-2 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/60 px-3 py-2 transition-colors"
+                          >
+                            <div className="min-w-0">
+                              <div className="text-xs font-medium text-[var(--text-main)] truncate">
+                                {log.title}
+                              </div>
+                              <div className="text-[length:var(--type-meta)] text-[var(--text-muted)] truncate">
+                                {log.question || log.summary}
+                              </div>
+                            </div>
+                            <span className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)] shrink-0">
+                              {log.createdAt}
                             </span>
                           </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </m.div>
-            )}
-            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-1 text-[12px] leading-relaxed text-[var(--text-muted)]">
-              <span className="font-serif-editorial text-[13px] font-bold text-[var(--text-main)]">不知道從哪開始？</span>
-              <span>先看總覽，再挑一門深入。看完命盤，關掉頁面，好好生活。</span>
-            </p>
+                        ))}
+                      </div>
+                    )}
+                  </m.div>
+                )}
+              </AnimatePresence>
+            </aside>
           </m.section>
+
+          {/* Zone D: Modern Clean 20-Studio Directory */}
+          <m.div {...fadeUp(0.15)}>
+            <HomeStudioDirectorySection
+              sectionRef={studioSectionRef}
+              searchRef={studioSearchRef}
+              studioQuery={studioQuery}
+              onChangeQuery={setStudioQuery}
+              showAllLayers={showAllLayers}
+              onToggleShowAll={() => setShowAllLayers((v) => !v)}
+              activeLayerCode={activeLayerCode}
+              onSelectLayerCode={setActiveLayerCode}
+              filteredStudioItems={filteredStudioItems}
+            />
+          </m.div>
 
           {/* Whisper-Quiet Legal Footer */}
           <footer className="pt-1 space-y-2.5">
