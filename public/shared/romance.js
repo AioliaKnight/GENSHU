@@ -7,10 +7,34 @@
   "use strict";
   var KEY = "genshu-romance-v2";
   var CHARS = {
-    azhao: { name: "阿灶", place: "深夜食堂", img: "/night/host-diner.webp", tag: "嘴硬心軟 · 記得你不吃什麼" },
-    xie: { name: "謝觀瀾", place: "夜行列車", img: "/night/host-train.webp", tag: "年上從容 · 收藏舊車票" },
-    shen: { name: "沈青瓷", place: "屋頂溫室", img: "/night/host-obs.webp", tag: "安靜準確 · 跟植物說話" }
+    azhao: { name: "阿灶", place: "深夜食堂", img: "/shared/romance/azhao-bowl.webp", tag: "嘴硬心軟 · 記得你不吃什麼" },
+    xie: { name: "謝觀瀾", place: "夜行列車", img: "/shared/romance/xie-ticket.webp", tag: "年上從容 · 收藏舊車票" },
+    shen: { name: "沈青瓷", place: "屋頂溫室", img: "/shared/romance/shen-tea.webp", tag: "安靜準確 · 跟植物說話" }
   };
+  var ALLEY_IMG = "/shared/romance/alley.webp";
+  /* 情境圖懶載入：開啟日常才載 romance-images.js（data URI 內嵌），
+     載入後把圖路徑換成內嵌圖；失敗就退回檔案路徑，不擋流程。 */
+  var imagesState = "idle";
+  function applyImages() {
+    var m = window.__romanceImages;
+    if (!m) return;
+    if (m[ALLEY_IMG]) ALLEY_IMG = m[ALLEY_IMG];
+    Object.keys(CHARS).forEach(function (k) { if (m[CHARS[k].img]) CHARS[k].img = m[CHARS[k].img]; });
+    Object.keys(CGS).forEach(function (k) {
+      CGS[k].forEach(function (cg) { if (m[cg.img]) cg.img = m[cg.img]; });
+    });
+  }
+  function ensureImages(done) {
+    if (window.__romanceImages) { applyImages(); done(); return; }
+    if (imagesState === "failed") { done(); return; }
+    if (imagesState === "loading") { setTimeout(function () { ensureImages(done); }, 60); return; }
+    imagesState = "loading";
+    var sc = document.createElement("script");
+    sc.src = "/shared/romance-images.js";
+    sc.onload = function () { imagesState = "done"; applyImages(); done(); };
+    sc.onerror = function () { imagesState = "failed"; done(); };
+    document.head.appendChild(sc);
+  }
   var STAGES = ["初見", "熟客", "交心", "特別的人"];
   var STAGE_UP = ["", "他開始記得你的口味了。", "有些話，他只跟你說。", "這間店打烊後，燈為你多留一盞。"];
   /* 每話三幕。beat: line 開場（或 lineVariants 依上一幕選項變化）、choices、replies、
@@ -273,22 +297,22 @@
           replies: ["好。寫好明天帶來給我看，我幫你打孔留念。", "陪你寫。筆給你，我看著你寫，不偷看。", "點頭算數。明天見，我檢查口袋。"] }
       ], end: "車又開了。他說不管你下不下車，這個位置永遠留給你。" }
   ];
-  /* 第 4 批好感 CG：階段升級（熟客/交心/特別的人）各解鎖一張，收進圖鑑。
-     用既有真場景圖當主角，不另外生成。 */
+  /* 好感 CG：階段升級各解鎖一張。交心階段用專屬情境圖
+     （遞碗／遞票／遞茶，第一人稱視角），其餘用既有真場景圖。 */
   var CGS = {
     azhao: [
       { stage: 1, img: "/night/diner.webp", title: "打烊前的食堂", caption: "燈還亮著，湯還熱著。他記得你不吃什麼。" },
-      { stage: 2, img: "/night/climax-diner.webp", title: "多擺的那副碗筷", caption: "員工餐多一個人。有些話，只跟你說。" },
+      { stage: 2, img: "/shared/romance/azhao-bowl.webp", title: "多擺的那副碗筷", caption: "員工餐多一個人。有些話，只跟你說。" },
       { stage: 3, img: "/night/dawn.webp", title: "天亮前的一碗", caption: "打烊後，燈為你多留一盞。" }
     ],
     xie: [
       { stage: 1, img: "/night/train.webp", title: "你的位置", caption: "靠窗、避風、離門不遠。這個位置認人了。" },
-      { stage: 2, img: "/night/climax-train.webp", title: "票根的約定", caption: "沒說出口的話，先讓紙替你記著。" },
+      { stage: 2, img: "/shared/romance/xie-ticket.webp", title: "票根的約定", caption: "沒說出口的話，先讓紙替你記著。" },
       { stage: 3, img: "/night/dawn.webp", title: "終點站的燈", caption: "不管你下不下車，這個位置永遠留給你。" }
     ],
     shen: [
       { stage: 1, img: "/night/obs.webp", title: "窗邊的植物", caption: "葉子朝著你。她先聽你的星星，再泡茶。" },
-      { stage: 2, img: "/night/climax-obs.webp", title: "花開的聲音", caption: "有些緣分不用催，它自己來。" },
+      { stage: 2, img: "/shared/romance/shen-tea.webp", title: "花開的聲音", caption: "有些緣分不用催，它自己來。" },
       { stage: 3, img: "/night/dawn.webp", title: "溫室的清晨", caption: "冬天是休息的季節，春天會來的。" }
     ]
   };
@@ -501,6 +525,8 @@
     return true;
   }
   function openSheet() {
+    if (!window.__romanceImages && imagesState !== "failed") { ensureImages(openSheet); return; }
+    applyImages();
     closeSheet();
     var st = load();
     var wrap = document.createElement("div");
@@ -509,7 +535,8 @@
     var bday = birthdayInfo(new Date());
     wrap.innerHTML = '<div class="romance-card" role="dialog" aria-modal="true" aria-label="今晚的日常">' +
       '<button type="button" class="romance-close" aria-label="關閉">✕</button>' +
-      '<p class="romance-kicker">GENSHU · 深夜日常</p><h3>誰還醒著？</h3>' +
+      '<div class="romance-lobby"><img alt="" src="' + ALLEY_IMG + '">' +
+      '<div class="romance-lobby-meta"><p class="romance-kicker">GENSHU · 深夜日常</p><h3>誰還醒著？</h3></div></div>' +
       '<p class="romance-sub">不用算命，不用想事情。今晚有一話故事，講完再走。<br>' +
       '<span class="romance-term">今晚是〈' + term + '〉。' + (TERM_GREET[term] || "") + '</span></p>' +
       '<div class="romance-chars"></div><div class="romance-special"></div>' +
@@ -612,7 +639,7 @@
   function closeSheet() { var w = document.getElementById("romanceSheet"); if (w) w.remove(); }
   function showCg(wrap, key, cg) {
     var stage = wrap.querySelector(".romance-stage");
-    [".romance-chars", ".romance-special", ".romance-quests", ".romance-cgs"].forEach(function (sel) {
+    [".romance-lobby", ".romance-chars", ".romance-special", ".romance-quests", ".romance-cgs"].forEach(function (sel) {
       var el = wrap.querySelector(sel); if (el) el.hidden = true;
     });
     wrap.querySelector("h3").hidden = true;
@@ -665,7 +692,7 @@
     var ep = quest || EPISODES[key][epIdx % EPISODES[key].length];
     var stage = wrap.querySelector(".romance-stage");
     wrap.querySelector(".romance-chars").hidden = true;
-    [".romance-special", ".romance-quests", ".romance-cgs"].forEach(function (sel) {
+    [".romance-lobby", ".romance-special", ".romance-quests", ".romance-cgs"].forEach(function (sel) {
       var el = wrap.querySelector(sel); if (el) el.hidden = true;
     });
     wrap.querySelector("h3").hidden = true;
