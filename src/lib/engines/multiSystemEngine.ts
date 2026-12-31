@@ -145,7 +145,8 @@ export function runUnifiedAnalysis(input: BirthInput): UnifiedAnalysisResponse {
   const western = calculateWesternAstro(normalizedInput, natalChart);
   const qimen = calculateQimen(bazi);
   const [birthY, birthM, birthD] = normalizedInput.date.split("-").map(Number);
-  const fengShui = calculateFengShui(birthY, birthM, birthD, normalizedInput.gender, targetYear);
+  const [birthH, birthMin] = (normalizedInput.time || "12:00").split(":").map(Number);
+  const fengShui = calculateFengShui(birthY, birthM, birthD, normalizedInput.gender, targetYear, birthH, birthMin);
   const latinCandidate = /[A-Za-z]{2,}/.test(normalizedInput.formerName || "") ? normalizedInput.formerName : normalizedInput.name;
   const numerology = calculateNumerology(normalizedInput.date, targetYear, latinCandidate);
   const annualProfection = calculateAnnualProfection(birthY, targetYear, natalChart.ascendantSign, natalChart, birthM, birthD);

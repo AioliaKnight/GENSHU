@@ -895,7 +895,15 @@ export function buildCrossVerification(
               systemKey: "humanDesign" as const,
               system: "人類圖·情感輪廓",
               camp: "西方" as const,
-              score: humanDesign.definedCenters.includes("g") ? 72 : 58,
+              score: clampScore(
+                56 +
+                  (humanDesign.definedCenters.includes("g") ? 8 : -4) +
+                  (humanDesign.definedCenters.includes("solarPlexus") ? 4 : -2) +
+                  (humanDesign.definedCenters.includes("sacral") ? 4 : 0) -
+                  (humanDesign.splitBridge?.isSplit ? Math.min(8, (humanDesign.splitBridge.componentCount - 1) * 4) : 0),
+                44,
+                80,
+              ),
               finding: `${humanDesign.profile} ${humanDesign.profileName}｜${humanDesign.definedCenters.includes("solarPlexus") ? "情緒中心有定義，須等情緒波平穩後表態" : "開放情緒中心，善共情但須防吸收他人焦慮"}`,
               basis: humanDesign.authority.split("（")[0],
             },
@@ -907,7 +915,7 @@ export function buildCrossVerification(
               systemKey: "nameology" as const,
               system: "姓名地外格（輔參）",
               camp: "東方" as const,
-              score: clampScore(Math.round(60 + (((luckTextToScore(nameology.fiveGrids.diGe.luck) + luckTextToScore(nameology.fiveGrids.waiGe.luck)) / 2) - 60) * 0.6), 46, 78),
+              score: clampScore(Math.round(56 + (((luckTextToScore(nameology.fiveGrids.diGe.luck) + luckTextToScore(nameology.fiveGrids.waiGe.luck)) / 2) - 60) * 0.65), 42, 78),
               finding: `地格 ${nameology.fiveGrids.diGe.num}（${nameology.fiveGrids.diGe.luck}）・外格 ${nameology.fiveGrids.waiGe.num}（${nameology.fiveGrids.waiGe.luck}）`,
               basis: "親密與社交數理",
             },
@@ -960,7 +968,7 @@ export function buildCrossVerification(
         systemKey: "ziwei",
         system: "紫微·流年壓力",
         camp: "東方",
-        score: clampScore(95 - ziwei.targetYearInfo.pressureScore * 0.72),
+        score: clampScore(Math.round(101 - ziwei.targetYearInfo.pressureScore * 0.78), 32, 84),
         finding: `疾厄宮(${healthPalace.majorStars.map((s) => s.name).join("·")})｜${targetYear} 壓力值 ${ziwei.targetYearInfo.pressureScore}/100`,
         basis: `${targetYear} 流年四化`,
       },
@@ -1049,7 +1057,17 @@ export function buildCrossVerification(
         systemKey: "ziwei",
         system: "紫微·流年四化",
         camp: "東方",
-        score: clampScore(90 - ziwei.targetYearInfo.pressureScore * 0.62),
+        score: clampScore(
+          Math.round(
+            98 -
+              ziwei.targetYearInfo.pressureScore * 0.72 +
+              (ziwei.targetYearInfo.yearlyMutagens.filter((m) => /祿|權|科/.test(m)).length -
+                ziwei.targetYearInfo.yearlyMutagens.filter((m) => /忌/.test(m)).length * 1.5) *
+                2
+          ),
+          34,
+          84
+        ),
         finding: `流年命宮入${ziwei.targetYearInfo.yearlyPalace}（${ziwei.targetYearInfo.yearlyMutagens.join("、")}）`,
         basis: `${ziwei.targetYearInfo.yearlyStem}干流年`,
       },
@@ -1181,9 +1199,18 @@ export function buildCrossVerification(
               system: "人類圖·內在權威",
               camp: "西方" as const,
               score: clampScore(
-                52 +
-                  Math.min(20, humanDesign.channels.length * 4.5) -
-                  (humanDesign.definedCenters.length <= 2 ? 8 : 0)
+                50 +
+                  Math.min(22, humanDesign.channels.length * 4) +
+                  (humanDesign.definition === "單一定義"
+                    ? 5
+                    : humanDesign.definition === "三分人" || humanDesign.definition === "四分人"
+                    ? -7
+                    : humanDesign.definition === "二分人"
+                    ? -2
+                    : -5) -
+                  (humanDesign.definedCenters.length <= 2 ? 6 : 0),
+                42,
+                80,
               ),
               finding: `${humanDesign.type}｜${humanDesign.authority.split("（")[0]}｜${humanDesign.definition}`,
               basis: `${humanDesign.channels.length} 條天賦通道`,

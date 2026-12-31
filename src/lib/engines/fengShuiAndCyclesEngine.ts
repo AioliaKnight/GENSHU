@@ -22,6 +22,7 @@ import { ZODIAC_SIGNS } from "../utils/astroCore";
 import { computeProfectionBirthdayOffset, resolveHellenisticProfectionCore } from "./classicalConstants";
 import { taipeiDateParts, taipeiYear } from "../utils/taipeiTime";
 import * as Astronomy from "astronomy-engine";
+import { Solar } from "lunar-typescript";
 
 /** Lahiri Chitrapaksha ayanamsa from Julian centuries, with optional nutation in longitude. */
 export function computeLahiriAyanamsa(date: Date): number {
@@ -87,10 +88,35 @@ export function calculateFengShui(
   birthMonth: number,
   birthDay: number,
   gender: "male" | "female",
-  targetYear: number
+  targetYear: number,
+  birthHour = 12,
+  birthMinute = 0
 ): FengShuiProfile {
-  // Traditional LiChun (approx Feb 4) year boundary for MingGua
-  const effectiveYear = birthMonth < 2 || (birthMonth === 2 && birthDay < 4) ? birthYear - 1 : birthYear;
+  // Exact LiChun (立春) boundary for BaZhai MingGua, falling back to Feb 4 if unavailable
+  let effectiveYear = birthYear;
+  try {
+    const birthSolar = Solar.fromYmdHms(birthYear, birthMonth, birthDay, birthHour, birthMinute, 0);
+    const liChunSolar = birthSolar.getLunar().getJieQiTable()["立春"];
+    if (liChunSolar) {
+      const birthKey =
+        Date.UTC(birthYear, birthMonth - 1, birthDay, birthHour, birthMinute, 0);
+      const liChunKey = Date.UTC(
+        liChunSolar.getYear(),
+        liChunSolar.getMonth() - 1,
+        liChunSolar.getDay(),
+        liChunSolar.getHour(),
+        liChunSolar.getMinute(),
+        liChunSolar.getSecond()
+      );
+      effectiveYear = birthKey < liChunKey ? birthYear - 1 : birthYear;
+    } else if (birthMonth < 2 || (birthMonth === 2 && birthDay < 4)) {
+      effectiveYear = birthYear - 1;
+    }
+  } catch {
+    if (birthMonth < 2 || (birthMonth === 2 && birthDay < 4)) {
+      effectiveYear = birthYear - 1;
+    }
+  }
   const sumDigits = reduceToSingleDigit(
     String(effectiveYear)
       .split("")

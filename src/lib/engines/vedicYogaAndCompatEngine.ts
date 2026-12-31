@@ -1,6 +1,8 @@
 import * as Astronomy from "astronomy-engine";
 import type { NatalChartResult } from "../types";
 import { norm360 } from "../utils/astroCore";
+import { computeLahiriAyanamsa } from "./fengShuiAndCyclesEngine";
+import { detectHistoricalDst } from "./trueSolarTime";
 import { VEDIC_YOGA_BY_ID, type VedicYogaCategory } from "../data/vedicClassicalYogasDB";
 import {
   VEDIC_CHANDRABALA_12_DB,
@@ -152,11 +154,6 @@ const GRAHA_FRIEND: Record<string, Record<string, number>> = {
 };
 
 
-function lahiriAyanamshaForYear(year: number): number {
-  // Standard Lahiri Chitrapaksha linear precession approximation (~23.85° at J2000 + 50.29"/yr)
-  return Number((23.853 + (year - 2000) * (50.29 / 3600)).toFixed(2));
-}
-
 function houseOffset(fromSign: number, toSign: number): number {
   return ((toSign - fromSign + 12) % 12) + 1;
 }
@@ -175,9 +172,22 @@ function isTrikona(h: number): boolean {
  */
 export function detectVedicYogas(
   natalChart: NatalChartResult,
-  ayanamshaDeg = 24.15
+  ayanamshaDeg?: number,
+  birthDateStr?: string
 ): VedicYogaAuditResult {
-  const siderealSignIdx = (lon: number) => Math.floor(norm360(lon - ayanamshaDeg) / 30);
+  const resolvedAyanamsha = (() => {
+    if (typeof ayanamshaDeg === "number" && Number.isFinite(ayanamshaDeg)) {
+      return Number(ayanamshaDeg.toFixed(2));
+    }
+    if (birthDateStr && /^\d{4}-\d{2}-\d{2}/.test(birthDateStr)) {
+      const [y, m, d] = birthDateStr.slice(0, 10).split("-").map(Number);
+      if (y > 0 && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        return Number(computeLahiriAyanamsa(new Date(Date.UTC(y, m - 1, d, 12, 0, 0))).toFixed(2));
+      }
+    }
+    return Number(computeLahiriAyanamsa(new Date()).toFixed(2));
+  })();
+  const siderealSignIdx = (lon: number) => Math.floor(norm360(lon - resolvedAyanamsha) / 30);
 
   // Ascendant tropical longitude estimate from sign + degree
   const ascSignIdxTropical = RASHI_NAMES.findIndex((s) => natalChart.ascendantSign.includes(s.slice(0, 2)));
@@ -560,11 +570,11 @@ export function detectVedicYogas(
 
   const summary =
     yogas.length > 0
-      ? `以 Lahiri 恆星制（歲差 ${ayanamshaDeg}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，共偵測到 ${yogas.length} 組古典吠陀瑜伽格局。`
-      : `以 Lahiri 恆星制（歲差 ${ayanamshaDeg}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，星體分布均衡，宜結合大運（Mahadasha）週期啟動潛能。`;
+      ? `以 Lahiri 恆星制（歲差 ${resolvedAyanamsha}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，共偵測到 ${yogas.length} 組古典吠陀瑜伽格局。`
+      : `以 Lahiri 恆星制（歲差 ${resolvedAyanamsha}°）換算，上升落${siderealLagnaSign}、月亮落${siderealMoonSign}，星體分布均衡，宜結合大運（Mahadasha）週期啟動潛能。`;
 
   return {
-    ayanamshaDeg,
+    ayanamshaDeg: resolvedAyanamsha,
     siderealLagnaSign,
     siderealMoonSign,
     yogas,
@@ -578,7 +588,8 @@ export function detectVedicYogas(
 export function computeSiderealMoonLongitude(
   dateStr: string,
   timeStr = "12:00",
-  timezoneOffset = 8
+  timezoneOffset = 8,
+  coords?: { longitude?: number; latitude?: number }
 ): number {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = (timeStr || "12:00").split(":").map(Number);
@@ -588,13 +599,18 @@ export function computeSiderealMoonLongitude(
   const hour = Number.isFinite(hh) && hh >= 0 && hh <= 23 ? hh : 12;
   const minute = Number.isFinite(mm) && mm >= 0 && mm <= 59 ? mm : 0;
   const tzOffset = Number.isFinite(timezoneOffset) ? Math.max(-12, Math.min(14, timezoneOffset)) : 8;
+  const dstOffsetMs =
+    coords && typeof coords.longitude === "number"
+      ? detectHistoricalDst(year, month, day, coords.longitude, tzOffset, coords.latitude).offsetMin * 60_000
+      : 0;
 
   // Convert local civil time to UTC using caller's timezoneOffset (fractional offsets supported)
-  const utcMs = Date.UTC(year, month - 1, day, hour, minute, 0) - Math.round(tzOffset * 3_600_000);
-  const astroTime = Astronomy.MakeTime(new Date(utcMs));
+  const utcMs = Date.UTC(year, month - 1, day, hour, minute, 0) + dstOffsetMs - Math.round(tzOffset * 3_600_000);
+  const utcDate = new Date(utcMs);
+  const astroTime = Astronomy.MakeTime(utcDate);
   const moonVec = Astronomy.GeoMoon(astroTime);
   const ecl = Astronomy.Ecliptic(moonVec);
-  const ayanamsha = lahiriAyanamshaForYear(year);
+  const ayanamsha = computeLahiriAyanamsa(utcDate);
   return norm360(ecl.elon - ayanamsha);
 }
 
@@ -610,6 +626,8 @@ export function calculateAshtakootaGunaMilan(
 
   const nakA = Math.floor(lonA / (360 / 27)) % 27;
   const nakB = Math.floor(lonB / (360 / 27)) % 27;
+  const padaA = Math.floor((lonA % (360 / 27)) / (360 / 108)) + 1;
+  const padaB = Math.floor((lonB % (360 / 27)) / (360 / 108)) + 1;
   const rashiAIdx = Math.floor(lonA / 30) % 12;
   const rashiBIdx = Math.floor(lonB / 30) % 12;
 
@@ -656,13 +674,34 @@ export function calculateAshtakootaGunaMilan(
   // 7. Bhakoot (max 7) — house distance between Moon Rashis
   const rashiDist = ((rashiBIdx - rashiAIdx + 12) % 12) + 1;
   const bhakootInauspicious = rashiDist === 2 || rashiDist === 12 || rashiDist === 6 || rashiDist === 8 || rashiDist === 5 || rashiDist === 9;
-  // Classical exception: same lord or mutual friends mitigates Bhakoot dosha partially
-  const bhakootScore = !bhakootInauspicious ? 7 : maitriScore >= 4 ? 3.5 : 0;
+  // Classical exception (Parihara): same lord or mutual friends mitigates Bhakoot dosha partially
+  const bhakootMitigated = bhakootInauspicious && maitriScore >= 4;
+  const bhakootScore = !bhakootInauspicious ? 7 : bhakootMitigated ? 3.5 : 0;
+  const bhakootNote = bhakootMitigated
+    ? lordA === lordB
+      ? `家庭穩定度、財務共識與長線成長（同宮主星 ${PLANET_ZH_MAP[lordA] || lordA} 減煞）`
+      : "家庭穩定度、財務共識與長線成長（主星互為友星減煞）"
+    : "家庭穩定度、財務共識與長線成長";
 
-  // 8. Nadi (max 8) — different Nadi = 8, same Nadi = 0 (unless same Rashi different Nakshatra = partial)
+  // 8. Nadi (max 8) — Classical 《Muhurtha Chintamani》 Nadi Dosha Parihara exemptions
   const nadiA = NAKSHATRA_NADI[nakA];
   const nadiB = NAKSHATRA_NADI[nakB];
-  const nadiScore = nadiA !== nadiB ? 8 : rashiAIdx === rashiBIdx && nakA !== nakB ? 4 : 0;
+  let nadiScore = 8;
+  let nadiNote = "體質與深層生命能量的互補平衡";
+  if (nadiA === nadiB) {
+    if (nakA === nakB && padaA !== padaB) {
+      nadiScore = 8;
+      nadiNote = `體質與深層生命能量（同宿異足免煞：第${padaA}足／第${padaB}足）`;
+    } else if (nakA === nakB && rashiAIdx !== rashiBIdx) {
+      nadiScore = 8;
+      nadiNote = "體質與深層生命能量（同宿異座免煞）";
+    } else if (rashiAIdx === rashiBIdx && nakA !== nakB) {
+      nadiScore = 6;
+      nadiNote = "體質與深層生命能量（同座異宿減煞）";
+    } else {
+      nadiScore = 0;
+    }
+  }
 
   const kootas: AshtakootaKootaItem[] = [
     { key: "varna", nameZh: "種姓層級", sanskrit: "Varna", score: varnaScore, maxScore: 1, detail: "價值觀與精神追求的同頻程度" },
@@ -671,8 +710,8 @@ export function calculateAshtakootaGunaMilan(
     { key: "yoni", nameZh: "本能契合", sanskrit: "Yoni", score: yoniScore, maxScore: 4, detail: "生活節奏、親密互動與直覺相容度" },
     { key: "maitri", nameZh: "心智主星", sanskrit: "Graha Maitri", score: maitriScore, maxScore: 5, detail: "月亮守護星友善度，決定日常溝通深度" },
     { key: "gana", nameZh: "氣質性情", sanskrit: "Gana", score: ganaScore, maxScore: 6, detail: "天／人／阿修羅三類核心氣質的磨合度" },
-    { key: "bhakoot", nameZh: "宮位財福", sanskrit: "Bhakoot", score: bhakootScore, maxScore: 7, detail: "家庭穩定度、財務共識與長線成長" },
-    { key: "nadi", nameZh: "能量脈象", sanskrit: "Nadi", score: nadiScore, maxScore: 8, detail: "體質與深層生命能量的互補平衡" },
+    { key: "bhakoot", nameZh: "宮位財福", sanskrit: "Bhakoot", score: bhakootScore, maxScore: 7, detail: bhakootNote },
+    { key: "nadi", nameZh: "能量脈象", sanskrit: "Nadi", score: nadiScore, maxScore: 8, detail: nadiNote },
   ];
 
   const totalScore = Number(kootas.reduce((acc, k) => acc + k.score, 0).toFixed(1));
@@ -720,11 +759,6 @@ const WEEKDAY_HORA_KEY: ReadonlyArray<VedicPlanetaryHoraEntry["planetKey"]> = [
   "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn",
 ];
 
-function computeLahiriAyanamshaForDate(d: Date): number {
-  const yearFrac = d.getUTCFullYear() + (d.getUTCMonth() + d.getUTCDate() / 30) / 12;
-  return 23.85 + (yearFrac - 2000) * 0.013969;
-}
-
 /**
  * Deterministic Vedic Tarabala (9-Star Daily Nakshatra Strength) & Chandrabala (12-Rashi Moon Transit)
  * Powered by live astronomical Moon ecliptic longitude minus Lahiri Ayanamsa.
@@ -735,7 +769,7 @@ export function calculateDailyTarabalaAndChandrabala(
 ): DailyTarabalaReading {
   const astroTime = Astronomy.MakeTime(targetDate);
   const tropicalMoon = Astronomy.EclipticGeoMoon(astroTime).lon;
-  const ayanamsha = computeLahiriAyanamshaForDate(targetDate);
+  const ayanamsha = computeLahiriAyanamsa(targetDate);
   const transitSiderealMoon = norm360(tropicalMoon - ayanamsha);
 
   const natalNorm = norm360(natalMoonSiderealDeg);

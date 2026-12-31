@@ -837,7 +837,8 @@ export function lookupZiWeiFlyingNote(
   palaceName: string
 ): string {
   const map = ZIWEI_FLYING_PALACE_DB[siHua];
-  const cleanKey = Object.keys(map).find((k) => palaceName.includes(k.replace("宮", "")));
+  const normPalace = palaceName.replace("僕役", "交友");
+  const cleanKey = Object.keys(map).find((k) => normPalace.includes(k.replace("宮", "")));
   return cleanKey ? map[cleanKey] : map.命宮;
 }
 
@@ -846,7 +847,7 @@ export function lookupZiWeiFlyingLensTips(
   palaceName: string
 ): { romanceTip: string; businessTip: string } {
   const isLovePalace = ["夫妻", "福德", "子女", "田宅", "疾厄"].some((k) => palaceName.includes(k));
-  const isBizPalace = ["官祿", "財帛", "遷移", "交友", "兄弟"].some((k) => palaceName.includes(k));
+  const isBizPalace = ["官祿", "財帛", "遷移", "僕役", "交友", "兄弟"].some((k) => palaceName.includes(k));
 
   if (siHua === "化祿") {
     return {

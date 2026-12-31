@@ -395,14 +395,16 @@ function loadClassicScript(src: string, dataAttr: string, isReady: () => boolean
   });
 }
 
+const DREAM_ASSET_VER = "v86";
+
 function loadDreamSpaceScripts(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   if (window.__genshuDreamData && window.__genshuMountDreamSpace) return Promise.resolve();
   if (scriptPromise) return scriptPromise;
   scriptPromise = Promise.all([
-    loadClassicScript("/dream/dream-data.js", "data-genshu-dream-data", () => Boolean(window.__genshuDreamData)),
-    loadClassicScript("/shared/romance.js", "data-genshu-romance-script", () => Boolean(window.__genshuRomance)),
-    loadClassicScript("/dream/dream.js", "data-genshu-dream-script", () => Boolean(window.__genshuMountDreamSpace)),
+    loadClassicScript(`/dream/dream-data.js?v=${DREAM_ASSET_VER}`, "data-genshu-dream-data", () => Boolean(window.__genshuDreamData)),
+    loadClassicScript(`/shared/romance.js?v=${DREAM_ASSET_VER}`, "data-genshu-romance-script", () => Boolean(window.__genshuRomance)),
+    loadClassicScript(`/dream/dream.js?v=${DREAM_ASSET_VER}`, "data-genshu-dream-script", () => Boolean(window.__genshuMountDreamSpace)),
   ])
     .then(() => undefined)
     .catch((err) => {
@@ -447,8 +449,8 @@ export function DreamBusiness({ initialHtml }: { initialHtml: string }) {
 
   return (
     <>
-      <link rel="stylesheet" href="/dream/dream.css" />
-      <link rel="stylesheet" href="/shared/romance.css" />
+      <link rel="stylesheet" href={`/dream/dream.css?v=${DREAM_ASSET_VER}`} />
+      <link rel="stylesheet" href={`/shared/romance.css?v=${DREAM_ASSET_VER}`} />
       <link rel="preload" as="image" href="/dream/cover-m.webp" media="(max-width: 900px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/dream/cover.webp" media="(min-width: 901px)" fetchPriority="high" />
       <div

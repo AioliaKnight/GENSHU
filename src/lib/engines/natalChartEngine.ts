@@ -1,4 +1,5 @@
 import { calculateAstrocartography, calculateQizhengSiyu } from "./qizhengAndAcgEngine";
+import { detectHistoricalDst } from "./trueSolarTime";
 import * as Astronomy from "astronomy-engine";
 import { describeAspectPair, describePlanetPlacement } from "../data/astroLotsAndHousesDB";
 import type {
@@ -38,7 +39,20 @@ export function birthInputToUtcDate(input: BirthInput): Date {
   const [y, m, d] = input.date.split("-").map(Number);
   const [hh, mm] = (input.time || "12:00").split(":").map(Number);
   const tzOffset = input.timezoneOffset ?? 8;
-  const utcMs = Date.UTC(y, m - 1, d, hh, mm, 0) - Math.round(tzOffset * 3600 * 1000);
+  const dstOffsetMs =
+    input.timeConvention === "clock"
+      ? 0
+      : detectHistoricalDst(
+          y,
+          m,
+          d,
+          input.longitude ?? 121.56,
+          tzOffset,
+          input.latitude ?? 25.03
+        ).offsetMin *
+        60 *
+        1000;
+  const utcMs = Date.UTC(y, m - 1, d, hh, mm, 0) + dstOffsetMs - Math.round(tzOffset * 3600 * 1000);
   return new Date(utcMs);
 }
 
