@@ -1,5 +1,7 @@
-/* GENSHU 深夜戀愛養成 v2：一話三幕（鉤子→逗弄→心動/懸念）、選項影響後續台詞、
+/* GENSHU 深夜戀愛養成 v3：一話三幕（鉤子→逗弄→心動/懸念）、選項影響後續台詞、
    記憶回收、明日鉤子、可連看下一話。劇本資料化：加劇情只加 EPISODES。
+   第4批：好感 CG 圖鑑（階段升級解鎖）、節氣限定一話、生日事件。
+   節奏修復：每位角色每天只蓋一顆印章，連看不刷好感；想多坐，時間慢慢給。
    紅線：不給判語（沒生辰不判）、好感只進不退、不用數字分數、斷簽不催、沉默永遠是選項。 */
 (function () {
   "use strict";
@@ -271,6 +273,167 @@
           replies: ["好。寫好明天帶來給我看，我幫你打孔留念。", "陪你寫。筆給你，我看著你寫，不偷看。", "點頭算數。明天見，我檢查口袋。"] }
       ], end: "車又開了。他說不管你下不下車，這個位置永遠留給你。" }
   ];
+  /* 第 4 批好感 CG：階段升級（熟客/交心/特別的人）各解鎖一張，收進圖鑑。
+     用既有真場景圖當主角，不另外生成。 */
+  var CGS = {
+    azhao: [
+      { stage: 1, img: "/night/diner.webp", title: "打烊前的食堂", caption: "燈還亮著，湯還熱著。他記得你不吃什麼。" },
+      { stage: 2, img: "/night/climax-diner.webp", title: "多擺的那副碗筷", caption: "員工餐多一個人。有些話，只跟你說。" },
+      { stage: 3, img: "/night/dawn.webp", title: "天亮前的一碗", caption: "打烊後，燈為你多留一盞。" }
+    ],
+    xie: [
+      { stage: 1, img: "/night/train.webp", title: "你的位置", caption: "靠窗、避風、離門不遠。這個位置認人了。" },
+      { stage: 2, img: "/night/climax-train.webp", title: "票根的約定", caption: "沒說出口的話，先讓紙替你記著。" },
+      { stage: 3, img: "/night/dawn.webp", title: "終點站的燈", caption: "不管你下不下車，這個位置永遠留給你。" }
+    ],
+    shen: [
+      { stage: 1, img: "/night/obs.webp", title: "窗邊的植物", caption: "葉子朝著你。她先聽你的星星，再泡茶。" },
+      { stage: 2, img: "/night/climax-obs.webp", title: "花開的聲音", caption: "有些緣分不用催，它自己來。" },
+      { stage: 3, img: "/night/dawn.webp", title: "溫室的清晨", caption: "冬天是休息的季節，春天會來的。" }
+    ]
+  };
+  /* 節氣限定：二十四節氣以日期推估（交界前後一兩天店裡都算數），
+     二分二至各一話限定劇情，走完蓋節氣印。 */
+  var SOLAR_TERMS = [
+    [1, 5, "小寒"], [1, 20, "大寒"], [2, 4, "立春"], [2, 19, "雨水"], [3, 5, "驚蟄"], [3, 20, "春分"],
+    [4, 4, "清明"], [4, 20, "穀雨"], [5, 5, "立夏"], [5, 21, "小滿"], [6, 5, "芒種"], [6, 21, "夏至"],
+    [7, 7, "小暑"], [7, 22, "大暑"], [8, 7, "立秋"], [8, 23, "處暑"], [9, 7, "白露"], [9, 23, "秋分"],
+    [10, 8, "寒露"], [10, 23, "霜降"], [11, 7, "立冬"], [11, 22, "小雪"], [12, 7, "大雪"], [12, 21, "冬至"]
+  ];
+  var TERM_GREET = {
+    "小寒": "天冷了，進來暖一下。", "大寒": "一年最冷的時候，湯要趁熱喝。", "立春": "春天在路上了，慢慢來。",
+    "雨水": "下雨天，傘在門邊。", "驚蟄": "蟲都醒了，你也慢慢醒。", "春分": "白天和夜晚一樣長，剛剛好。",
+    "清明": "想念的人，今晚可以慢慢想。", "穀雨": "雨生百穀，你也在長。", "立夏": "夏天來了，茶換涼的。",
+    "小滿": "小滿就好，不用太滿。", "芒種": "忙的時候，也要吃飯。", "夏至": "一年最長的白天，夜晚更珍貴。",
+    "小暑": "熱就坐下來，風扇對著你。", "大暑": "最熱的日子，心先靜下來。", "立秋": "秋天在門口了，風變涼了。",
+    "處暑": "暑氣退了，晚上好睡一點。", "白露": "露水涼，記得加外套。", "秋分": "白天和夜晚又一樣長了。",
+    "寒露": "天涼了，手先暖起來。", "霜降": "霜降了，湯多喝一碗。", "立冬": "冬天開始了，店裡更暖。",
+    "小雪": "下雪前，先把心安頓好。", "大雪": "大雪天，慢慢走，不急。", "冬至": "一年最長的夜，有人陪你過。"
+  };
+  var SEASONAL = {
+    "冬至": { char: "azhao", title: "冬至的湯圓", beats: [
+      { line: "冬至了。今晚不賣湯，煮湯圓。芝麻的、花生的一半一半，你要哪種？",
+        choices: ["芝麻", "花生", "你決定"],
+        replies: ["芝麻好，甜在心裡。今晚多給你兩顆，冬至要圓滿。", "花生香。跟你一樣，越嚼越有味道。……我說湯圓。", "我決定就一半一半。人生也是這樣，甜的鹹的都嚐一點。"] },
+      { line: "冬至是一年最長的夜。長夜漫漫，你平常都怎麼過？",
+        choices: ["滑手機到睡著", "想事情", "以後來你這裡過"],
+        replies: ["那今晚手機放下，吃湯圓，看我煮。長夜一下就過了。", "想事情的人，湯圓要多吃。想不通的，交給明天。", "……好。每年冬至，這個位置都是你的。說好了。"],
+        spark: [null, null, "他把約定寫在菜單背面，冬至那一頁。"] },
+      { line: "吃完湯圓，就長一歲了。怕不怕？",
+        choices: ["不怕，有你在", "有一點怕", "（再吃一顆）"],
+        replies: ["不怕就好。長一歲，我多煮一碗。", "怕也沒關係。歲月不饒人，但我饒你，今晚免費。", "再吃一顆，長兩歲的份。……開玩笑的，慢慢吃。"] }
+    ], end: "冬至的湯圓吃完了。明天開始，白天一天比一天長。" },
+    "春分": { char: "shen", title: "春分的種子", beats: [
+      { line: "春分，白天和夜晚一樣長。你口袋裡那顆種子，今天種下剛剛好。",
+        choices: ["種在溫室裡", "種在我家陽台", "（把種子拿出來）"],
+        replies: ["種在窗邊，我幫你看著。你每次來，它都長一點給你看。", "種在家裡好。發芽那天，記得告訴我，我泡茶慶祝。", "拿出來了。看，它在等你很久了。"],
+        memory: ["seed-planted", "seed-planted", "seed-planted"] },
+      { line: "春天適合開始。你今年想開始什麼？不用大，一件小事就好。",
+        choices: ["早睡一點", "學一件新東西", "常來這裡"],
+        replies: ["早睡好。星星說，你的身體在等你。", "新東西慢慢學，像植物一樣，不催。", "常來。那我把你的位置，換到陽光最好的地方。"],
+        spark: [null, null, "她把你的椅子，輕輕往窗邊挪了一點。"] },
+      { line: "春分之後，日子一天比一天亮。你的心，也會慢慢亮起來。我陪你等。",
+        choices: ["謝謝你陪我等", "一起等春天", "（點頭）"],
+        replies: ["等你，是我最喜歡的工作。", "一起等。春天來的時候，我們第一個知道。", "點頭算數。晚安，春天見。"] }
+    ], end: "種子種下了。明天來，看看土有沒有動靜。" },
+    "夏至": { char: "xie", title: "夏至的夜車", beats: [
+      { line: "夏至，白天最長。夜車就顯得更珍貴了。今晚的風，是涼的，你感覺到了嗎？",
+        choices: ["感覺到了", "車窗可以開嗎", "（閉上眼睛）"],
+        replies: ["涼風配夜車，是一年只有幾天的禮物。你趕上了。", "開一點就好。風會把煩惱吹走，也會把頭髮吹亂。……亂得好看。", "閉眼聽風。下一站到了，我叫你。"] },
+      { line: "夏天適合說真話。悶在心裡的，今晚說一句就好，車窗開著，風會帶走。",
+        choices: ["其實我最近很累", "其實我很喜歡這裡", "（搖頭，笑）"],
+        replies: ["累就說出來。說出來，累就少一半。剩下的，交給這班車。", "喜歡這裡，也喜歡……這句話我收下了，寫在票背後。", "不說也好。笑，就是最好的真話。"],
+        spark: [null, "他寫票背後的時候，嘴角是笑的。", null] },
+      { line: "夏至之後，白天慢慢變短。但沒關係，夜晚變長，我們見面的時間就變長了。",
+        choices: ["那我常來", "你這是安慰我嗎", "（看窗外）"],
+        replies: ["常來。位置留好，涼茶泡好。", "是安慰，也是真心話。年紀大了，真心話說得比較多。", "看吧，夏天的夜，星星特別亮。"] }
+    ], end: "夏至的夜車開過去了。明天來，風還是涼的。" },
+    "秋分": { char: "azhao", title: "秋分的蘿蔔", beats: [
+      { line: "秋分了，蘿蔔當季。今晚的湯，清甜。你喝喝看，是不是跟夏天不一樣。",
+        choices: ["真的不一樣", "喝不出來", "再一碗"],
+        replies: ["喝得出來，你的舌頭進步了。跟我學的吧？", "喝不出來沒關係，好吃就好。秋天的湯，不講道理。", "再一碗。這句話，我百聽不膩。"] },
+      { line: "秋天適合放下。放不下的，今晚先放在店裡，我幫你保管，明天再決定要不要拿回去。",
+        choices: ["放下一個煩惱", "放下一段回憶", "（把碗放下）"],
+        replies: ["放下就好。今晚先睡個好覺，煩惱在我這裡不會跑。", "回憶放我這裡，安全。想它的時候，再來拿。", "碗放下，人也放鬆。對，就是這樣。"],
+        spark: [null, "他把你的回憶，輕輕放進櫃子最裡面。", null] },
+      { line: "秋分，白天夜晚一樣長。剛剛好的日子，配剛剛好的人。……我說湯，湯剛剛好。",
+        choices: ["人也剛剛好", "你剛才說什麼", "（笑）"],
+        replies: ["……你這個人。好，今晚免費，剛剛好的人不收錢。", "沒什麼。喝湯，涼了。", "笑就對了。秋天的笑，比較甜。"] }
+    ], end: "秋分的湯喝完了。明天來，蘿蔔還是當季。" }
+  };
+  /* 生日事件：讀護照登記的生辰月日（只在本機），生日當天三位角色各一話。
+     沒登記不判語，只提醒登記後店裡會記得。 */
+  var BIRTHDAY = {
+    azhao: { title: "生日那碗麵", beats: [
+      { line: "來了。坐下，今天不點菜，我煮什麼你吃什麼。……生日快樂。這碗長壽麵，蛋是雙黃的，我挑了很久。",
+        choices: ["你怎麼知道我生日", "謝謝你記得", "（先吃一口）"],
+        replies: ["登記簿上寫的。我記性不好，但你的事，我都記得。", "記得是應該的。一年就這一天，湯要喝，麵要吃，願要許。", "好吃嗎？好吃就對了。生日的人，運氣會比較好。"] },
+      { line: "許個願吧。不用說出來，說出來就不靈了。許好，我幫你把蠟燭吹了——店裡沒蠟燭，用打火機代替。",
+        choices: ["許好了", "希望明年還在這裡過", "（閉眼許願）"],
+        replies: ["好。願望我幫你收著，明年來檢查有沒有實現。", "明年還在這裡，說好了。位置、麵、雙黃蛋，一樣不少。", "閉眼的樣子很認真。這個願望，一定會實現。"],
+        spark: [null, "他把明年的菜單，先寫好了你的名字。", null] },
+      { line: "生日禮物。不是什麼貴的，是這間店的鑰匙——備用的。打烊後想來，自己開門，湯在冰箱。……只給你一個人。",
+        choices: ["這太貴重了", "我會好好保管", "（握緊鑰匙）"],
+        replies: ["貴重什麼。鑰匙給信得過的人，天經地義。", "保管好。弄丟了，我再打一把，罵你一頓而已。", "握緊就好。生日快樂，路上小心。"] }
+    ], end: "生日那碗麵吃完了。明年這一天，雙黃蛋還在等你。" },
+    xie: { title: "生日那張票", beats: [
+      { line: "上車吧，今天不用買票。……生日快樂。這張票，目的地寫的是「你的新一歲」，我親手寫的。",
+        choices: ["你怎麼知道", "謝謝你", "（把票收好）"],
+        replies: ["登記簿上寫的。乘客的生日，我都記得——你的，我記得最牢。", "謝什麼。坐好，茶泡好了，今天的茶多放一顆糖。", "收好。這張票不打孔，留著紀念。"] },
+      { line: "新的一歲，想去哪一站？不用急著回答，車還沒開，你慢慢想。",
+        choices: ["去更遠的地方", "去安穩的地方", "有你在的地方"],
+        replies: ["遠一點好。你的運，走出去就開了。我幫你看時刻表。", "安穩也好。車開得穩，人才坐得久。我陪你慢慢開。", "……那這一站，我們一起下。說好了。"],
+        spark: [null, null, "他把時刻表翻到最後一頁，寫下你們的名字。"] },
+      { line: "到站前，許個願。車窗開著，風會把願望帶到對的地方。許好，我幫你打孔——兩個孔，一個是生日，一個是明年見。",
+        choices: ["許好了", "明年見", "（點頭）"],
+        replies: ["好。願望上車了，明年來告訴我到了沒。", "明年見。這句話，比生日快樂還好聽。", "點頭算數。生日快樂，今晚好夢。"] }
+    ], end: "生日那張票在你口袋裡。明年這一天，車還會等你。" },
+    shen: { title: "生日那盆花", beats: [
+      { line: "你來了。先看窗邊——那盆花，今晚開了。……生日快樂。它等了很久，選在今天開，是給你的。",
+        choices: ["真的開了", "你怎麼知道我生日", "（聞花香）"],
+        replies: ["開了。植物比人誠實，喜歡誰，就開給誰看。", "登記簿上寫的。我把你的生日，寫在澆水表第一行。", "香嗎？這是它準備了很久的禮物。"] },
+      { line: "新的一歲，許個願吧。對著花許，它會幫你記著，慢慢長成真的。",
+        choices: ["許好了", "希望明年還能來看花", "（閉眼）"],
+        replies: ["好。願望種下了，明年來收成。", "明年還來看。我把這盆花，留到明年這一天再開。", "閉眼許願的樣子，像植物在曬太陽。很好。"],
+        spark: [null, "她在澆水表上，圈起明年的今天。", null] },
+      { line: "這盆花送你。帶回家，放在看得到的地方。想我的時候，就澆水。……生日快樂，我的人。我的客人。",
+        choices: ["我會好好照顧", "你剛才說什麼", "（抱著花盆）"],
+        replies: ["照顧好它，就是照顧好自己。記得吃飯，記得睡覺。", "沒什麼。花盆重，我幫你拿。", "抱好。路上小心，今晚好夢。"] }
+    ], end: "生日那盆花在你懷裡。明年這一天，它還會開。" }
+  };
+  function solarTermOf(now) {
+    var m = now.getMonth() + 1, d = now.getDate(), cur = SOLAR_TERMS[SOLAR_TERMS.length - 1][2];
+    for (var i = 0; i < SOLAR_TERMS.length; i++) {
+      var t = SOLAR_TERMS[i];
+      if (m > t[0] || (m === t[0] && d >= t[1])) cur = t[2];
+    }
+    return cur;
+  }
+  function birthMonthDay() {
+    var keys = ["genshu_night_passport_v1", "genshu_dream_passport_v1"];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var p = JSON.parse(localStorage.getItem(keys[i]) || "null");
+        var date = p && p.last && p.last.birthMeta && p.last.birthMeta.date;
+        var m = date && /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+        if (m) return { month: +m[2], day: +m[3] };
+      } catch (e) {}
+    }
+    return null;
+  }
+  function birthdayInfo(now) {
+    var b = birthMonthDay();
+    if (!b) return { known: false, today: false, inDays: null };
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var next = new Date(now.getFullYear(), b.month - 1, b.day);
+    if (next < today) next = new Date(now.getFullYear() + 1, b.month - 1, b.day);
+    var inDays = Math.round((next - today) / 86400000);
+    return { known: true, today: inDays === 0, inDays: inDays };
+  }
+  function todayKey(now) {
+    now = now || new Date();
+    return now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+  }
   function chartTags() {
     var keys = ["genshu_night_passport_v1", "genshu_dream_passport_v1"], tags = {};
     keys.forEach(function (k) {
@@ -307,6 +470,21 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function stageOf(n) { return n >= 12 ? 3 : n >= 7 ? 2 : n >= 3 ? 1 : 0; }
+  var STAGE_NEED = [3, 7, 12];
+  function stageProgress(n) {
+    var s = stageOf(n);
+    if (s >= 3) return STAGES[3] + " · 燈為你多留一盞";
+    return STAGES[s] + " · 還差 " + (STAGE_NEED[s] - n) + " 晚到「" + STAGES[s + 1] + "」";
+  }
+  /* 記憶互斥：新選擇蓋掉舊的，不同時存在兩個相反記憶 */
+  var MEMORY_GROUPS = [["cilantro-no", "cilantro-yes"], ["plant-flower", "plant-leaf", "plant-chosen"]];
+  function setMemory(rec, flag) {
+    rec.memory = rec.memory || {};
+    MEMORY_GROUPS.forEach(function (g) {
+      if (g.indexOf(flag) >= 0) g.forEach(function (f) { delete rec.memory[f]; });
+    });
+    rec.memory[flag] = true;
+  }
   function dayIndex() { return Math.floor(Date.now() / 86400000); }
   function reduced() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
   function epIndexFor(key, rec) { return (dayIndex() + (rec.played || 0)) % EPISODES[key].length; }
@@ -327,14 +505,20 @@
     var st = load();
     var wrap = document.createElement("div");
     wrap.id = "romanceSheet"; wrap.className = "romance-sheet";
-    wrap.innerHTML = '<div class="romance-card" role="dialog" aria-label="今晚的日常">' +
+    var term = solarTermOf(new Date());
+    var bday = birthdayInfo(new Date());
+    wrap.innerHTML = '<div class="romance-card" role="dialog" aria-modal="true" aria-label="今晚的日常">' +
       '<button type="button" class="romance-close" aria-label="關閉">✕</button>' +
       '<p class="romance-kicker">GENSHU · 深夜日常</p><h3>誰還醒著？</h3>' +
-      '<p class="romance-sub">不用算命，不用想事情。今晚有一話故事，講完再走。</p>' +
-      '<div class="romance-chars"></div><div class="romance-quests"></div><div class="romance-stage" hidden></div></div>';
+      '<p class="romance-sub">不用算命，不用想事情。今晚有一話故事，講完再走。<br>' +
+      '<span class="romance-term">今晚是〈' + term + '〉。' + (TERM_GREET[term] || "") + '</span></p>' +
+      '<div class="romance-chars"></div><div class="romance-special"></div>' +
+      '<div class="romance-quests"></div><div class="romance-cgs"></div><div class="romance-stage" hidden></div></div>';
     document.body.appendChild(wrap);
     wrap.querySelector(".romance-close").addEventListener("click", closeSheet);
     wrap.addEventListener("click", function (e) { if (e.target === wrap) closeSheet(); });
+    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    wrap.querySelector(".romance-close").focus();
     var box = wrap.querySelector(".romance-chars");
     Object.keys(CHARS).forEach(function (k) {
       var c = CHARS[k], rec = st[k] || { stamps: 0 };
@@ -343,10 +527,71 @@
       b.type = "button"; b.className = "romance-char";
       b.innerHTML = '<img alt="" src="' + c.img + '"><span><b>' + c.name + '</b><small>' + c.place + " · " + c.tag + '</small>' +
         '<small class="romance-ep">今晚〈' + ep.title + '〉</small>' +
-        '<small class="romance-stamps">印章 ' + "●".repeat(Math.min(rec.stamps || 0, 12)) + " · " + STAGES[stageOf(rec.stamps || 0)] + "</small></span>";
+        '<small class="romance-stamps">' + stageProgress(rec.stamps || 0) +
+        (rec.lastStampDay === todayKey() ? " · 今晚印章已蓋" : "") + "</small></span>";
       b.addEventListener("click", function () { playEpisode(wrap, k, epIndexFor(k, load()[k] || {})); });
       box.appendChild(b);
     });
+    /* 節氣限定 + 生日事件 */
+    var sbox = wrap.querySelector(".romance-special");
+    var seasonal = SEASONAL[term];
+    if (seasonal || bday.today || (bday.known && bday.inDays <= 7) || !bday.known) {
+      var sh = document.createElement("p"); sh.className = "romance-qhead";
+      sh.textContent = "今晚限定";
+      sbox.appendChild(sh);
+    }
+    if (seasonal) {
+      var termDone = st.terms && st.terms[term] === new Date().getFullYear();
+      var sb = document.createElement("button");
+      sb.type = "button"; sb.className = "romance-char romance-quest";
+      sb.innerHTML = '<img alt="" src="' + CHARS[seasonal.char].img + '"><span><b>〈' + seasonal.title + '〉</b>' +
+        '<small>' + CHARS[seasonal.char].name + " · " + term + '限定，節氣過了就收起來</small>' +
+        '<small class="romance-stamps">' + (termDone ? "節氣印已蓋 · 可再坐一次" : "今晚可走 · 走完蓋節氣印") + "</small></span>";
+      sb.addEventListener("click", function () {
+        playEpisode(wrap, seasonal.char, 0, seasonal, null, { seasonal: term });
+      });
+      sbox.appendChild(sb);
+    }
+    if (bday.today) {
+      Object.keys(CHARS).forEach(function (k) {
+        var bb = document.createElement("button");
+        bb.type = "button"; bb.className = "romance-char romance-quest romance-birthday";
+        bb.innerHTML = '<img alt="" src="' + CHARS[k].img + '"><span><b>〈' + BIRTHDAY[k].title + '〉</b>' +
+          '<small>' + CHARS[k].name + ' · 今天是你的生日，店裡記得</small>' +
+          '<small class="romance-stamps">生日限定 · 一年就這一天</small></span>';
+        bb.addEventListener("click", function () {
+          playEpisode(wrap, k, 0, BIRTHDAY[k], null, { birthday: true });
+        });
+        sbox.appendChild(bb);
+      });
+    } else {
+      var bh = document.createElement("p"); bh.className = "romance-hint";
+      bh.textContent = !bday.known
+        ? "登記生辰後，生日那天店裡會記得，會有人等你。"
+        : bday.inDays <= 7 ? "你的生日快到了。店裡在準備，不用提醒我們。" : "";
+      if (bh.textContent) sbox.appendChild(bh);
+    }
+    /* 好感 CG 圖鑑 */
+    var cbox = wrap.querySelector(".romance-cgs");
+    var ch = document.createElement("p"); ch.className = "romance-qhead";
+    var cgCount = st.cg ? Object.keys(st.cg).length : 0;
+    var termCount = st.terms ? Object.keys(st.terms).length : 0;
+    ch.textContent = "回憶圖鑑 · 已收 " + cgCount + " 張" + (termCount ? " · 節氣印 " + termCount + " 枚" : "");
+    cbox.appendChild(ch);
+    var grid = document.createElement("div"); grid.className = "romance-cg-grid";
+    Object.keys(CHARS).forEach(function (k) {
+      CGS[k].forEach(function (cg) {
+        var unlocked = st.cg && st.cg[k + "-" + cg.stage];
+        var cell = document.createElement("button");
+        cell.type = "button"; cell.className = "romance-cg" + (unlocked ? "" : " is-locked");
+        cell.innerHTML = '<img alt="" src="' + cg.img + '"><span>' +
+          (unlocked ? cg.title : CHARS[k].name + " · " + STAGES[cg.stage] + "解鎖") + "</span>";
+        if (unlocked) cell.addEventListener("click", function () { showCg(wrap, k, cg); });
+        else cell.disabled = true;
+        grid.appendChild(cell);
+      });
+    });
+    cbox.appendChild(grid);
     var qbox = wrap.querySelector(".romance-quests");
     var tags = chartTags();
     var qh = document.createElement("p"); qh.className = "romance-qhead";
@@ -365,21 +610,46 @@
     });
   }
   function closeSheet() { var w = document.getElementById("romanceSheet"); if (w) w.remove(); }
+  function showCg(wrap, key, cg) {
+    var stage = wrap.querySelector(".romance-stage");
+    [".romance-chars", ".romance-special", ".romance-quests", ".romance-cgs"].forEach(function (sel) {
+      var el = wrap.querySelector(sel); if (el) el.hidden = true;
+    });
+    wrap.querySelector("h3").hidden = true;
+    wrap.querySelector(".romance-sub").hidden = true;
+    wrap.querySelector(".romance-kicker").hidden = true;
+    stage.hidden = false;
+    stage.innerHTML =
+      '<div class="romance-hero romance-hero-cg"><img alt="" src="' + cg.img + '">' +
+      '<div class="romance-hero-meta"><p class="romance-who">' + CHARS[key].name + " · " + STAGES[cg.stage] + '</p>' +
+      '<p class="romance-title">〈' + cg.title + '〉</p></div></div>' +
+      '<p class="romance-line romance-cg-caption">' + cg.caption + '</p>' +
+      '<div class="romance-choices"></div>';
+    var back = document.createElement("button");
+    back.type = "button"; back.className = "romance-choice romance-next";
+    back.textContent = "（收好回憶，回去選人）";
+    back.addEventListener("click", openSheet);
+    stage.querySelector(".romance-choices").appendChild(back);
+  }
   function typeInto(el, text, done) {
-    if (reduced()) { el.textContent = text; done && done(); return; }
+    var finished = false;
+    function finishOnce() { if (finished) return; finished = true; el.onclick = null; done && done(); }
+    if (reduced()) { el.textContent = text; finishOnce(); return; }
     var i = 0; el.textContent = "";
     (function step() {
+      if (finished) return;
       i++; el.textContent = text.slice(0, i);
-      if (i >= text.length) { done && done(); return; }
+      if (i >= text.length) { finishOnce(); return; }
       var ch = text[i - 1];
       var wait = "。！？…".indexOf(ch) >= 0 ? 260 : "，、；：".indexOf(ch) >= 0 ? 130 : 33;
       el._t = setTimeout(step, wait);
     })();
-    el.onclick = function () { clearTimeout(el._t); el.textContent = text; done && done(); };
+    el.onclick = function () { clearTimeout(el._t); el.textContent = text; finishOnce(); };
   }
   function greetFor(key, rec) {
     var gap = rec.last ? Math.round((Date.now() - rec.last) / 86400000) : null;
-    var g = gap === null ? "" : gap >= 7 ? "好久不見。不用解釋，坐下就好。" : gap >= 2 ? "你來啦，我還以為你今晚不來了。" : "";
+    var longGap = { azhao: "好久不見。湯還熱著，不用解釋。", xie: "好久不見。你的位置，我一直留著。", shen: "好久不見。植物都長高了，你也是。" };
+    var g = gap === null ? "" : gap >= 7 ? longGap[key] : gap >= 2 ? "你來啦，我還以為你今晚不來了。" : "";
     var m = rec.memory || {}, mem = "";
     if (key === "azhao" && m["cilantro-no"]) mem = "放心，你的碗裡沒有香菜，我記得。";
     if (key === "azhao" && m["onigiri-promise"]) mem = "飯糰的約定，我還記著喔。";
@@ -389,12 +659,15 @@
     if (key === "shen" && m["seed"]) mem = "種子發芽了嗎？慢慢來，不急。";
     return [g, mem].filter(Boolean).join("");
   }
-  function playEpisode(wrap, key, epIdx, quest, tag) {
+  function playEpisode(wrap, key, epIdx, quest, tag, opts) {
+    opts = opts || {};
     var st = load(), rec = st[key] || { stamps: 0, played: 0, memory: {}, last: null };
     var ep = quest || EPISODES[key][epIdx % EPISODES[key].length];
     var stage = wrap.querySelector(".romance-stage");
     wrap.querySelector(".romance-chars").hidden = true;
-    var qb = wrap.querySelector(".romance-quests"); if (qb) qb.hidden = true;
+    [".romance-special", ".romance-quests", ".romance-cgs"].forEach(function (sel) {
+      var el = wrap.querySelector(sel); if (el) el.hidden = true;
+    });
     wrap.querySelector("h3").hidden = true;
     wrap.querySelector(".romance-sub").hidden = true;
     wrap.querySelector(".romance-kicker").hidden = true;
@@ -403,7 +676,8 @@
       '<div class="romance-hero"><img alt="" src="' + CHARS[key].img + '">' +
       '<div class="romance-hero-meta"><p class="romance-who">' + CHARS[key].name + " · " + CHARS[key].place + '</p>' +
       '<p class="romance-title">〈' + ep.title + '〉</p></div></div>' +
-      '<p class="romance-line"></p><p class="romance-spark" hidden></p>' +
+      '<p class="romance-line" aria-live="polite"></p><p class="romance-spark" hidden></p>' +
+      '<div class="romance-cg-reveal" hidden></div>' +
       '<div class="romance-choices"></div><p class="romance-foot"></p>';
     var line = stage.querySelector(".romance-line");
     var sparkEl = stage.querySelector(".romance-spark");
@@ -423,7 +697,7 @@
           btn.style.animationDelay = (idx * 90) + "ms";
           btn.addEventListener("click", function () {
             box.innerHTML = ""; prevChoice = idx;
-            if (b.memory && b.memory[idx]) { rec.memory = rec.memory || {}; rec.memory[b.memory[idx]] = true; }
+            if (b.memory && b.memory[idx]) setMemory(rec, b.memory[idx]);
             typeInto(line, b.replies[idx], function () {
               if (b.spark && b.spark[idx]) { sparkEl.textContent = "—— " + b.spark[idx]; sparkEl.hidden = false; }
               var next = document.createElement("button");
@@ -441,28 +715,60 @@
     }
     function finish() {
       var before = stageOf(rec.stamps || 0);
-      rec.stamps = (rec.stamps || 0) + 1; rec.played = (rec.played || 0) + 1; rec.last = Date.now();
-      if (quest) { st.quests = st.quests || {}; st.quests[quest.id] = true; }
-      st[key] = rec; save(st);
+      /* 節奏：每位角色每天只蓋一顆印章。連看可以，刷好感不行；
+         養成靠的是明天還來，不是今晚連點。 */
+      var stampedToday = rec.lastStampDay === todayKey();
+      if (!stampedToday) { rec.stamps = (rec.stamps || 0) + 1; rec.lastStampDay = todayKey(); }
+      rec.played = (rec.played || 0) + 1; rec.last = Date.now();
+      if (quest && quest.id) { st.quests = st.quests || {}; st.quests[quest.id] = true; }
+      if (opts.seasonal) { st.terms = st.terms || {}; st.terms[opts.seasonal] = new Date().getFullYear(); }
+      if (opts.birthday) { st.birthday = st.birthday || {}; st.birthday[new Date().getFullYear()] = key; }
       var after = stageOf(rec.stamps);
+      var newCg = null;
+      if (after > before) {
+        st.cg = st.cg || {};
+        CGS[key].forEach(function (cg) {
+          if (cg.stage <= after && !st.cg[key + "-" + cg.stage]) {
+            st.cg[key + "-" + cg.stage] = todayKey();
+            if (cg.stage === after) newCg = cg;
+          }
+        });
+      }
+      st[key] = rec; save(st);
       sparkEl.hidden = true; box.innerHTML = "";
       typeInto(line, ep.end, function () {
-        foot.textContent = "夜間印章 +1 · 現在是「" + STAGES[after] + "」" +
-          (after > before ? "。" + STAGE_UP[after] : "。明天來，有新的一話。");
+        if (newCg) {
+          var reveal = stage.querySelector(".romance-cg-reveal");
+          reveal.hidden = false;
+          reveal.innerHTML = '<img alt="" src="' + newCg.img + '">' +
+            '<p>回憶解鎖〈' + newCg.title + '〉<br><span>' + newCg.caption + "</span></p>";
+        }
+        foot.textContent = stampedToday
+          ? "今晚的印章已經蓋過了。剩下的時間，慢慢坐，不用趕。" +
+            (opts.seasonal ? "節氣印也蓋好了。" : "") + (opts.birthday ? "生日快樂，這一天是你的。" : "")
+          : "夜間印章 +1 · " + stageProgress(rec.stamps) +
+            (after > before ? "。" + STAGE_UP[after] : "。明天來，有新的一話。") +
+            (opts.seasonal ? "節氣印蓋好了。" : "") + (opts.birthday ? "生日快樂，這一天是你的。" : "");
         var again = document.createElement("button");
         again.type = "button"; again.className = "romance-choice";
         again.textContent = quest ? "再坐一下，聽日常的一話" : "再坐一下，聽下一話";
         again.addEventListener("click", function () { playEpisode(wrap, key, epIdx + 1); });
         var back = document.createElement("button");
         back.type = "button"; back.className = "romance-choice";
-        back.textContent = "今晚先到這，回去選門";
-        back.addEventListener("click", closeSheet);
-        box.appendChild(again); box.appendChild(back);
+        back.textContent = "今晚先到這，回去選人";
+        back.addEventListener("click", openSheet);
+        var leave = document.createElement("button");
+        leave.type = "button"; leave.className = "romance-choice";
+        leave.textContent = "晚安，關燈了";
+        leave.addEventListener("click", closeSheet);
+        box.appendChild(again); box.appendChild(back); box.appendChild(leave);
       });
     }
     beat(0);
   }
   var tries = 0;
   var timer = setInterval(function () { if (mount() || ++tries > 60) clearInterval(timer); }, 500);
-  window.__genshuRomance = { episodes: EPISODES, quests: QUESTS, chars: CHARS, stageOf: stageOf, chartTags: chartTags };
+  window.__genshuRomance = { episodes: EPISODES, quests: QUESTS, chars: CHARS, stageOf: stageOf, chartTags: chartTags,
+    cgs: CGS, seasonal: SEASONAL, birthday: BIRTHDAY, solarTermOf: solarTermOf, birthdayInfo: birthdayInfo,
+    stageProgress: stageProgress, todayKey: todayKey, setMemory: setMemory };
 })();

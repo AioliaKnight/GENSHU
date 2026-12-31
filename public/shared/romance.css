@@ -28,3 +28,19 @@
 .romance-foot{margin:14px 0 0;font-size:13.5px;line-height:1.8;color:#5a6a64}
 .romance-qhead{margin:18px 0 10px;font-size:13px;letter-spacing:.24em;color:#3c6e67}
 .romance-quest.is-locked{opacity:.55;cursor:default}
+.romance-term{color:#3c6e67}
+.romance-hint{margin:0 0 10px;font-size:13.5px;line-height:1.8;color:#5a6a64}
+.romance-birthday{border-color:rgba(167,126,62,.55);background:#fff8ea}
+.romance-cg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px}
+.romance-cg{padding:0;border:1px solid rgba(60,110,103,.25);border-radius:14px;background:#fffdf7;overflow:hidden;cursor:pointer;text-align:left}
+.romance-cg img{display:block;width:100%;height:72px;object-fit:cover}
+.romance-cg span{display:block;padding:7px 9px;font-size:12.5px;line-height:1.5;color:#22302c}
+.romance-cg.is-locked{opacity:.55;cursor:default}
+.romance-cg.is-locked img{filter:grayscale(1) brightness(.75)}
+.romance-cg-reveal{margin:0 0 14px;border-radius:18px;overflow:hidden;background:#22302c;animation:romanceUp .6s cubic-bezier(.22,.61,.36,1)}
+.romance-cg-reveal img{display:block;width:100%;height:30dvh;min-height:180px;object-fit:cover;object-position:center 22%}
+.romance-cg-reveal p{margin:0;padding:14px 16px;color:#f7f4ec;font-size:16px;line-height:1.7}
+.romance-cg-reveal p span{font-size:13.5px;opacity:.85}
+.romance-hero-cg{height:44dvh}
+.romance-cg-caption{min-height:0}
+@media(prefers-reduced-motion:reduce){.romance-cg-reveal{animation:none!important}}
