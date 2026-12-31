@@ -1,0 +1,28 @@
+.romance-entry{display:block;width:100%;min-height:48px;margin:0 0 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(20,28,26,.55);color:#f3efe4;font-size:15px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px)}
+.romance-sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,12,11,.55);backdrop-filter:blur(4px)}
+.romance-card{position:relative;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;background:#f7f4ec;color:#22302c;padding:28px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px rgba(0,0,0,.35);animation:romanceUp .42s cubic-bezier(.22,.61,.36,1)}
+@keyframes romanceUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.romance-card,.romance-hero img,.romance-choice{animation:none!important}}
+.romance-close{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(34,48,44,.08);color:#22302c;cursor:pointer}
+.romance-kicker{margin:0;font-size:12px;letter-spacing:.28em;color:#3c6e67}
+.romance-card h3{margin:8px 0 6px;font-size:26px;font-weight:600}
+.romance-sub{margin:0 0 18px;line-height:1.8;color:#5a6a64;font-size:14.5px}
+.romance-char{display:flex;gap:14px;align-items:center;width:100%;min-height:72px;margin:0 0 10px;padding:10px 14px;border:1px solid rgba(60,110,103,.25);border-radius:18px;background:#fffdf7;color:#22302c;text-align:left;cursor:pointer}
+.romance-char img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.romance-char b{font-size:17px}
+.romance-char small{display:block;margin-top:3px;color:#5a6a64;font-size:13px;line-height:1.5}
+.romance-ep{color:#22302c!important;font-size:14px!important}
+.romance-stamps{color:#3c6e67!important;letter-spacing:.12em}
+.romance-hero{position:relative;margin:-28px -22px 18px;height:34dvh;min-height:220px;overflow:hidden;border-radius:24px 24px 0 0;background:#22302c}
+.romance-hero img{width:100%;height:100%;object-fit:cover;object-position:center 22%;animation:romanceZoom 9s cubic-bezier(.22,.61,.36,1) both}
+@keyframes romanceZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.romance-hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(10,16,14,.72))}
+.romance-hero-meta{position:absolute;left:22px;bottom:16px;z-index:1;color:#f7f4ec}
+.romance-who{margin:0;font-size:13px;letter-spacing:.2em;opacity:.9}
+.romance-title{margin:4px 0 0;font-size:24px;font-weight:600;letter-spacing:.04em}
+.romance-line{min-height:96px;margin:0 0 14px;font-size:18px;line-height:1.95;cursor:pointer}
+.romance-spark{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:#3c6e67;animation:romanceUp .5s cubic-bezier(.22,.61,.36,1)}
+.romance-choice{display:block;width:100%;min-height:48px;margin:0 0 10px;padding:12px 16px;border:1px solid rgba(60,110,103,.35);border-radius:999px;background:#fffdf7;color:#22302c;font-size:15.5px;cursor:pointer;text-align:left;animation:romanceUp .42s cubic-bezier(.22,.61,.36,1) both}
+.romance-choice:active{background:#e9f0ec}
+.romance-next{text-align:center;border-style:dashed}
+.romance-foot{margin:14px 0 0;font-size:13.5px;line-height:1.8;color:#5a6a64}

@@ -298,6 +298,7 @@ interface DreamBridge {
 
 declare global {
   interface Window {
+    __genshuRomance?: Record<string, unknown>;
     __genshuDreamChart?: (req: DreamChartRequest) => Promise<unknown>;
     __genshuDreamBridge?: DreamBridge;
     __genshuDreamData?: Record<string, unknown>;
@@ -385,6 +386,7 @@ function loadDreamSpaceScripts(): Promise<void> {
   if (scriptPromise) return scriptPromise;
   scriptPromise = Promise.all([
     loadClassicScript("/dream/dream-data.js", "data-genshu-dream-data", () => Boolean(window.__genshuDreamData)),
+    loadClassicScript("/shared/romance.js", "data-genshu-romance-script", () => Boolean(window.__genshuRomance)),
     loadClassicScript("/dream/dream.js", "data-genshu-dream-script", () => Boolean(window.__genshuMountDreamSpace)),
   ])
     .then(() => undefined)
@@ -431,6 +433,7 @@ export function DreamBusiness({ initialHtml }: { initialHtml: string }) {
   return (
     <>
       <link rel="stylesheet" href="/dream/dream.css" />
+      <link rel="stylesheet" href="/shared/romance.css" />
       <link rel="preload" as="image" href="/dream/cover-m.webp" media="(max-width: 900px)" fetchPriority="high" />
       <link rel="preload" as="image" href="/dream/cover.webp" media="(min-width: 901px)" fetchPriority="high" />
       <div
