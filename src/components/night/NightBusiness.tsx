@@ -487,6 +487,7 @@ interface NightBridge {
 
 declare global {
   interface Window {
+    __genshuRomance?: Record<string, unknown>;
     __genshuNightChart?: (req: NightChartRequest) => Promise<unknown>;
     __genshuNightBridge?: NightBridge;
     __genshuNightData?: Record<string, unknown>;
@@ -614,6 +615,11 @@ function loadNightSpaceScript(): Promise<void> {
       () => Boolean(window.__genshuNightData)
     ),
     loadClassicScript(
+      "/shared/romance.js",
+      "data-genshu-romance-script",
+      () => Boolean(window.__genshuRomance)
+    ),
+    loadClassicScript(
       "/night/space.js",
       "data-genshu-night-script",
       () => Boolean(window.__genshuMountNightSpace)
@@ -664,6 +670,7 @@ export function NightBusiness({ initialHtml }: { initialHtml: string }) {
   return (
     <>
       <link rel="stylesheet" href="/night/space.css" />
+      <link rel="stylesheet" href="/shared/romance.css" />
       <link
         rel="preload"
         as="image"
