@@ -695,10 +695,31 @@ export function buildMasterSynthesis(params: {
       headline: `${currentPhaseTag}｜大運【${currentDaYun?.ganZhi || "本命"}】交會 ${targetYear}【${annualGZ}】（流年 ${annualScore}分・壓力 ${pressureScore}/100）`,
       body: `你正行「${currentDaYunBrief}」。${chapter2Opening}${
         currentDaYun?.favorability === "喜用" && !isJiYear
-          ? "今年屬於少見的『歲運雙喜』順風段，推力夠、貴人響應快；但順風年最大的陷阱往往是自信過頭、攤子鋪太散，建議 70% 重壓核心變現主線、30% 強制鎖進安全底倉。"
+          ? pickByFingerprint(synthSeed, "ch2-posture-good", [
+              `${userName}這一年屬於少見的『歲運雙喜』順風段，推力夠、貴人響應快；順風年最怕攤子鋪太散，建議 70% 重壓核心主線、30% 強制鎖進安全底倉。`,
+              `像順風騎車遇上下坡，${dm.gan}${dm.element}在 ${annualGZ} 踩兩下就能滑很遠——把七成火力壓在最值錢的主軸，三成順手存進【${dm.xiYong[0]}】行長期底倉。`,
+              `${annualGZ} 給了${userName}一陣好風向，原本推不太動的事今年會鬆許多；記得見好就收一半成果進存摺，別把好運全拿去開新坑。`,
+              `這段歲運配合度高，對${dm.gan}${dm.element}而言就像好天氣辦市集——人流跟機會都到位，挑最拿手的招牌菜穩穩端出來就好。`,
+              `難得大運流年站在${userName}這邊，今年適合大方亮出作品與談條件；賺進來的資源先留三成活期緩衝，跑得快也睡得安穩。`,
+              `放眼這幾年，${annualGZ} 對${dm.gan}${dm.element}算是很好發揮的一格——集中資源做一件能寫進履歷的代表作，比同時追五個熱鬧划算得多。`,
+            ])
           : isJiYear
-          ? "坦白講，今年流年五行偏向忌神考驗，勝負關鍵在於避開致命深坑與保住底盤；建議 60% 守死現金流與核心客戶交付、40% 用來修煉硬技能與重整架構，絕不賭身家。"
-          : "今年是典型的『結構拉鋸年』——有利好出口，也有明顯阻力與內耗點；最聰明的資源配比是單點突破，絕不同時開三條副業或跨行戰線。"
+          ? pickByFingerprint(synthSeed, "ch2-posture-ji", [
+              `坦白講，${annualGZ} 對${userName}偏向忌神考驗，勝負關鍵在保住底盤；建議 60% 守穩現金流與核心交付、40% 修煉硬技能與重整架構，絕不賭身家。`,
+              `像下雨天出門辦事，${dm.gan}${dm.element}在 ${annualGZ} 把傘跟防滑鞋備齊最實在——守住穩定收入與睡眠，把【${dm.xiYong[0]}】相關基本功養厚就是高分。`,
+              `${annualGZ} 這段路石頭多一點，${userName}不必急著跟人搶超車；先降低槓桿與人情墊款，把這一年當成悄悄存底氣與修工具的整理期。`,
+              `今年${dm.gan}${dm.element}就像開進市區塞車，硬按喇叭只會耗油——留足現金墊、穩穩顧好手邊客戶與家人，等下一條綠燈路開就能輕鬆超前。`,
+              `不粉飾的說法：${annualGZ} 容錯空間比平常小，${userName}把七成精力放在「不犯致命錯、不簽模糊約」，剩下三成拿去磨亮一項帶著走的本事。`,
+              `把 ${annualGZ} 當成替自己做年度健檢的一年：${dm.gan}${dm.element}少開新戰線、少接耗電單，把體力跟存款顧乾淨，明年回暖時反彈特別快。`,
+            ])
+          : pickByFingerprint(synthSeed, "ch2-posture-mix", [
+              `${annualGZ} 對${userName}是典型的『結構拉鋸年』——有利好出口也有明顯阻力，最聰明是單點突破，絕不同時開三條副業或跨行戰線。`,
+              `這像半晴半陰的午後，${dm.gan}${dm.element}在 ${annualGZ} 既有機會又有小陣雨；挑一件最把握的主線深耕，順便隨身帶把摺疊傘（備案與現金）。`,
+              `${userName}今年在 ${annualGZ} 會同時感受到「想往前衝」跟「現實要排隊」兩股力氣——照【${dm.xiYong[0]}】節奏穩穩推進一件事，比急著全都要輕鬆得多。`,
+              `${annualGZ} 不算一路綠燈也不算逆風到底，對${dm.gan}${dm.element}而言最吃配速：順風月多敲門、卡頓月先整理流程跟帳本，一整年照樣漂亮收官。`,
+              `就像開長途山路有上坡也有平緩段，${userName}今年穩握方向盤、把精力集中押在一個能長久累積的目標上，年底回頭看收穫會比預期踏實。`,
+              `這一年對${dm.gan}${dm.element}像中場調整球風：好機會挑真的對味的接，沒把握的熱鬧笑著路過，省下來的力氣全數灌進主力作品裡。`,
+            ])
       } 具體節奏上，全年最值得重兵押注的窗口在【${
         peakMonths.map((m) => `${m.monthName}${m.ganZhi}(${m.score}分)`).join("、") || "喜用旺月"
       }】；反之在【${
@@ -731,15 +752,25 @@ export function buildMasterSynthesis(params: {
       title: "核心盲點與風險防線",
       subtitle: "不說客套話・最容易讓你翻船的三個真實破口",
       headline: `直指暗傷：忌神【${dm.jiShen.join("、")}】＋【${dm.patternName}】代價 ＋「${humanDesign.notSelf}」失控陷阱`,
-      body: `${composeDayMasterSectionLead({ fingerprint: synthSeed, section: "盲點章", stemLabel: `${dm.gan}${dm.element}`, lead: dmVern.blindSpotLead })} 第一層硬傷在八字與流年：${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch3-downside", fact: `${dm.patternName}・${annualGZ}`, core: patEd.downside })} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch3-caution", fact: `${dm.gan}${dm.element}・${annualGanTenGod}`, core: ganTgProfile.cautionPlay })} 第二層在紫微與太歲：${
+      body: `${composeDayMasterSectionLead({ fingerprint: synthSeed, section: "盲點章", stemLabel: `${dm.gan}${dm.element}`, lead: pickByFingerprint(synthSeed, "ch3-blindspot-lead", [dmVern.blindSpotLead, ...(dmVern.blindSpotLeads || [])]) })} 第一層硬傷在八字與流年：${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch3-downside", fact: `${dm.patternName}・${annualGZ}`, core: patEd.downside })} 加上今年【${annualGZ}】走【${annualGanTenGod}】，${composeChartFactSentence({ fingerprint: synthSeed, salt: "ch3-caution", fact: `${dm.gan}${dm.element}・${annualGanTenGod}`, core: ganTgProfile.cautionPlay })} 第二層在紫微與太歲：${
         ziwei.huaJiAlerts[0]?.description || "流年四化交會處最怕執念過重，在已經沒有邊際回報的人事上繼續投入沉沒成本"
       }${pickByFingerprint(synthSeed, "taisui-status", [
         `（${dm.gan}${dm.element}・太歲狀態：${taiSuiStatus}）。`,
         `今年太歲讀作「${taiSuiStatus}」，對照${dm.gan}${dm.element}日主即可。`,
         `太歲這一層目前標為「${taiSuiStatus}」，${userName}先記這個標籤。`,
-        `把太歲狀態記成「${taiSuiStatus}」，並對上${annualGZ}流年。`,
+        `給${userName}（${dm.patternName}）的太歲路標寫著「${taiSuiStatus}」，配著${annualGZ}看就清楚。`,
         `${userName}今年太歲落在「${taiSuiStatus}」。`,
-        `${annualGZ}年的太歲讀法是「${taiSuiStatus}」。`,
+        `${dm.gan}${dm.element}遇上${annualGZ}年，太歲讀法是「${taiSuiStatus}」。`,
+        `對${userName}來說，${annualGZ}這段路況屬於「${taiSuiStatus}」，照著配速開就穩。`,
+        `放在${dm.gan}${dm.element}的視角看，${annualGZ}太歲像「${taiSuiStatus}」的路標，提醒先看清地面再踩油門。`,
+        `今年${annualGZ}的氣壓記成「${taiSuiStatus}」，${userName}出門前記得核對自己手上的雨傘與緩衝。`,
+        `若把${annualGZ}比作一趟通勤，${dm.gan}${dm.element}今年遇到的天氣標籤正是「${taiSuiStatus}」。`,
+        `太歲對${userName}給出的今年路況卡是「${taiSuiStatus}」，適合搭配【${dm.patternName}】的慣性來安排進退。`,
+        `這一年${annualGZ}與${userName}的太歲呼應落在「${taiSuiStatus}」，不必過度緊張，提早備好轉彎半徑即可。`,
+        `從道曆太歲角度看，${dm.gan}${dm.element}今年標記為「${taiSuiStatus}」，重點在於把【${dm.xiYong[0]}】當成穩定配速器。`,
+        `今年${userName}把${annualGZ}記成「${taiSuiStatus}」之年，該慢時慢、該轉彎時先打方向燈。`,
+        `對照${annualGZ}流年與${dm.gan}${dm.element}本命，太歲訊號讀作「${taiSuiStatus}」，拿來當行事曆提醒最實用。`,
+        `${dm.gan}${dm.element}今年遇到「${taiSuiStatus}」的太歲節奏，提醒${userName}先顧好睡眠跟備用金再衝刺。`,
       ])}第三層在心理與決策盲區：${
         primaryTension
           ? `星盤存在【${primaryTension.planetA} ${primaryTension.type} ${primaryTension.planetB}】（容許度 ${primaryTension.orb}°），`
@@ -764,15 +795,20 @@ export function buildMasterSynthesis(params: {
       title: "十脈合參破局心法",
       subtitle: "拿掉玄學空話・真正能把運勢變現的四條鐵律",
       headline: `以【${dm.xiYong.join("・")}】為實戰槓桿，結合「${humanDesign.strategy}」× 旺方【${fengShui?.annualHighlights.topProsperityDir.split("（")[0] || qimen.auspiciousDirection}】`,
-      body: `${composeDayMasterSectionLead({ fingerprint: synthSeed, section: "破局章", stemLabel: `${dm.gan}${dm.element}`, lead: dmVern.strategyLead })} 對外佈局上，把 80% 資源押在【${dm.xiYong.join("、")}】五行產業與互補夥伴，用「${ELEMENT_COLORS[dm.xiYong[0]]}」建立穩定日常視覺錨點；空間環境上，${
+      body: `${composeDayMasterSectionLead({ fingerprint: synthSeed, section: "破局章", stemLabel: `${dm.gan}${dm.element}`, lead: pickByFingerprint(synthSeed, "ch4-strategy-lead", [dmVern.strategyLead, ...(dmVern.strategyLeads || [])]) })} 對外佈局上，把 80% 資源押在【${dm.xiYong.join("、")}】五行產業與互補夥伴，用「${ELEMENT_COLORS[dm.xiYong[0]]}」建立穩定日常視覺錨點；空間環境上，${
         fengShui
           ? `今年九宮飛星（${annualCenterStar.theme}）最強當旺方在【${fengShui.annualHighlights.topProsperityDir}】、偏財方在【${fengShui.annualHighlights.topWealthDir}】，核心工位盡量避開五黃煞方【${fengShui.annualHighlights.avoidFiveYellowDir}】，`
           : ""
-      }重大談判優先借勢奇門利方【${qimen.auspiciousDirection}】（${qimen.dunType}${qimen.juNumber}局）。對內治理上，所有關鍵決定必須過人類圖【${humanDesign.authority}】檢驗，${
-        primaryHarmony
-          ? `放大星盤【${primaryHarmony.planetA} ${primaryHarmony.type} ${primaryHarmony.planetB}】的順風長板；`
-          : ""
-      }真正能把運勢轉成實質紅利的做法，是把每週微習慣與停損紀律穩穩執行到位。`,
+      }重大談判優先借勢奇門利方【${qimen.auspiciousDirection}】（${qimen.dunType}${qimen.juNumber}局）。${pickByFingerprint(synthSeed, "ch4-govern", [
+        `對內治理上，${userName}把關鍵決定交給人類圖【${humanDesign.authority}】多停三秒，${primaryHarmony ? `再放大【${primaryHarmony.planetA} ${primaryHarmony.type} ${primaryHarmony.planetB}】的順風長板；` : ""}真正長久的好運，來自每週不間斷的微習慣與清楚停損。`,
+        `回到日常操作，遇大事先問一遍人類圖【${humanDesign.authority}】身體怎麼說，${primaryHarmony ? `順手借力星盤【${primaryHarmony.planetA}${primaryHarmony.type}${primaryHarmony.planetB}】；` : ""}補【${dm.xiYong[0]}】其實就像規律睡覺吃飯，做得穩比喊口號管用。`,
+        `就像開車前先調好後照鏡，${dm.gan}${dm.element}拍板前不妨先過一次【${humanDesign.authority}】，${primaryHarmony ? `把【${primaryHarmony.planetA} ${primaryHarmony.type} ${primaryHarmony.planetB}】當成你的順風車道，` : ""}小事果斷、大事留一夜冷靜。`,
+        `給${userName}一個不玄的護身符：重要承諾照著【${humanDesign.authority}】走，${primaryHarmony ? `發揮【${primaryHarmony.planetA}×${primaryHarmony.planetB}】的天然順手感，` : ""}再配合【${dm.xiYong[0]}】節律定期清理行事曆與帳本。`,
+        `內在決策裝好濾網就不容易累——【${humanDesign.authority}】負責擋掉衝動答應，${primaryHarmony ? `【${primaryHarmony.planetA} ${primaryHarmony.type} ${primaryHarmony.planetB}】負責把優勢放大，` : ""}剩下的時間安心拿去過生活。`,
+        `不必天天盯著星象緊張，只要在分岔路口想起【${humanDesign.authority}】，${primaryHarmony ? `善用【${primaryHarmony.planetA}${primaryHarmony.type}${primaryHarmony.planetB}】給你的順流天賦，` : ""}照【${dm.xiYong[0]}】方向穩步累積就會很有感。`,
+        `對${dm.gan}${dm.element}來說，最好的風控從來不是忍痛不動，而是先經【${humanDesign.authority}】點頭再出發，${primaryHarmony ? `順勢點亮【${primaryHarmony.planetA} ${primaryHarmony.type} ${primaryHarmony.planetB}】，` : ""}每週把停損線順手核對一次。`,
+        `收尾成一句生活備忘：拍板交給【${humanDesign.authority}】，節奏交給【${dm.xiYong[0]}】，${primaryHarmony ? `長板交給【${primaryHarmony.planetA}×${primaryHarmony.planetB}】，` : ""}穩穩做、好好睡，這盤棋就下漂亮了。`,
+      ])}`,
       brightSide: `東西十脈對你的破局路徑高度聚焦（共振 ${overallResonanceScore}%）：主攻【${strongestCrossDim?.dimension || "事業官祿"}】，搭配紫微官祿【${zwCareerOv?.headline || careerStarsText}】與喜用旺月能迅速放大成果。`,
       hardTruth: `實話直說：【${dm.gan}${dm.element}】盤若在【${cautionMonths[0] ? `${cautionMonths[0].monthName}${cautionMonths[0].ganZhi}` : "忌神守月"}】仍放任【${weakestCrossDim?.dimension || "壓力健康"}（${weakestCrossDim?.weightedScore ?? 58} 分）】破口擴大，且不落實【${dm.xiYong.slice(0, 2).join("・")}】行調候與財務分帳，再好的流年窗口也會被無效耗損稀釋。`,
       keyTakeaway: `總斷結論：補【${dm.xiYong.join("／")}】主賽道＋守【${humanDesign.authority.split("（")[0]}】拍板＋抓【${peakMonths[0]?.monthName || targetYear}】旺窗＝今年最高勝率解方。`,

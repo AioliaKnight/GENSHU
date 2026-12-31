@@ -405,21 +405,30 @@ export function buildSchoolConflictReport(params: {
 
   const dominantConflictType = topConflicts[0].category;
   const distinctCatCount = new Set(topConflicts.map((c) => c.category)).size;
-  const conflictSeed = `${bazi.dayMaster.gan}|${targetYear}|${topConflicts[0].id}|${topConflicts[0].severity}|${detected.length}`;
+  const conflictSeed = `${bazi.dayMaster.gan}|${bazi.dayMaster.patternName}|${bazi.pillars[0]?.ganZhi || ""}|${targetYear}|${topConflicts[0].id}|${topConflicts[0].severity}|${topConflicts[0].shortTermOwner}|${detected.length}`;
   const executiveArbitration =
     detected.length > 0
       ? pickByFingerprint(conflictSeed, "conflict-exec", [
           `十脈合參在 ${distinctCatCount} 條派系軸線上看到 ${detected.length} 組具名張力，首要焦點落在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。面對不同派系給出相反訊號，關鍵在於「分層裁決」：短期防線交給「${topConflicts[0].shortTermOwner}」把關風險，長期方向交給「${topConflicts[0].longTermOwner}」放大複利。`,
           `${bazi.dayMaster.gan}${bazi.dayMaster.element}這張盤在 ${targetYear} 年看到 ${detected.length} 組具名張力，先處理【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）。短期由「${topConflicts[0].shortTermOwner}」守風險，長期由「${topConflicts[0].longTermOwner}」放大可累積的成果。`,
-          `派系軸線共 ${distinctCatCount} 條、具名張力 ${detected.length} 組。先把【${topConflicts[0].title}】讀成分工題：近程交給「${topConflicts[0].shortTermOwner}」，遠程交給「${topConflicts[0].longTermOwner}」。`,
-          `今年合參的第一個焦點是【${topConflicts[0].title}】，強度 ${topConflicts[0].severity}/100。先承認各派訊號不同步，再把防線與方向拆開處理。`,
+          `派系軸線共 ${distinctCatCount} 條、具名張力 ${detected.length} 組。對${bazi.dayMaster.gan}${bazi.dayMaster.element}來說，先把【${topConflicts[0].title}】讀成分工題：近程交給「${topConflicts[0].shortTermOwner}」，遠程交給「${topConflicts[0].longTermOwner}」。`,
+          `${targetYear} 年合參的第一個焦點是【${topConflicts[0].title}】（${topConflicts[0].severity}/100）。像開車同時看後照鏡與導航，${bazi.dayMaster.gan}${bazi.dayMaster.element}先讓「${topConflicts[0].shortTermOwner}」顧安全，再照「${topConflicts[0].longTermOwner}」走遠路。`,
           `具名張力裡，【${topConflicts[0].title}】排在最前。${bazi.dayMaster.gan}日主可先讓「${topConflicts[0].shortTermOwner}」管住眼前風險，再讓「${topConflicts[0].longTermOwner}」決定長期押注。`,
           `這 ${detected.length} 組張力不必一次裁完。先對準【${topConflicts[0].title}】，用「${topConflicts[0].shortTermOwner}」守短期，用「${topConflicts[0].longTermOwner}」看長期。`,
+          `把各派不同意見想像成買房時的兩位顧問：看【${topConflicts[0].title}】時，「${topConflicts[0].shortTermOwner}」提醒你算頭期款與漏水，「${topConflicts[0].longTermOwner}」陪你挑十年後還保值的地段。`,
+          `訊號打架並不代表盤不好——在【${topConflicts[0].title}】（強度 ${topConflicts[0].severity}/100）上，${bazi.dayMaster.gan}${bazi.dayMaster.element}剛好可以讓「${topConflicts[0].shortTermOwner}」當煞車、「${topConflicts[0].longTermOwner}」當油門。`,
+          `合參像雙人協奏，兩隻手彈不同聲部反而更有層次：面對【${topConflicts[0].title}】，近處聽「${topConflicts[0].shortTermOwner}」，遠處聽「${topConflicts[0].longTermOwner}」，節奏自然就順。`,
+          `從 ${bazi.pillars[0]?.ganZhi || ""} 起盤往外看，${targetYear} 年最值得留意的是【${topConflicts[0].title}】；短期防漏交給「${topConflicts[0].shortTermOwner}」，長線佈局交給「${topConflicts[0].longTermOwner}」。`,
+          `這組【${topConflicts[0].title}】（${bazi.dayMaster.patternName}底盤）其實像晴雨並存的天氣：出門帶傘交給「${topConflicts[0].shortTermOwner}」，決定目的地交給「${topConflicts[0].longTermOwner}」。`,
+          `與其硬逼所有體系講同一句話，不如把【${topConflicts[0].title}】拆兩欄：本季照「${topConflicts[0].shortTermOwner}」守邊界，未來三年照「${topConflicts[0].longTermOwner}」做累積。`,
         ])
       : pickByFingerprint(conflictSeed, "conflict-calm", [
           `東西十脈與內部派系高度同頻（張力指數僅 ${overallTensionIndex}/100），無劇烈派系對撞；今年適合將 80% 精力直接押注核心主線，同時保留事前停損檢核避免順風盲點。`,
           `${targetYear} 年派系訊號大致同向（張力指數 ${overallTensionIndex}/100）。${bazi.dayMaster.gan}日主可把力氣收在主線，並保留停損檢核。`,
-          `內部派系沒有劇烈對撞，張力指數 ${overallTensionIndex}/100。適合推進核心主線，同時寫下可撤回的條件。`,
+          `內部派系沒有劇烈對撞，${bazi.dayMaster.gan}${bazi.dayMaster.element}的張力指數僅 ${overallTensionIndex}/100。適合推進核心主線，同時寫下可撤回的條件。`,
+          `這一年各派看法少見地站同一排（張力指數 ${overallTensionIndex}/100），${bazi.dayMaster.patternName}就像遇上直行綠燈——專心踩穩節奏，順便留意路邊限速即可。`,
+          `不同體系對${bazi.dayMaster.gan}${bazi.dayMaster.element}在 ${targetYear} 年給出接近的建議（張力 ${overallTensionIndex}/100），省下猜方向的時間，把心力全放在把代表作做漂亮。`,
+          `張力指數維持在平順的 ${overallTensionIndex}/100，內部摩擦不大；趁清爽窗口把原本拖著的主線往前提一格，同時留好基本安全墊。`,
         ]);
 
   return {

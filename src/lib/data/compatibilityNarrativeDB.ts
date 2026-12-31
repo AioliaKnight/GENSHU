@@ -7,6 +7,7 @@ export interface ElementPairArchetype {
   subtitle: string;
   relationTag: string;
   chemistryStory: string;
+  chemistryStoryVariants?: readonly string[];
   romanceHeadline: string;
   romanceScript: string;
   cohabitationScript: string;
@@ -170,6 +171,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "理想夥伴",
     chemistryStory:
       "兩人都帶著木氣的向上心與原則感，初次深聊就容易對未來藍圖產生強烈共鳴，相處起來有種「不用解釋太多對方就懂」的清爽感。不過兩棵大樹靠太近也會爭陽光，誰主導方向要提前講明。",
+    chemistryStoryVariants: [
+      "像兩位一起規劃露營的人，都很有主見、也都很在意方向對不對；先分配好「誰管路線、誰管裝備」，這趟路會走得又快又爽快。",
+      "兩人都愛成長與學習，約會或開會聊著聊著常從吃飯跳到人生願景；偶爾別忘了互相踩個煞車，留點單純放空享樂的時間。",
+      "彼此都有股不服輸的正直勁，互相打氣很給力；遇到分歧時只要先說「我們目標相同，只是順序不同」，火藥味立刻變成默契。",
+    ],
     romanceHeadline: "三觀高度對齊的成長型伴侶，甜在「一起變更好」",
     romanceScript:
       "感情裡最忌諱比誰更有道理。比起反覆辯論對錯，一起規劃旅行、學習新技能或共同養一個生活小目標，會讓彼此的親密感自然回溫。",
@@ -194,6 +200,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "黃金推進",
     chemistryStory:
       "木生火是天然的放大器組合：木方擅長孵育想法、規劃長線，火方擅長把點子瞬間炒熱並推到台前。在一起時氣氛鮮活，常常聊天聊著就誕生新計畫。",
+    chemistryStoryVariants: [
+      "像一位超會寫劇本的編劇遇上魅力十足的導演，一個給深度、一個給燈光，端出來的東西很容易讓人眼睛一亮。",
+      "一起旅行時木方先把必去清單排好，火方負責把行程玩出驚喜與笑聲；記得留點預算與睡眠，別一路嗨到回家喊累。",
+      "這組自帶升溫濾鏡，木方的支持讓火方越發閃耀，火方的熱情也把木方的謹慎融化；偶爾木方也要說出自己需要安靜的時候。",
+    ],
     romanceHeadline: "自帶熱戀濾鏡的點燃型伴侶，關鍵在「付出要雙向回充」",
     romanceScript:
       "熱戀感與儀式感都很足，但火方情緒來得快去得也快，木方有時會覺得自己一直在默默消耗付出。火方記得常口頭肯定對方，木方也要直接說出自己的底線。",
@@ -218,6 +229,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "長線築基",
     chemistryStory:
       "木氣渴望突破與改變，土氣重視安穩與可預期性，兩個人在人生觀上天生形成拉扯，卻也正好補齊對方的短板——沒有土，木容易飄；沒有木，土容易停在原地。",
+    chemistryStoryVariants: [
+      "像點菜時一個只想嘗鮮新品、一個先點最穩的招牌菜——各讓一步點成一桌，反而什麼好味道都沒錯過。",
+      "木方負責打開窗戶看遠處的新風景，土方負責把家門鎖好、現金流顧穩；只要別笑對方「太衝」或「太慢」，就是絕佳互補。",
+      "兩人的衝突多半不是不合，而是時間尺不同：木方看三年後想先動，土方看眼前怕亂；把新點子拆成小額測試，雙方立刻安心。",
+    ],
     romanceHeadline: "一快一慢的成家組合：安全感與新鮮感正好互補",
     romanceScript:
       "土方的愛藏在日常照顧與承諾裡，木方則期待新鮮感與成長感。土方偶爾主動安排一點小驚喜，木方在重大決定前先讓對方有心理準備，感情就會非常紮實。",
@@ -242,6 +258,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "砥礪升級",
     chemistryStory:
       "金克木在相處上意味著高標準與直接反饋：金方一眼就能指出木方計畫裡的漏洞，木方則能打破金方過於僵化的框架。兩人在一起很難敷衍，要嘛一起變超強，要嘛互看不順眼。",
+    chemistryStoryVariants: [
+      "像園丁拿著利剪修整一棵好樹：修剪當下雖然有點刺痛，但只要出發點是善意，往後反而長得更俐落有型。",
+      "金方說話切重點、木方重視成長脈絡；下次討論前先說一句「我們是一夥的，一起把這案子修更好」，防禦牆立刻拆掉。",
+      "這組一起逛街或做事效率很高，一個敢挑毛病一個敢想新解法；唯一提醒是金方少用批判口氣、木方別把建議誤讀成否定。",
+    ],
     romanceHeadline: "高標準互相雕刻的強者戀情，溫柔語氣是最高級潤滑劑",
     romanceScript:
       "金方說話容易太直、切重點像在開會，木方自尊心強容易受傷。把「你這裡做錯了」換成「如果這樣微調會更順」，就能保留彼此的銳利又不傷感情。",
@@ -266,6 +287,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "溫潤長情",
     chemistryStory:
       "水生木是最具療癒力的組合之一：水方心思細膩、善於察言觀色與收集情報，木方則把這些靈感轉化成具體目標與行動。相處節奏不吵不鬧，卻能在低潮時成為彼此最穩的避風港。",
+    chemistryStoryVariants: [
+      "像一場剛剛好的春雨落進陽台盆栽：水方懂你的小情緒與疲累，木方替你撐住未來的方向與踏實感。",
+      "聊天時特別容易聊到心坎裡，水方拋出靈感與觀察、木方幫它排好第一步；久而久之默契厚得不用講太多。",
+      "兩人很少大吵大鬧，但也要留意別把小委屈悶在水底——定期像倒茶一樣清一下心裡話，關係會一直保持清甜。",
+    ],
     romanceHeadline: "最懂彼此心事的療癒系長情伴侶",
     romanceScript:
       "情感流動細膩自然，唯一要注意的是水方有時想太多不說出口，木方太忙於衝刺而漏接訊號。每週留一次不滑手機的長聊，就能讓默契始終在線。",
@@ -290,6 +316,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "高燃同頻",
     chemistryStory:
       "兩股火氣碰在一起，生活絕不無聊——從決定去哪吃飯到規劃人生大事都節奏飛快，彼此都很吃「直球表達」與「被看見的成就感」。唯一考驗是兩人都需要舞台，不能同時失控。",
+    chemistryStoryVariants: [
+      "像兩位節奏超快的主持人同台，火花四射、笑聲很滿；事先約好「吵架時一次只讓一個人講完」，默契就不會擦槍走火。",
+      "一起去旅行通常臨時起意說走就走，照片拍得超開心；記得多留一張備用卡與緩衝時間，別衝太滿讓疲勞變成碎念。",
+      "兩人都討厭拐彎抹角，直來直往其實很好相處——記得在情緒衝到頂前先喊一聲「倒杯冰水等五分鐘再聊」。",
+    ],
     romanceHeadline: "高甜高燃的直球熱戀，秘訣是「輪流當彼此的頭號觀眾」",
     romanceScript:
       "熱度高、分享欲強，最怕變成「誰說話比較大聲」。輪流當彼此的頭號觀眾，在對方高光時刻真心喝采，熱戀期能延長非常久。",
@@ -314,6 +345,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "暖心相守",
     chemistryStory:
       "火生土是極具歸屬感的相處模式：火方的開朗與主動，能把土方內心的踏實與幽默點亮；土方的沉穩與包容，又能接住火方所有的情緒起伏，讓火方覺得「跟你在一起很安心」。",
+    chemistryStoryVariants: [
+      "像冬天晚上回家，一個負責把客廳氣氛炒熱（火）、一個早就煲好一鍋溫熱好湯（土），進門就只想深呼吸。",
+      "火方把想法大聲喊出來，土方笑著幫你查好預算與可行步驟；這組越處越有家感，連瑣碎日子都能過出甜味。",
+      "唯一的小提醒是土方別默默扛太多不講、火方也別只顧衝刺忘了回頭問一句「你今天累不累？」",
+    ],
     romanceHeadline: "最有煙火氣與歸屬感的相守組合，越久越離不開彼此",
     romanceScript:
       "非常適合步入長線承諾與共同生活。火方別把土方的包容當成理所當然，土方也要偶爾直接說出「我需要你陪我」，雙向暖流會越積越厚。",
@@ -338,6 +374,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "強勢火花",
     chemistryStory:
       "火克金帶有強烈的戲劇張力與菁英氣場：金方冷靜講邏輯、火方熾熱重感受，兩人都很有主見且不輕易妥協。只要彼此尊重專業邊界，這種張力會把兩個人都鍛造得更有份量。",
+    chemistryStoryVariants: [
+      "像一場好電影裡節奏相反的兩位主角：一個靠熱情推開門、一個靠細節把關，合起來反而是高辨識度的強強組合。",
+      "約會或開會時火方愛聊願景氛圍、金方馬上問「那時間跟預算怎麼排？」——先把這句當成保護網而不是潑冷水，默契立刻翻倍。",
+      "這組越是在高壓任務或關鍵決定上越見真章，只要別比誰講話比較硬，誰都能在對方身上學到最缺的那一塊。",
+    ],
     romanceHeadline: "宿命感與魅力值拉滿的強者之戀，學會「分領域輪流拍板」",
     romanceScript:
       "吸引力往往來得又快又強，但相處後容易因為「誰說了算」起摩擦。對外一致、對內輪流做決定（例如生活細節歸金方、社交旅行歸火方），關係會順很多。",
@@ -362,6 +403,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "深層互補",
     chemistryStory:
       "水與火看似對立，其實在易經裡叫「水火既濟」——火方帶來光亮與果決，水方帶來冷靜與深度。你們看事情的角度幾乎完全相反，正好能幫彼此看到盲區，前提是別急著否定對方。",
+    chemistryStoryVariants: [
+      "像一壺剛煮好的手沖咖啡：火提供剛剛好的溫度，水帶出細膩的層次，兩股截然不同的力量搭好比例就格外香。",
+      "決定事情時火方像快門先抓瞬間、水方像暗房把細節慢慢顯影；願意聽完對方的半句反話，你們的盲點會比別人少一半。",
+      "平常一個外向直爽、一個安靜觀察，看起來像兩個世界的人，卻常在關鍵時刻意外接住彼此最脆弱的地方。",
+    ],
     romanceHeadline: "一冷一熱的靈魂互補戀：越懂對方節奏越覺得無可取代",
     romanceScript:
       "火方習慣把愛掛在嘴邊，水方習慣用觀察與細節確認安全感。火方多一點耐心傾聽，水方多給一點正面回應，這對組合會從「互看不懂」進化成「靈魂級互補」。",
@@ -386,6 +432,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "安穩磐石",
     chemistryStory:
       "雙土相見自帶信任感，兩個人都務實、重責任、不愛搞浮誇把戲，相處起來像老朋友一樣自在。長期走下去抗壓性極高，但偶爾要主動幫關係注入一點新鮮變化。",
+    chemistryStoryVariants: [
+      "像兩位一起經營社區老店的搭檔，不吵不鬧、說好幾點開門就絕不遲到，日子久了連鄰居都羨慕這份安穩。",
+      "逛超市採買時特別合拍，一個比價格一個看保存期限，生活底盤超穩；記得每季安排一次「沒做過的小冒險」提提味。",
+      "兩人都習慣把責任默默往身上扛，遇到壓力別各自悶著撐，直接攤在餐桌上一起分擔會輕鬆得多。",
+    ],
     romanceHeadline: "最讓人安心的長跑磐石，定期加點儀式感就無可挑剔",
     romanceScript:
       "感情細水長流、很少大吵大鬧，但容易因為太習慣彼此而省掉浪漫。每季刻意安排一次沒去過的城市小旅行或換種約會形式，就能重新點亮心動感。",
@@ -410,6 +461,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "實戰王牌",
     chemistryStory:
       "土生金是高度講求結果與品質的組合：土方願意扛起繁雜基礎工作，金方則擅長把資源淬鍊成高單價成果。兩人都不愛空談，重視「說到做到」，信任建立得非常快。",
+    chemistryStoryVariants: [
+      "像一位把廚房備料備得一絲不苟的主廚副手（土），搭上俐落擺盤上菜的主廚（金），端出來的成品穩定又體面。",
+      "一起處理搬家、買房或專案落地時節奏超順，幾乎零廢話；只要在效率之外多一句「今天辛苦你了」，關係會暖上兩度。",
+      "兩人對「靠譜」的標準高度一致，約定好的時間跟帳目很少出差錯；偶爾記得給彼此留點無目的散步的鬆弛感。",
+    ],
     romanceHeadline: "務實可靠的高配伴侶：把心裡的感謝說出口，甜度立刻翻倍",
     romanceScript:
       "感情表達偏內斂務實，常常靠幫對方解決問題來示愛。記得把「謝謝你一直撐著」說出口，別讓務實掩蓋了原本很深的在乎。",
@@ -434,6 +490,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "邊界互補",
     chemistryStory:
       "土克水在關係裡代表「規則與彈性的對話」：土方希望凡事有計畫、有承諾，水方則偏好保留彈性、隨機應變。只要土方別過度控制、水方別讓對方找不到人，兩人能互相把路走寬。",
+    chemistryStoryVariants: [
+      "像出門旅行時一個提前訂好飯店與接駁車（土），一個沿路發現超棒的巷弄小店（水）——先把大框架定住，剩下時間就能放心探索。",
+      "土方最在乎「讓我知道你在哪、心裡有底」，水方最怕「被盯著走覺得喘不過氣」；用一句簡單報備就能換來整晚自在。",
+      "兩人的張力像岸邊堤防跟流動溪水，堤岸別築死、溪水別亂溢，這段關係就能走得既安穩又有趣。",
+    ],
     romanceHeadline: "安全感與自由度的精妙平衡：給報備、不查勤最長久",
     romanceScript:
       "水方需要被信任的呼吸空間，土方需要被報備的安全感。建立「簡單說一聲去向，但不盤查細節」的默契，雙方都會舒服很多。",
@@ -458,6 +519,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "菁英對等",
     chemistryStory:
       "兩股金氣在一起非常乾脆，不拖泥帶水、也不喜歡情緒勒索，雙方都重視個人空間與專業實力。相處起來很有格調，只要避免在誰更有主見上暗中較勁，能成為彼此最硬的靠山。",
+    chemistryStoryVariants: [
+      "像兩位各自擁有專屬書桌與咖啡杯的室友兼戰友，尊重距離又講求效率，不用黏在一起也能感覺很踏實。",
+      "討論事情像開高效率短會，講完重點立刻拍板執行；唯一提醒是回家之後就把總監口氣留在玄關外面。",
+      "這組欣賞對方的俐落與品味，也最怕意見不合時互相冷臉比定力；先笑著說一句「好啦算你半贏」，氛圍秒鬆。",
+    ],
     romanceHeadline: "高格調的對等伴侶：偶爾卸下盔甲示弱，關係瞬間升溫",
     romanceScript:
       "彼此都獨立自主，有時獨立過頭反而顯得客氣。偶爾卸下防備示弱一次、讓對方照顧你，會讓這段關係從「高配隊友」昇華為真正的靈魂伴侶。",
@@ -482,6 +548,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "智識靈魂",
     chemistryStory:
       "金生水是思維層次極高的組合：金方把複雜混亂的局勢切出清晰骨架，水方則把細節、人性與長遠變化補得滴水不漏。你們的對話常常充滿洞察，相處有種靜謐而高級的默契。",
+    chemistryStoryVariants: [
+      "像一位超會整理大綱的分析師（金）遇上很懂讀空氣的策展人（水），聊十分鐘常能省掉別人三天繞彎路。",
+      "相處時不太需要熱鬧表演，並肩安靜各看各的書、偶爾分享一句剛想到的洞察，就已經覺得很舒服。",
+      "金方有時講得太理性直接，水方有時想得太深太繞——一個補溫度、一個拉回現實，搭起來剛剛好。",
+    ],
     romanceHeadline: "思維同頻的高階知音伴侶，多點肢體溫度甜度翻倍",
     romanceScript:
       "心智契合度極高，不容易為無聊小事吵架，但有時兩人都偏理性冷靜，少了點肢體溫度與直白告白。多一點擁抱與感性誇獎，甜度會立刻翻倍。",
@@ -506,6 +577,11 @@ export const ELEMENT_PAIR_ARCHETYPES_DB: Record<string, ElementPairArchetype> = 
     relationTag: "靈感同頻",
     chemistryStory:
       "雙水相遇充滿敏銳直覺與豐富想像，一個眼神就能讀懂對方今天心情好不好。你們在藝術、音樂、心理與深度對話上有說不完的話題，唯一要小心的是別讓焦慮互相傳染。",
+    chemistryStoryVariants: [
+      "像兩位深夜坐在窗邊聽雨喝茶的朋友，不用把每個字講完對方就懂一半，聊起來特別療癒放鬆。",
+      "兩人的共情力都滿格，好的時候甜到像電影畫面，累的時候卻容易互相把煩惱越聊越大——先吃飽睡好再談大議題。",
+      "創意點子一個接一個，最適合一起規劃旅行、創作或看展；至於帳單、報價與截止日，記得固定交給行事曆與鬧鐘管。",
+    ],
     romanceHeadline: "像照鏡子般懂彼此的靈魂伴侶，直白說愛比猜心更輕鬆",
     romanceScript:
       "溫柔體貼、情緒價值給得很滿，但兩個人都容易替對方多想而委屈自己。練習「有話直說、不必猜心」，會讓彼此愛得更輕鬆長久。",
@@ -707,6 +783,26 @@ const SAME_BRANCH_BUSINESS_POOL: readonly string[] = [
   "兩人思考頻道高度重疊、上手極快，但決策前最好指定一人扮演反方檢核假設。",
   "同支共振讓默契成形很快，分工時刻意切出互補職能可避免雙人同時卡在同一盲點。",
   "工作節奏幾乎同步、指令理解幾乎零落差，定期引入第三方數據覆盤會讓戰果更紮實。",
+  "像兩位共用同一套快捷鍵的剪輯師，搭起來超順；記得拍板前拉第三雙眼睛看一眼細節。",
+  "同氣合作省下大量磨合翻譯費，但容易同時低估同一類風險，重大合約宜外聘獨立複核。",
+  "彼此對品質與效率的直覺一致，很適合聯手衝刺短期專案；長線經營則要刻意補強不同專長。",
+  "討論起來一點就通、很少雞同鴨講，唯一提醒是別因為「我們都覺得可以」就跳過市場小測試。",
+];
+
+const SAME_BRANCH_ROMANCE_POOL: readonly string[] = [
+  "生活作息與私下習慣高度相似，很容易懂對方累點，只需留意別同時固執冷處理。",
+  "像兩個人都喜歡把空調調到同一個溫度，在家特別自在；遇到分歧時記得先退半步打破沉默。",
+  "不用解釋太多就懂彼此的小脾氣，舒服得像穿了很久的棉踢；偶爾記得製造一點小驚喜防平淡。",
+  "相處像照鏡子，欣賞的優點跟受不了的小固執常常一模一樣——溫柔對方其實也在溫柔自己。",
+  "兩人下班後連放空方式都接近，很少為作息吵架；有疙瘩時直接開口問，別比誰比較能憋。",
+  "日常節奏合拍到像老室友，只要約好「生氣不超過隔夜」，這份相似就能變成最厚的安全感。",
+];
+
+const SAME_BRANCH_SELFXING_ROMANCE_POOL: readonly string[] = [
+  "生活作息與私下習慣高度相似，很容易懂對方累點；同支又見自刑時，更要避免兩人同時鑽牛角尖、冷處理。",
+  "像兩台同時跑太多背景程式的電腦，壓力大時容易互相把焦慮放大；先各自倒杯水散步十分鐘再聊最管用。",
+  "同支自刑代表「太懂對方哪裡痛，反而容易在急躁時戳中同一個點」——先喊暫停就能立刻化解。",
+  "彼此都很要強又容易往心裡去，遇到小摩擦別在腦裡重播三百遍，直接講出需要一個擁抱會快很多。",
 ];
 
 export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInteractionDetail {
@@ -724,10 +820,11 @@ export function lookupDayBranchInteraction(zA: string, zB: string): DayBranchInt
     return {
       type: "同支",
       tag: classified.selfXing ? `夫妻宮同支【${zA}${zB}】並見自刑` : `夫妻宮同支【${zA}${zB}】`,
-      romance: classified.selfXing
-        ? "生活作息與私下習慣高度相似，很容易懂對方累點；同支又見自刑時，更要避免兩人同時鑽牛角尖、冷處理。"
-        : "生活作息與私下習慣高度相似，很容易懂對方累點，只需留意別同時固執冷處理。",
-      business: pickBranchVariant(`${pairSeed}:same-biz`, SAME_BRANCH_BUSINESS_POOL),
+      romance: `【${zA}${zB}】同支：${pickBranchVariant(
+        `${pairSeed}:same-rom`,
+        classified.selfXing ? SAME_BRANCH_SELFXING_ROMANCE_POOL : SAME_BRANCH_ROMANCE_POOL,
+      )}`,
+      business: `【${zA}${zB}】同支：${pickBranchVariant(`${pairSeed}:same-biz`, SAME_BRANCH_BUSINESS_POOL)}`,
     };
   }
   if (classified.kind === "六合") {

@@ -235,6 +235,22 @@ const CURATED_REPOS = [
   { repo: "evoluteur/motivational-numerology", domain: "經典開源畢達哥拉斯生命靈數藍圖與天賦剖析工具", camp: "西方占星與身心", books: ["Pythagorean Numerology Blueprint"] },
   { repo: "Nhat-Nguyet/nhatnguyet-lunar-ziwei-bazi-numerology", domain: "跨體系天文曆法・紫微・八字・周易・風水與靈數 TypeScript／Python 引擎", camp: "跨體系演算法", books: ["Lunisolar, ZiWei, BaZi & I Ching"] },
   { repo: "shizhilya/yuan", domain: "Yuan（元）統一六大命理體系 Agent Skill 運算框架（★228）", camp: "跨體系演算法", books: ["Six-System Unified Metaphysics Skill"] },
+  // 2027-01 Live-Verified High-Star Metaphysics, Life K-Line, Destiny Matrix & Everyday Reading Repos
+  { repo: "AhmadHassan-BTed/SoulMatrix", domain: "Destiny Matrix 22 大阿爾克那靈魂藍圖與雙人合盤白話劇本", camp: "西方占星與身心", books: ["Destiny Matrix 22 Arcana", "Dual-DOB Compatibility Scripts"] },
+  { repo: "curionox/lifekline", domain: "人生 K 線八字大運流年視覺化與生活化波段敘事", camp: "東方古法", books: ["人生 K 線", "八字大運波段"] },
+  { repo: "miounet11/life-kline", domain: "開源八字人生 K 線與節奏隱喻解析", camp: "東方古法", books: ["人生 K 線", "八字流年節奏"] },
+  { repo: "daman-ovo-0404/tarot-skill", domain: "78 張偉特塔羅畫面觀察法、六牌陣與牌間互動白話體系", camp: "西方占星與身心", books: ["Rider-Waite-Smith 78 Cards", "Visual Observation & Pair Spreads"] },
+  { repo: "Horace-Maxwell/Horosa-Windows", domain: "跨系統玄學術數桌面工作站（Windows）", camp: "跨體系演算法", books: ["多脈術數統合工作台"] },
+  { repo: "Horace-Maxwell/Horosa-MacOS", domain: "macOS 全能術數工作站與多脈合參", camp: "跨體系演算法", books: ["多脈術數統合工作台"] },
+  { repo: "ayushman1024/ASTROLOGY-BOOKS-DATABASE", domain: "古典與現代占星文獻暨實盤研究語料庫", camp: "西方占星與身心", books: ["Astrology Classics & Chart Research"] },
+  { repo: "xuemian168/bazi-skill", domain: "八字紫微真太陽時排盤、古籍逐字核驗與合盤擇吉", camp: "東方古法", books: ["子平真詮", "紫微斗數", "真太陽時與古籍核驗"] },
+  { repo: "Seanding1998/liuyao-frv", domain: "六爻納甲筮法實戰問事與規則分層", camp: "東方古法", books: ["卜筮正宗", "增刪卜易", "六爻規則分層"] },
+  { repo: "shubhaviatiningsih-byte/fortune-liuyao-skill", domain: "先排盤→再核盤→白話斷事之六爻生活案例工作流", camp: "東方古法", books: ["文王納甲", "六爻白話實戰案例"] },
+  { repo: "songgoldenwind-crypto/liuyao-skills", domain: "跨平台六爻納甲問事與動變應期白話解讀", camp: "東方古法", books: ["京房納甲", "動變應期"] },
+  { repo: "BruceLanLan/xuanxue-book", domain: "古籍考證與生活紀實敘事視角", camp: "東方古法", books: ["中國古代術數考證", "紀實敘事"] },
+  { repo: "Ficere/tianji", domain: "中西合璧八字五行、稱骨、紫微、星座、三才五格與合盤", camp: "跨體系演算法", books: ["八字五行", "袁天罡稱骨", "三才五格", "合盤評分"] },
+  { repo: "superzhang21/metaphysics-steward", domain: "八字、風水、擇日日常管家化決策方法論", camp: "東方古法", books: ["八字", "風水", "擇日日常應用"] },
+  { repo: "RedSC1/opendestiny-flutter", domain: "中立嚴謹排盤基座與可驗證檔案架構", camp: "跨體系演算法", books: ["紫微斗數", "四柱八字中立基座"] },
 ];
 
 const DISCOVERY_TOPICS = [

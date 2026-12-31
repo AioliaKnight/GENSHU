@@ -11,6 +11,7 @@ export interface TwelveLifeStageCanon {
   energyTier: "旺相" | "生發" | "平穩" | "內斂";
   classicalVerse: string;
   citation: string;
+  everydayMetaphor: string;
   dayBranchInsight: string;
   luckCycleInsight: string;
   actionTip: string;
@@ -31,9 +32,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "生發",
     classicalVerse: "四曰長生，萬物發生向榮，如人始生而向長也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "就像剛打開紙箱、採光很好的新房子——還沒擺滿傢俱，但格局寬敞、動手就能一點一滴長出生活感。",
     dayBranchInsight: "日坐長生，如草木初萌，修復力與學習動能較足，適合把新計畫養到成形。",
     luckCycleInsight: "行長生運利於開局、進修與建立長期節奏，宜把力氣放在可累積的起點。",
-    actionTip: "把握起勢窗口投入可長期經營的方向，先把根基養穩再談擴張。",
+    actionTip: "先把新方向當成一坪小陽台慢慢養綠，挑一件能持續三個月的小事開局就對了。",
   },
   {
     stage: "沐浴",
@@ -41,9 +43,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "生發",
     classicalVerse: "五曰沐浴，又曰敗，以萬物始生，形體柔脆，易為所損，如人生後三日以沐浴之，幾至困絕也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像剛學會騎單車上路，風吹起來很爽快，但煞車還不熟，轉彎前記得看清楚路況與水窪。",
     dayBranchInsight: "日坐沐浴，感受力強、審美敏銳，同時形氣尚嫩，重大承諾宜多核對。",
     luckCycleInsight: "行沐浴運人際與曝光增加，財務與關係邊界要寫清楚。",
-    actionTip: "把敏銳度用在作品與品味，合約與金錢往來以書面為準。",
+    actionTip: "把靈敏的雷達用在挑作品與美感，合約、借貸或承諾先白紙黑字睡一晚再拍板。",
   },
   {
     stage: "冠帶",
@@ -51,9 +54,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "旺相",
     classicalVerse: "六曰冠帶，萬物漸榮秀，如人具衣冠也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像第一次穿上合身西裝站上台簡報，氣勢到位、大家都看得見你，正好靠真材實料留住掌聲。",
     dayBranchInsight: "日坐冠帶，重視身分與體面，適合把專業形象做成可被看見的作品。",
     luckCycleInsight: "行冠帶運利於考證、公開發表與建立辨識度。",
-    actionTip: "爭取能代表自己的成果，同時保持傾聽，避免只顧面子。",
+    actionTip: "大方拿出能代表你的成品，但遇到善意提醒別急著護面子，多聽一句能少走彎路。",
   },
   {
     stage: "臨官",
@@ -61,9 +65,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "旺相",
     classicalVerse: "七曰臨官，萬物既秀實，如人之臨官也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像剛拿穩店鑰匙的新店長，手邊工具齊全、班表也能自己排，關鍵在於把SOP交給團隊一起扛。",
     dayBranchInsight: "日坐臨官，執行力與承擔力較完整，適合獨立負責可交付的職務。",
     luckCycleInsight: "行臨官運為實務收成期，利於掌舵、擴張業務與穩健累積。",
-    actionTip: "把關鍵流程做成可交接的步驟，讓產能不只靠個人硬撐。",
+    actionTip: "把你腦裡最順手的做法寫成三步清單交給夥伴，讓產能不用天天靠自己熬夜硬撐。",
   },
   {
     stage: "帝旺",
@@ -71,9 +76,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "旺相",
     classicalVerse: "八曰帝旺，萬物成熟，如人之興旺也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像夏日下午滿格太陽能板，火力與視野都在最高點；順便裝好儲能電池，入夜照樣穩穩有電。",
     dayBranchInsight: "日坐帝旺，氣勢與抗壓都在高點，適合高強度開創，也要預留退路。",
     luckCycleInsight: "行帝旺運聲勢與資源集中，宜鎖定長期資產與核心盟友，避免過度槓桿。",
-    actionTip: "趁順風期把成果制度化，並安排能補位細節的夥伴。",
+    actionTip: "趁順風期把現金底倉與合作合約鎖牢，旁邊找一位愛盯細節的搭檔幫你看後照鏡。",
   },
   {
     stage: "衰",
@@ -81,9 +87,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "平穩",
     classicalVerse: "九曰衰，萬物形衰，如人之氣衰也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像跑完半馬改走配速慢跑，不是沒力氣了，而是懂得看呼吸節奏、留體力漂亮衝線。",
     dayBranchInsight: "日坐衰地，外表不張揚，處事偏穩，適合策劃、風控與深耕。",
     luckCycleInsight: "行衰運不宜盲目擴張，轉以精耕、提高效率與守成蓄力為主。",
-    actionTip: "把重心放在降低耗損與提高單位產出，用節奏取勝。",
+    actionTip: "先刪掉兩件回報率最低的雜事，把時間換回效率與睡眠，用穩配速贏過急衝的人。",
   },
   {
     stage: "病",
@@ -91,9 +98,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "內斂",
     classicalVerse: "十曰病，萬物病，如人之病也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像手機跳出省電模式提醒，一眼就讓你看出哪三個 App 在背景偷吃電，剛好趁機清理重整。",
     dayBranchInsight: "日坐病地，心思細、感受深，適合研究、照護與細節工作，也要防內耗。",
     luckCycleInsight: "行病運先顧作息與修復，適合整理既有資源與幕後籌劃。",
-    actionTip: "設定收工界線，把敏銳用在看清需求，避免反覆自責。",
+    actionTip: "替晚上設一個不回訊息的關門時間，把敏感雷達拿去體貼需求，別拿來反覆檢討自己。",
   },
   {
     stage: "死",
@@ -101,9 +109,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "內斂",
     classicalVerse: "十一曰死，萬物死，如人之死也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像冬夜關上店門打磨刀具的師傅，外面安靜無聲，手上的功夫卻越來越利、越來越純粹。",
     dayBranchInsight: "日坐死地，氣機收斂、偏好專一，適合把一件專業做到底。",
     luckCycleInsight: "行死運宜收斂外務、汰弱留強，把精力集中在核心技藝。",
-    actionTip: "少追短期熱點，用可累積的深度作品建立底氣。",
+    actionTip: "關掉一半沒必要的社交群組，把一整季的時間集中磨亮一件能拿得出手的代表作。",
   },
   {
     stage: "墓",
@@ -111,9 +120,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "平穩",
     classicalVerse: "十二曰墓，又曰庫，以萬物成功而藏之庫，如人之終而歸墓也。歸墓則又受氣，胞胎而生。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像發薪日先把錢轉進不隨便動用的存摺——不是沒花頭，而是把籌碼好好收進倉庫等好買點。",
     dayBranchInsight: "日坐墓庫，善於收納與節制，懂得把經驗與資源先存起來。",
     luckCycleInsight: "行墓庫運適合整理資產、鎖定長線儲備；逢沖開之期再談變現。",
-    actionTip: "把零散經驗歸檔，靜待開庫時機再一次推進。",
+    actionTip: "把今年學到的案例、人脈與結餘分類歸檔，等到風向打開時你手上的庫存最夠力。",
   },
   {
     stage: "絕",
@@ -121,9 +131,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "內斂",
     classicalVerse: "一曰受氣，又曰絕，曰胞，以萬物在地中未有其象，如母腹空，未有物也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像搬家前清空舊衣櫃的那一晚——看起來空蕩蕩，其實正好騰出乾淨空間迎接更合身的新裝備。",
     dayBranchInsight: "日坐絕地，舊象已盡、新象未形，適應力強，適合結束無效循環後重開一路。",
     luckCycleInsight: "行絕運代表舊週期收官，主動放下沉沒成本，反而容易看見下一輪起點。",
-    actionTip: "先盤點哪些已無法再修，把力氣轉到還能成形的方向。",
+    actionTip: "果斷放掉已經補不動的舊包袱，省下來的力氣與現金直接拿去替下一局鋪路。",
   },
   {
     stage: "胎",
@@ -131,9 +142,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "生發",
     classicalVerse: "二曰受胎，天地氣交，氤氳造物，其物在地中萌芽，始有其氣，如人受父母之氣也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像咖啡廳餐巾紙上剛畫出的草圖，輪廓還朦朧，卻已經藏著讓你心跳加速的第一道靈感火花。",
     dayBranchInsight: "日坐胎地，構想多、好奇心強，適合醞釀方案與小規模試驗。",
     luckCycleInsight: "行胎運宜孵育新計畫、進修充電，不宜急於求成。",
-    actionTip: "替構想加上可驗證的小里程碑，讓藍圖逐步落地。",
+    actionTip: "把腦袋裡的點子縮成一週就能試跑的迷你版，先收到三個真實回饋再決定要不要放大。",
   },
   {
     stage: "養",
@@ -141,9 +153,10 @@ export const TWELVE_LIFE_STAGES_DB: TwelveLifeStageCanon[] = [
     energyTier: "生發",
     classicalVerse: "三曰成形，萬物在地中成形，如人在母腹成形也。",
     citation: "《三命通會・卷二・寄生十二宮》",
+    everydayMetaphor: "像老麵發酵前蓋上濕布靜等膨脹——急著掀蓋反而塌掉，照著溫度時間養足底氣自然蓬鬆。",
     dayBranchInsight: "日坐養地，性情偏寬和，善於吸收整合，能為下一輪長生做準備。",
     luckCycleInsight: "行養運宜累積人脈、口碑與專業底氣，是起飛前的蓄水期。",
-    actionTip: "顧好健康、關係與基礎建設，等生機成熟再加速。",
+    actionTip: "好好吃飯、睡飽、把身邊靠得住的人脈照顧好，底盤養厚了下一波起飛特別輕鬆。",
   },
 ];
 

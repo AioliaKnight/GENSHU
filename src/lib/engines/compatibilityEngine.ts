@@ -38,6 +38,7 @@ import { calculateZiWei } from "./ziweiEngine";
 import { calculateHumanDesign } from "./humanDesignEngine";
 import { analyzeHumanDesignComposite } from "../data/humanDesignCompositeDB";
 import { composeCompatLensProseParts } from "./classicalProseComposer";
+import { pickByFingerprint } from "../utils/mathCore";
 
 const COMPAT_STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
 const COMPAT_BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
@@ -954,11 +955,13 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
 
   const sameDayGan = a.dayMaster.gan === b.dayMaster.gan;
   const pairShortLabel = `${a.dayMaster.gan}${a.dayMaster.element} × ${b.dayMaster.gan}${b.dayMaster.element}・${archetypeEntry.title.split("・")[0]}`;
+  const chemPool = [archetypeEntry.chemistryStory, ...(archetypeEntry.chemistryStoryVariants || [])];
+  const selectedChemistryStory = pickByFingerprint(compatSeedKey, "compat-chem-story", chemPool);
   const allProse = composeCompatLensProseParts({
     fingerprint: `${compatSeedKey}|all`,
     lens: "all",
     pairLabel: pairShortLabel,
-    factLine: `${archetypeEntry.chemistryStory}`,
+    factLine: `${selectedChemistryStory}`,
     detail: sameDayGan
       ? `甲乙雙方同屬【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】同氣日主，底層思維與行事節奏天然貼近`
       : `甲方為【${a.dayMaster.gan}${a.dayMaster.element}・${stemTraitA.title}】，乙方為【${b.dayMaster.gan}${b.dayMaster.element}・${stemTraitB.title}】`,
@@ -1313,7 +1316,7 @@ export function calculateCompatibility(personA: BirthInput, personB: BirthInput)
       title: archetypeEntry.title,
       subtitle: archetypeEntry.subtitle,
       relationTag: archetypeEntry.relationTag,
-      chemistryStory: archetypeEntry.chemistryStory,
+      chemistryStory: selectedChemistryStory,
     },
     fiveDimensions,
     deepPlaybook: {
