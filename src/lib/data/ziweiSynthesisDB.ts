@@ -23,6 +23,11 @@ import {
   getPalaceClassicalBasis,
   pickDeterministicVariant,
 } from "./ziweiPalaceCanonDB";
+import {
+  findHiddenPartnerPalace,
+  matchZiWeiXuanWeiCanons,
+  type MatchedXuanWeiCanon,
+} from "./ziweiXuanWeiCanonDB";
 
 export type ZiWeiDomainKey = "self" | "career" | "wealth" | "relation" | "moveHealth";
 
@@ -51,7 +56,7 @@ export const ZIWEI_STAR_DOMAIN_DB: Record<string, StarDomainProfile> = {
     moveHealth: "愈常跨界移動、進修或切換環境愈容易激發靈感；體質上偏向神經系統與肝膽負荷，熬夜過度思考時最需要靜心放空。",
   },
   太陽: {
-    self: "性格坦率熱忱、自帶發光與照顧他人的責任感；廟旺時格局大方、樂觀有號召力，落陷時則容易替他人操心過多、內耗卻不輕易喊累。",
+    self: "性格坦率熱忱、自帶發光與照顧他人的責任感；廟旺時格局大方、樂觀有號召力，落陷時則容易替他人操心過多、心力耗損卻不輕易喊累。",
     career: "利於公眾曝光、教學傳播、國際業務、管理領導與開創型專案，口碑與影響力往往先於金錢進帳，屬於「名立而利隨」的職涯曲線。",
     wealth: "財氣與名望、能見度高度正相關，賺錢講究光明正大與大方分享；留意因重義氣或替親友兜底造成現金流流失，宜先守底線再助人。",
     relation: "在關係中願意主動付出與承擔責任，互動直接明快；須防過度替對方安排一切，或因工作過忙而忽略日常細膩的情感回應。",
@@ -153,7 +158,7 @@ export const ZIWEI_DUAL_STAR_COMBOS: DualStarComboCanon[] = [
   { stars: ["天機", "太陰"], title: "機陰同宮・智美兼修", synergy: "敏捷策略思維結合細膩美感與長期耐性，極適合企劃、設計、資產分析與幕僚。", watchout: "內心戲與思慮偏多，面對關鍵抉擇宜設定截止時間果斷落地。" },
   { stars: ["天機", "巨門"], title: "機巨同宮・謀略論辯", synergy: "邏輯拆解力與犀利語言說服力加乘，在顧問、法務、研究與媒體領域戰力驚人。", watchout: "防過於辯才無礙而顯鋒芒畢露，先建立共識再提出尖銳修正建議。" },
   { stars: ["天機", "天梁"], title: "機梁同宮・善蔭善謀", synergy: "精密企劃結合原則風控與長遠眼光，是頂級策略顧問、醫療教育與治理人才。", watchout: "有時思考過度審慎或帶說教味，適度擁抱小步快跑試錯會更靈活。" },
-  { stars: ["太陽", "太陰"], title: "日月同宮・陰陽並照", synergy: "同時兼具外向開拓的號召力與內斂細膩的洞察力，動靜皆宜、跨文化適應強。", watchout: "內在常有「想衝鋒又想求穩」的拉扯感，先定階段主軸可大幅減少內耗。" },
+  { stars: ["太陽", "太陰"], title: "日月同宮・陰陽並照", synergy: "同時兼具外向開拓的號召力與內斂細膩的洞察力，動靜皆宜、跨文化適應強。", watchout: "內在常有「想衝鋒又想求穩」的拉扯感，先定階段主軸可大幅減少左右拉扯。" },
   { stars: ["太陽", "巨門"], title: "巨日同宮・光解暗星", synergy: "陽光照散巨門疑慮，轉化為公開影響力、跨國談判與權威發聲的強大格局。", watchout: "名氣大易受放大鏡檢視，務必言行一致並守住專業證據鏈。" },
   { stars: ["太陽", "天梁"], title: "陽梁同宮・清貴名望", synergy: "博愛承擔結合原則公信力，極利學術研究、專業證照、公眾聲望與顧問權威。", watchout: "偏向先名後利、重原則勝過短期小利，善用專業口碑變現最穩。" },
   { stars: ["武曲", "天府"], title: "武府同宮・財庫雙全", synergy: "賺錢執行力與資產守成力完美閉環，是最具長期複利與企業家底盤的財富組合。", watchout: "作風偏務實謹慎，偶爾需在關係與生活中多留柔軟與彈性。" },
@@ -310,7 +315,7 @@ const PALACE_ACTION_MATRIX: Record<string, { steady: string; caution: string }> 
   },
   福德宮: {
     steady: "保留固定的閱讀、旅行或獨處充電時間，你的好靈感與關鍵財富直覺往往在心境放鬆時冒出來。",
-    caution: "發現腦袋開始反覆內耗時，把擔憂寫下來挑一件 10 分鐘能做完的小事立刻行動，切斷空轉焦慮。",
+    caution: "發現腦袋開始反覆空轉打結時，把擔憂寫下來挑一件 10 分鐘能做完的小事立刻行動，切斷無止境猶豫。",
   },
   父母宮: {
     steady: "善用正式管道、前輩經驗與專業證照背書，定期向關鍵導師或主管請益能幫你少走幾年彎路。",
@@ -345,6 +350,14 @@ export interface PalaceSynthesisReport {
     verse: string;
     palacePrinciple: string;
   };
+  hiddenPartner?: {
+    index: number;
+    name: string;
+    branch: string;
+    relationTag: string;
+    note: string;
+  };
+  xuanWeiHits?: MatchedXuanWeiCanon[];
 }
 
 function describeAuxStarPlain(name: string, brightness?: string): string {
@@ -377,7 +390,7 @@ function describeAuxStarPlain(name: string, brightness?: string): string {
     case "陀羅":
       return isBright
         ? "陀羅入廟：把拖延轉化為深度耐力，適合啃下高門檻硬功夫"
-        : "暗滯磨煉煞：容易反覆猶豫或卡關內耗，設好截止日果斷推進最有效";
+        : "暗滯磨煉煞：容易反覆猶豫或卡關空轉，設好截止日果斷推進最有效";
     case "火星":
       return isBright
         ? "火星廟旺：爆發力與執行速度驚人，遇對風口能迅速打開局面"
@@ -479,9 +492,91 @@ export function synthesizePalaceReading(
   if (hasPairClamp("左輔", "右弼")) clamps.push({ label: "左右夾宮（得助力）", isPositive: true });
   if (hasPairClamp("文昌", "文曲")) clamps.push({ label: "昌曲夾宮（才名助）", isPositive: true });
   if (hasPairClamp("天魁", "天鉞")) clamps.push({ label: "魁鉞夾宮（貴人扶）", isPositive: true });
+  if (hasPairClamp("紫微", "天府")) clamps.push({ label: "紫府夾宮（帝庫護持）", isPositive: true });
+  if (hasPairClamp("太陽", "太陰")) clamps.push({ label: "日月夾宮（陰陽明照）", isPositive: true });
+  const prevHasLu =
+    prevStars.has("祿存") ||
+    prevP.majorStars.some((s) => !s.borrowed && s.mutagen === "祿") ||
+    prevP.minorStars.some((s) => s.mutagen === "祿");
+  const nextHasLu =
+    nextStars.has("祿存") ||
+    nextP.majorStars.some((s) => !s.borrowed && s.mutagen === "祿") ||
+    nextP.minorStars.some((s) => s.mutagen === "祿");
+  if (prevHasLu && nextHasLu) clamps.push({ label: "雙祿夾宮（資源厚實）", isPositive: true });
+  const prevHasQuan =
+    prevP.majorStars.some((s) => !s.borrowed && s.mutagen === "權") ||
+    prevP.minorStars.some((s) => s.mutagen === "權");
+  const nextHasQuan =
+    nextP.majorStars.some((s) => !s.borrowed && s.mutagen === "權") ||
+    nextP.minorStars.some((s) => s.mutagen === "權");
+  const prevHasKe =
+    prevP.majorStars.some((s) => !s.borrowed && s.mutagen === "科") ||
+    prevP.minorStars.some((s) => s.mutagen === "科");
+  const nextHasKe =
+    nextP.majorStars.some((s) => !s.borrowed && s.mutagen === "科") ||
+    nextP.minorStars.some((s) => s.mutagen === "科");
+  if ((prevHasQuan && nextHasKe) || (prevHasKe && nextHasQuan)) {
+    clamps.push({ label: "權科夾宮（名權雙助）", isPositive: true });
+  }
+  const hasTianXiang = p.majorStars.some((s) => !s.borrowed && s.name === "天相");
+  const prevHasJi =
+    prevP.majorStars.some((s) => !s.borrowed && s.mutagen === "忌") ||
+    prevP.minorStars.some((s) => s.mutagen === "忌");
+  const nextHasJi =
+    nextP.majorStars.some((s) => !s.borrowed && s.mutagen === "忌") ||
+    nextP.minorStars.some((s) => s.mutagen === "忌");
+  if (
+    hasTianXiang &&
+    ((prevStars.has("擎羊") && (nextStars.has("廉貞") || nextHasJi)) ||
+      (nextStars.has("擎羊") && (prevStars.has("廉貞") || prevHasJi)))
+  ) {
+    clamps.push({ label: "刑囚夾印（重法規停損）", isPositive: false });
+  }
   if (hasPairClamp("擎羊", "陀羅")) clamps.push({ label: "羊陀夾宮（進退受掣）", isPositive: false });
   if (hasPairClamp("火星", "鈴星")) clamps.push({ label: "火鈴夾宮（急躁波動）", isPositive: false });
   if (hasPairClamp("地空", "地劫")) clamps.push({ label: "空劫夾宮（資源漏耗）", isPositive: false });
+
+  // Hidden Partner (六合暗合宮) + XuanWei live canon hits
+  const partnerP = findHiddenPartnerPalace(palaces, p.index);
+  const partnerHasLu = partnerP
+    ? partnerP.majorStars.some((s) => !s.borrowed && s.mutagen === "祿") ||
+      partnerP.minorStars.some((s) => s.name === "祿存" || s.mutagen === "祿")
+    : false;
+  const selfHasKe =
+    p.majorStars.some((s) => !s.borrowed && s.mutagen === "科") ||
+    p.minorStars.some((s) => s.mutagen === "科");
+  const selfHasLuForHidden =
+    p.majorStars.some((s) => !s.borrowed && s.mutagen === "祿") ||
+    p.minorStars.some((s) => s.name === "祿存" || s.mutagen === "祿");
+  const partnerHasJi = partnerP
+    ? partnerP.majorStars.some((s) => !s.borrowed && s.mutagen === "忌") ||
+      partnerP.minorStars.some((s) => s.mutagen === "忌")
+    : false;
+  const hiddenPartner = partnerP
+    ? (() => {
+        const pNameFull = formatZiWeiPalaceName(partnerP.name);
+        let relationTag = "暗合呼應";
+        let note = `與${pNameFull}（${p.earthlyBranch}${partnerP.earthlyBranch}六合）暗中連動，觀察表面選擇時可順手核對該宮節奏。`;
+        if (selfHasKe && partnerHasLu) {
+          relationTag = "科明祿暗";
+          note = `與暗合${pNameFull}構成「科明祿暗」：檯面靠專業口碑加分，私下另有資源或貴人暗中補位。`;
+        } else if (selfHasLuForHidden && partnerHasLu) {
+          relationTag = "明祿暗祿";
+          note = `與暗合${pNameFull}同見祿氣，形成明暗雙軌資源流動。`;
+        } else if (partnerHasJi) {
+          relationTag = "暗合牽動";
+          note = `暗合${pNameFull}帶生年化忌，該宮的緊繃感易在私下影響本宮判斷。`;
+        }
+        return {
+          index: partnerP.index,
+          name: pNameFull,
+          branch: partnerP.earthlyBranch,
+          relationTag,
+          note,
+        };
+      })()
+    : undefined;
+  const xuanWeiHits = matchZiWeiXuanWeiCanons(palaces, p.index);
 
   const brightStars = p.majorStars.filter((s) => s.brightness === "廟" || s.brightness === "旺");
   const dimStars = p.majorStars.filter((s) => s.brightness === "不" || s.brightness === "陷");
@@ -540,36 +635,54 @@ export function synthesizePalaceReading(
   const starLabel = majorNames.join("、") || (p.isEmptyPalace ? `借${formatZiWeiPalaceName(p.borrowedFrom || "對宮")}` : "輔星");
   const ganZhi = `${p.heavenlyStem}${p.earthlyBranch}`;
   const brightLabel = brightStars.map((s) => `${s.name}${s.brightness || ""}`).join("、");
-  const canonLine = pickByFingerprint(diversitySeed, "zw-canon", [
-    palacePrinciple,
-    `${palFull}坐${ganZhi}，主星見【${starLabel}】，先回到宮職本身再核對星曜如何落到日常。`,
-    `讀${palFull}（${ganZhi}），須把【${starLabel}】對上對宮與三合，單看一顆星容易漏掉現場。`,
-    `${palacePrinciple.replace(/。$/, "")}；本宮【${starLabel}】仍須合鄰宮一起看。`,
-    `${ganZhi}落在${palFull}，【${starLabel}】給出這一宮的手感，宮職則決定事情往哪裡用。`,
-    `先記${palFull}的舞台，再看【${starLabel}】怎麼把宮職演成日常選擇。`,
-    `${palFull}這一格由【${starLabel}】坐鎮，讀法是宮職、星性、鄰宮三層一起核對。`,
-    `把${palFull}讀成生活題：【${starLabel}】負責氣質，對宮與三合負責外緣條件。`,
-    brightLabel
-      ? `${palFull}見【${brightLabel}】亮度較足，仍要把對宮節奏算進去。`
-      : `${palFull}的【${starLabel}】亮度偏中或偏柔，更需要鄰宮與方法論補位。`,
-    p.isEmptyPalace
-      ? `${palFull}無正曜，借星【${starLabel}】只能提供部分線索，環境與同行者同樣關鍵。`
-      : `${palFull}有正曜【${starLabel}】坐守，仍不宜把整宮讀法押在單星口訣上。`,
-    nativeLu
-      ? `${palFull}見${nativeLu.name}化祿，資源來得比較順，仍要對照【${starLabel}】能否把祿氣用在宮職上。`
-      : `${palFull}未見本宮化祿，進展比較靠【${starLabel}】與三方調度慢慢累積。`,
-    nativeJi
-      ? `${palFull}見${nativeJi.name}化忌，這一宮容易反覆在意，宜把【${starLabel}】的在意寫成可檢查的界線。`
-      : `${palFull}未見本宮化忌，讀【${starLabel}】時把力氣放在可完成的下一步即可。`,
+  const topXW = xuanWeiHits[0];
+  const clampSummary = clamps.length > 0 ? `左右鄰宮形成「${clamps[0].label.split("（")[0]}」` : "";
+  const hiddenLine =
+    hiddenPartner && hiddenPartner.relationTag !== "暗合呼應"
+      ? `暗合${hiddenPartner.name}成「${hiddenPartner.relationTag}」`
+      : hiddenPartner
+      ? `六合暗合${hiddenPartner.name}`
+      : "";
+
+  // Organic 3-layer prose (NO stiff "換成白話：" prefixes, NO duplicated actionCue!)
+  const openingCore = pickByFingerprint(diversitySeed, "zw-organic-open", [
+    `${palFull}落${ganZhi}，${lead.replace(/[：:]$/, "")}，${starPlainClause}`,
+    `在${palFull}（${ganZhi}）這個場域，${starPlainClause}`,
+    `${ganZhi}坐守${palFull}，主氣由【${starLabel}】定調——${starPlainClause}`,
+    `聚焦${palFull}的日常實感：${starPlainClause}`,
+    `${brightLabel ? `${brightLabel}駐守${palFull}` : `${palFull}以【${starLabel}】為主軸`}，${starPlainClause}`,
+    `${p.isEmptyPalace ? `${palFull}屬空宮借力` : `${palFull}坐【${starLabel}】`}，${starPlainClause}`,
+    `讀懂${ganZhi}${palFull}的關鍵在於【${starLabel}】：${starPlainClause}`,
+    `當【${starLabel}】落在${palFull}（${ganZhi}），${starPlainClause}`,
   ]);
-  const bridgeLine = pickByFingerprint(diversitySeed, "zw-bridge", [
-    palaceBridge,
-    `換成白話：${palaceBridge}`,
-    `生活裡比較接近這樣的畫面：${palaceBridge}`,
-    `先抓住這一宮的現場：${palaceBridge}`,
-    `${palFull}坐${ganZhi}的現場：${palaceBridge}`,
-    `把【${starLabel}】放回${palFull}來看：${palaceBridge}`,
+
+  const interactionBits: string[] = [];
+  if (auxClauses.length > 0) interactionBits.push(auxClauses.join("；"));
+  if (clampSummary) interactionBits.push(clampSummary);
+  if (hiddenLine) interactionBits.push(hiddenLine);
+  if (topXW) interactionBits.push(`古法另見「${topXW.entry.title}」訊號`);
+
+  const oppNameFull = formatZiWeiPalaceName(palaces[(p.index + 6) % 12]?.name || "對宮");
+  const partnerNameFull = hiddenPartner?.name || oppNameFull;
+  const closingCore = pickByFingerprint(diversitySeed, "zw-organic-close", [
+    `${palFull}牽動的不只【${starLabel}】，對宮${oppNameFull}與三方會照同樣決定臨場表現。`,
+    `單看【${starLabel}】容易流於刻板，合參${oppNameFull}與暗合${partnerNameFull}才看得出${ganZhi}真實手牌。`,
+    `${palFull}（${ganZhi}）這組配置重在放大【${starLabel}】長板，並提早替弱點加上護欄。`,
+    `日常運作時把${ganZhi}【${starLabel}】用對${palFull}舞台，勝過硬補不擅長的項目。`,
+    `${p.isEmptyPalace ? `${palFull}借星彈性高，挑選合適環境與夥伴會比在${oppNameFull}之外原地硬拚更省力。` : `把${ganZhi}【${starLabel}】的節奏穩住，${palFull}會逐年愈顯厚實。`}`,
+    `${nativeJi ? `${palFull}見${nativeJi.name}化忌，遇壓力先緩半拍核對事實，就能把在意轉成專業精準度。` : nativeLu ? `${palFull}見${nativeLu.name}化祿，順風期把進帳與口碑沉澱成長期資產，紅利才會留得久。` : `在${palFull}維持清楚邊界與固定檢核，最能穩定承接${ganZhi}【${starLabel}】的長線價值。`}`,
+    `處理${palFull}課題時，別忘了同步留意${oppNameFull}傳回的鏡像反饋與${partnerNameFull}的暗線變化。`,
+    `對${ganZhi}${palFull}而言，${brightLabel ? `趁【${brightLabel}】亮勢累積代表作最有效` : `透過方法論與盟友補位，能讓【${starLabel}】發揮更穩`}。`,
+    `若把${palFull}視為長跑賽道，【${starLabel}】給出配速，${oppNameFull}與${partnerNameFull}決定補給點。`,
+    `善用${ganZhi}落${palFull}的獨特手感，每完成一輪檢核便能把【${starLabel}】的潛力落實一分。`,
   ]);
+
+  const endStop = (s: string) => {
+    const clean = s.replace(/[，；、。]+$/u, "").trim();
+    return clean ? `${clean}。` : "";
+  };
+  const middleClause = interactionBits.length > 0 ? endStop(interactionBits.join("，")) : "";
+  const plainSummary = `${endStop(openingCore)}${middleClause}${endStop(closingCore)}`;
 
   // Build balanced Strengths & Watchouts (never generic boilerplate!)
   const strengths: string[] = [];
@@ -602,6 +715,9 @@ export function synthesizePalaceReading(
   }
   for (const cl of clamps.filter((c) => c.isPositive)) {
     strengths.push(`前後鄰宮形成【${cl.label}】，周邊環境結構對此宮提供隱性加分。`);
+  }
+  if (hiddenPartner && (hiddenPartner.relationTag === "科明祿暗" || hiddenPartner.relationTag === "明祿暗祿")) {
+    strengths.push(`${hiddenPartner.note}`);
   }
 
   if (p.isEmptyPalace) {
@@ -677,17 +793,6 @@ export function synthesizePalaceReading(
     ? palActions.caution
     : palActions.steady;
   const classicalBasis = getPalaceClassicalBasis(palFull, majorNames[0]);
-  const actionLine = pickByFingerprint(diversitySeed, "zw-action", [
-    actionCue,
-    `可執行的一步：${actionCue.replace(/。$/, "")}。`,
-    `本週先做這件事：${actionCue.replace(/。$/, "")}。`,
-    `把提醒收成動作：${actionCue.replace(/。$/, "")}。`,
-    `${palFull}先落地這一步：${actionCue.replace(/。$/, "")}。`,
-    `對準【${starLabel}】所在的${palFull}，${actionCue.replace(/。$/, "")}。`,
-    `${ganZhi}這一宮只推進一件事：${actionCue.replace(/。$/, "")}。`,
-  ]);
-  const endStop = (s: string) => (/[。！？]$/u.test(s) ? s : `${s}。`);
-  const plainSummary = `${endStop(canonLine)}${endStop(bridgeLine)}${endStop(actionLine)}`;
 
   return {
     headline,
@@ -704,6 +809,8 @@ export function synthesizePalaceReading(
     watchouts: watchouts.slice(0, 3),
     actionCue,
     classicalBasis,
+    hiddenPartner,
+    xuanWeiHits,
   };
 }
 
@@ -741,7 +848,13 @@ export function buildZiWeiSixDomains(ziwei: ZiWeiResult): ZiWeiLifeArenaDossier[
     const syn = synthesizePalaceReading(ziwei.palaces, p.index);
     const primaryStar = p.majorStars[0];
     const contextual = primaryStar ? getStarContextualReading(primaryStar.name, p.name) : null;
-    const fly = computeZiWeiFlyingSiHua(ziwei.palaces, sp.target, p.name, p.heavenlyStem);
+    const fly = computeZiWeiFlyingSiHua(
+      ziwei.palaces,
+      sp.target,
+      p.name,
+      p.heavenlyStem,
+      ziwei.siHuaSchool
+    );
     const luTrace = fly?.traces.find((t) => t.sihua === "化祿");
     const jiTrace = fly?.traces.find((t) => t.sihua === "化忌");
 

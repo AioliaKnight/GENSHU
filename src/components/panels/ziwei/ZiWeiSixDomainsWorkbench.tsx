@@ -211,14 +211,14 @@ export function ZiWeiSixDomainsWorkbench({
               <button
                 type="button"
                 onClick={() => onJumpToPalaceAndFocus(active.palaceIndex)}
-                className="text-xs px-2.5 py-1 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/50 font-semibold tone-cinnabar cursor-pointer whitespace-nowrap"
+                className="min-h-[40px] text-xs px-3 py-1.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-cinnabar)]/50 font-semibold tone-cinnabar cursor-pointer touch-manipulation whitespace-nowrap"
               >
                 定位{active.palaceName} ▸
               </button>
               <button
                 type="button"
                 onClick={() => onJumpToPalaceAndFocus(active.oppositePalaceIndex)}
-                className="text-xs px-2.5 py-1 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-indigo)]/50 font-semibold tone-indigo cursor-pointer whitespace-nowrap"
+                className="min-h-[40px] text-xs px-3 py-1.5 rounded-md surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-indigo)]/50 font-semibold tone-indigo cursor-pointer touch-manipulation whitespace-nowrap"
               >
                 定位{active.oppositePalaceName} ▸
               </button>
@@ -293,7 +293,7 @@ export function ZiWeiSixDomainsWorkbench({
                 role="tab"
                 aria-selected={isTabActive}
                 onClick={() => setSubTab(t.id)}
-                className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer touch-manipulation whitespace-nowrap ${
                   isTabActive
                     ? "btn-imperial"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -485,7 +485,7 @@ export function ZiWeiSixDomainsWorkbench({
               <button
                 type="button"
                 onClick={() => setActiveId(prevDomain.id)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer transition-colors"
+                className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold text-[var(--text-main)] cursor-pointer touch-manipulation transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 上一專論：{prevDomain.label}
@@ -496,7 +496,7 @@ export function ZiWeiSixDomainsWorkbench({
             <button
               type="button"
               onClick={() => setActiveId(nextDomain.id)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)]/45 font-semibold tone-brand cursor-pointer touch-manipulation transition-colors"
             >
               下一專論：{nextDomain.label}
               <ChevronRight className="w-3.5 h-3.5" />

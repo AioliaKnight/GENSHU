@@ -336,6 +336,15 @@ export const CORE_PUBLIC_ROUTES = [
     priority: 0.88,
     changeFrequency: "weekly" as const,
   },
+  {
+    path: "/dream",
+    name: "夢境海關・第十三號枕頭入境處",
+    title: "夢境海關・第十三號枕頭入境處",
+    description:
+      "睡前申報你的白天違禁品，走進雲端夢境海關：失物招領處（八字）、記憶 X 光機（占星×塔羅）、平行宇宙轉機櫃檯（易經×盧恩）。五幕奇幻對話後蓋章領取八章潛意識通關報告，限時免費，生辰只在你的裝置上計算。",
+    priority: 0.88,
+    changeFrequency: "weekly" as const,
+  },
 ] as const;
 
 export function buildPricingMetadata(): Metadata {
@@ -1188,6 +1197,93 @@ export function buildNightJsonLd() {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "GENSHU", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "夜間營業・情境世界", item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildDreamMetadata(): Metadata {
+  const route = CORE_PUBLIC_ROUTES[5];
+  return {
+    title: route.title,
+    description: route.description,
+    keywords: [
+      "夢境海關",
+      "第十三號枕頭入境處",
+      "奇幻命盤",
+      "心理測驗",
+      "八字",
+      "塔羅",
+      "西洋占星",
+      "易經六十四卦",
+      "盧恩符文",
+      "GENSHU",
+      "玄樞",
+    ],
+    alternates: { canonical: route.path, languages: langAlternates(route.path) },
+    openGraph: {
+      type: "website",
+      locale: "zh_TW",
+      url: `${SITE_URL}${route.path}`,
+      siteName: SITE_BRAND,
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${route.name}｜${SITE_BRAND}`,
+      description: route.description,
+    },
+  };
+}
+
+export function buildDreamJsonLd() {
+  const url = `${SITE_URL}/dream`;
+  const faq = [
+    [
+      "《夢境海關》怎麼玩？",
+      "先申報一樣白天偷偷帶進潛意識的「違禁品」，選一座通關窗口（失物招領處八字、記憶 X 光機占星×塔羅、平行宇宙轉機櫃檯易經×盧恩），完成五幕奇幻對話後遞上生辰護照，就能蓋章領取八章通關報告。",
+    ],
+    [
+      "報告內容是 AI 編的嗎？",
+      "不是。五座命理引擎（八字、西洋占星、偉特塔羅、易經六十四卦與古弗薩克盧恩）都在你的裝置本機即時運算，零外部 LLM、零亂數，所有欄位可追溯。",
+    ],
+    [
+      "生辰資料會上傳伺服器嗎？",
+      "不會。生辰只在你的瀏覽器本機計算並可選同步本機命盤，護照印章與想看清單也僅儲存在瀏覽器 localStorage。",
+    ],
+    [
+      "八章通關報告怎麼收費？",
+      "目前限時免費開放啟封，不收款、不訂閱，完成後還能下載登機證／X 光清單／平行宇宙三款 PNG 分享圖卡。",
+    ],
+  ] as const;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: "夢境海關・第十三號枕頭入境處｜GENSHU · 玄樞",
+        description: CORE_PUBLIC_ROUTES[5].description,
+        inLanguage: "zh-Hant-TW",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "GENSHU", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "夢境海關・第十三號枕頭入境處", item: url },
         ],
       },
     ],

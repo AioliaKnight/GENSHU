@@ -56,7 +56,7 @@ export const ZIWEI_TWELVE_PALACE_CANONS: Record<string, ZiWeiPalaceCanonEntry> =
   命宮: {
     palaceName: "命宮",
     classicalSource: "《紫微斗數全書・定十二宮職》",
-    classicalVerse: "命宮為一身之主宰，吉凶禍福皆以此為樞紐，必合三方四正參詳。",
+    classicalVerse: "命宮為一身之主宰，順逆樞紐皆以此為核心，必合三方四正參詳。",
     palacePrinciple: "命宮統攝格局氣度與核心決策慣性，對照遷移宮見外在舞台，三合財官見一生施展之途。",
     leadVariants: [
       "從命宮的核心氣質與決策底盤來看：",

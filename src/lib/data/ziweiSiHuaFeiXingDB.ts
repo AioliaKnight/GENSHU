@@ -36,7 +36,9 @@ export interface StemSiHuaRow {
   化忌: string;
 }
 
-/** 現行十干四化表：壬干採「壬梁紫左武」（左輔化科，北派／《紫微斗數全集》口徑）。《紫微斗數全書》並列作「壬梁紫府武」（天府化科），僅作流派對照，不改本表計算。 */
+export type ZiWeiSiHuaSchoolMode = "zhongzhou" | "quanshu";
+
+/** 現行十干四化表（中州／北派／《紫微斗數全集》預設口徑）：壬干採「壬梁紫左武」（左輔化科）。 */
 export const TEN_STEM_SIHUA_TABLE: Record<string, StemSiHuaRow> = {
   甲: { stem: "甲", formula: "甲廉破武陽", 化祿: "廉貞", 化權: "破軍", 化科: "武曲", 化忌: "太陽" },
   乙: { stem: "乙", formula: "乙機梁紫陰", 化祿: "天機", 化權: "天梁", 化科: "紫微", 化忌: "太陰" },
@@ -49,6 +51,22 @@ export const TEN_STEM_SIHUA_TABLE: Record<string, StemSiHuaRow> = {
   壬: { stem: "壬", formula: "壬梁紫左武", 化祿: "天梁", 化權: "紫微", 化科: "左輔", 化忌: "武曲" },
   癸: { stem: "癸", formula: "癸破巨陰貪", 化祿: "破軍", 化權: "巨門", 化科: "太陰", 化忌: "貪狼" },
 };
+
+/** 《紫微斗數全書》古典派十干四化表（戊太陽化科、庚天府化科、壬天府化科） */
+export const QUANSHU_STEM_SIHUA_TABLE: Record<string, StemSiHuaRow> = {
+  ...TEN_STEM_SIHUA_TABLE,
+  戊: { stem: "戊", formula: "戊貪陰陽機", 化祿: "貪狼", 化權: "太陰", 化科: "太陽", 化忌: "天機" },
+  庚: { stem: "庚", formula: "庚陽武府同", 化祿: "太陽", 化權: "武曲", 化科: "天府", 化忌: "天同" },
+  壬: { stem: "壬", formula: "壬梁紫府武", 化祿: "天梁", 化權: "紫微", 化科: "天府", 化忌: "武曲" },
+};
+
+export function resolveZiWeiStemSiHuaRow(
+  stem: string,
+  school: ZiWeiSiHuaSchoolMode = "zhongzhou"
+): StemSiHuaRow | undefined {
+  const table = school === "quanshu" ? QUANSHU_STEM_SIHUA_TABLE : TEN_STEM_SIHUA_TABLE;
+  return table[stem];
+}
 
 export interface SiHuaPalaceCanon {
   id: string;
@@ -197,9 +215,12 @@ export function computeZiWeiFlyingSiHua(
   sourceLabel: string,
   sourcePalaceName: string,
   stem: string,
-  siHuaRow?: StemSiHuaRow,
+  siHuaRowOrSchool?: StemSiHuaRow | ZiWeiSiHuaSchoolMode,
 ): ZiWeiFlyingSiHuaReport | null {
-  const row = siHuaRow ?? TEN_STEM_SIHUA_TABLE[stem];
+  const row =
+    typeof siHuaRowOrSchool === "string"
+      ? resolveZiWeiStemSiHuaRow(stem, siHuaRowOrSchool)
+      : siHuaRowOrSchool ?? TEN_STEM_SIHUA_TABLE[stem];
   if (!row || palaces.length === 0) return null;
 
   const sourceShort = normalizePalaceShort(sourcePalaceName);

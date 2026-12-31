@@ -316,7 +316,13 @@ export function buildZiWeiSixDomainsV2(ziwei: ZiWeiResult): ZiWeiLifeArenaDossie
     const structuralTension =
       structuralFlags.nativeJi || structuralFlags.hasKongJie || structuralFlags.nativeMal || structuralFlags.dimMajor;
 
-    const fly = computeZiWeiFlyingSiHua(ziwei.palaces, sp.target, p.name, p.heavenlyStem);
+    const fly = computeZiWeiFlyingSiHua(
+      ziwei.palaces,
+      sp.target,
+      p.name,
+      p.heavenlyStem,
+      ziwei.siHuaSchool
+    );
     const luTr = fly?.traces.find((t) => t.sihua === "化祿");
     const jiTr = fly?.traces.find((t) => t.sihua === "化忌");
 

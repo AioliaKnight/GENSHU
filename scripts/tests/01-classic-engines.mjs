@@ -1080,6 +1080,59 @@ export async function run(ctx) {
         "Zhongzhou and Quanshu must produce distinct monthly 化科 stars on differing stems"
       );
       assert.ok(Boolean(horoQuanshu.months[diffMonthIdx].kePalace), "Monthly horoscope must resolve kePalace");
+
+      // Regression: Female Small Limit must run backward (opposite direction to male).
+      // Use targetYear 2027 (nominalAge 38, stepOffset 1) because 2026 (nominalAge 37, stepOffset 0) is the 12-year cycle return.
+      const zw2027 = calculateZiWei({
+        name: "紫微流月測試",
+        date: "1990-05-15",
+        time: "10:30",
+        gender: "male",
+        city: "台北",
+        longitude: 121.56,
+        latitude: 25.03,
+        timezoneOffset: 8,
+        targetYear: 2027,
+      });
+      const horoMale2027 = calculateZiWeiMonthlyHoroscope(zw2027, "male", "zhongzhou");
+      const horoFemale2027 = calculateZiWeiMonthlyHoroscope(zw2027, "female", "zhongzhou");
+      assert.notEqual(
+        horoMale2027.smallLimitBranch,
+        horoFemale2027.smallLimitBranch,
+        "Small Limit must run forward for males and backward for females on non-return years"
+      );
+
+      // Regression: 2028 (戊申年) siHuaSchool must stay consistent across yearlyMutagens & flyingSiHua.yearly
+      const base2028 = {
+        name: "宗派一致測試",
+        date: "1990-05-15",
+        time: "10:30",
+        gender: "male",
+        city: "台北",
+        longitude: 121.56,
+        latitude: 25.03,
+        timezoneOffset: 8,
+        targetYear: 2028,
+      };
+      const zwZZ2028 = calculateZiWei({ ...base2028, siHuaSchool: "zhongzhou" });
+      const zwQS2028 = calculateZiWei({ ...base2028, siHuaSchool: "quanshu" });
+      assert.equal(zwZZ2028.targetYearInfo.yearlyMutagens[2], "右弼化科", "2028 戊年中州派化科應為右弼");
+      assert.equal(zwQS2028.targetYearInfo.yearlyMutagens[2], "太陽化科", "2028 戊年全書派化科應為太陽");
+      assert.equal(
+        zwQS2028.flyingSiHua.yearly.traces.find((t) => t.sihua === "化科")?.star,
+        "太陽",
+        "2028 全書派 flyingSiHua.yearly 化科必須與 targetYearInfo 一致"
+      );
+
+      // Regression: Heatmap yearlyJiStar must strip trailing 化祿/權/科/忌 suffix
+      const { calculateZiWeiStressHeatmap } = await import("@/lib/engines/ziweiStressHeatmapEngine");
+      const hm = calculateZiWeiStressHeatmap(base2028, { startYear: 2026, spanYears: 5 });
+      for (const cell of hm.yearlyHeatmap) {
+        assert.ok(
+          !cell.yearlyJiStar || !/化[祿權科忌]$/.test(cell.yearlyJiStar),
+          `yearlyJiStar "${cell.yearlyJiStar}" must not carry trailing 化X suffix`
+        );
+      }
     }
     // --- 01.55 Zhongzhou School Heaven/Earth/Human Plates (天盤/地盤/人盤) & Shichen Quarter-Hour Recommendation ---
     {
@@ -3116,6 +3169,45 @@ export async function run(ctx) {
       if (selfHuaAll.length >= 2) {
         assert.ok(new Set(selfHuaAll.map((x) => x.reading)).size >= 2, "ZiWei self-hua readings must be palace-specific, not generic boilerplate");
       }
+      assert.equal(zwMaster.hiddenPartners.length, 12, "ZiWei flying master must compute hidden partners for all 12 palaces");
+      assert.equal(zwMaster.twoHopChains.length, 12, "ZiWei flying master must compute 2-hop Lu-to-Ji / Ji-to-Ji chains for all 12 palaces");
+      assert.ok(
+        zwMaster.twoHopChains.every((c) => c.luToJi && c.luToJi.steps.length >= 1 && c.jiToJi && c.jiToJi.steps.length >= 1),
+        "Every palace must emit valid 2-hop flying-star steps"
+      );
+
+      // Verify XingXingFu 26-star DB & XuanWei 24-rule DB + hidden-partner symmetry + zero banned words
+      const { ZIWEI_XINGXINGFU_26_DB, buildPalaceXingXingFuBrief } = await import("@/lib/data/ziweiXingXingFuDB");
+      const {
+        HIDDEN_BRANCH_PARTNER,
+        ZIWEI_XUANWEI_24_DB,
+        matchZiWeiXuanWeiCanons,
+      } = await import("@/lib/data/ziweiXuanWeiCanonDB");
+      const { synthesizePalaceReading } = await import("@/lib/data/ziweiSynthesisDB");
+
+      assert.equal(Object.keys(ZIWEI_XINGXINGFU_26_DB).length, 26, "ZIWEI_XINGXINGFU_26_DB must cover 14 major + 6 benefic + 6 malefic stars");
+      for (const entry of Object.values(ZIWEI_XINGXINGFU_26_DB)) {
+        const joined = `${entry.originalVerse}${entry.presenceAura}${entry.innerMindset}${entry.templeVsDimShift}${entry.modernSocialEdge}`;
+        assert.ok(!joined.includes("吉凶") && !joined.includes("大凶") && !joined.includes("內耗"), `XingXingFu ${entry.starName} must stay free of banned words`);
+      }
+      const xxfBrief = buildPalaceXingXingFuBrief(res.ziwei.palaces[0]);
+      assert.ok(xxfBrief && xxfBrief.auraSummary.length > 10, "buildPalaceXingXingFuBrief must return a rich profile");
+
+      assert.equal(ZIWEI_XUANWEI_24_DB.length, 24, "ZIWEI_XUANWEI_24_DB must contain 24 classical rules (XW-01..XW-24)");
+      for (const [b, p] of Object.entries(HIDDEN_BRANCH_PARTNER)) {
+        assert.equal(HIDDEN_BRANCH_PARTNER[p], b, `Hidden partner mapping must be symmetric for ${b}<->${p}`);
+      }
+      for (const rule of ZIWEI_XUANWEI_24_DB) {
+        const joined = `${rule.originalVerse}${rule.plainReadings.join("")}${rule.modernAction}`;
+        assert.ok(!joined.includes("吉凶") && !joined.includes("大凶") && !joined.includes("內耗"), `XuanWei ${rule.ruleId} must stay free of banned words`);
+      }
+      const xwHits = matchZiWeiXuanWeiCanons(res.ziwei.palaces);
+      assert.ok(Array.isArray(xwHits) && xwHits.every((h) => h.plainReading.length > 10), "matchZiWeiXuanWeiCanons must return valid matched items");
+
+      const synthAll = res.ziwei.palaces.map((_, i) => synthesizePalaceReading(res.ziwei.palaces, i));
+      assert.equal(new Set(synthAll.map((s) => s.plainSummary)).size, 12, "All 12 palaces must emit distinct upgraded plainSummary prose");
+      assert.ok(synthAll.every((s) => Boolean(s.hiddenPartner)), "All 12 synthesized palaces must carry hiddenPartner metadata");
+      assert.ok(synthAll.every((s) => !/。[，；、]/.test(s.plainSummary)), "Synthesized palace prose must have zero broken punctuation joins");
       const { buildDaYunDrilldown } = await import("@/lib/engines/baziLuckDrilldownEngine");
       if (res.bazi.daYun.length > 0) {
         const drill = buildDaYunDrilldown(res.bazi, res.bazi.daYun[0]);

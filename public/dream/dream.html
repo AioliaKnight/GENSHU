@@ -1,0 +1,356 @@
+<!-- 《夢境海關 · 第十三號枕頭入境處》v1.0（SSR 內嵌 HTML、原生 WebP、五大確定性引擎）。 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="genshuDreamMark" viewBox="0 0 40 40">
+<path d="M36.37 15.92L36.73 17.55L36.95 19.20L37.01 20.88L36.91 22.53L36.71 23.97L36.38 25.40L35.94 26.81L35.37 28.17L34.69 29.50L33.90 30.76L32.99 31.96L31.98 33.07L30.87 34.11L29.68 35.04L28.40 35.88L27.04 36.60L25.63 37.20L24.16 37.67L22.65 38.02L21.12 38.23L19.56 38.31L18.00 38.25L16.45 38.05L14.92 37.72L13.42 37.24L11.97 36.64L10.58 35.91L9.26 35.06L8.02 34.09L6.86 33.02L5.81 31.85L4.86 30.60L4.03 29.27L3.32 27.87L2.73 26.41L2.27 24.92L1.95 23.39L1.76 21.84L1.71 20.28L1.80 18.73L2.01 17.19L2.36 15.68L2.84 14.22L3.44 12.80L4.16 11.45L5.00 10.16L5.93 8.96L6.97 7.85L8.09 6.83L9.29 5.92L10.56 5.11L11.89 4.43L13.27 3.85L14.69 3.40L16.13 3.08L17.59 2.87L19.06 2.80L20.52 2.84L21.97 3.01L23.40 3.29L25.00 3.76L26.59 4.39L28.10 5.17L29.53 6.08L28.08 5.70L26.93 5.14L25.73 4.68L24.51 4.33L23.24 4.07L21.87 3.91L20.49 3.87L19.12 3.95L17.77 4.15L16.45 4.46L15.16 4.88L13.92 5.41L12.73 6.04L11.61 6.76L10.55 7.57L9.57 8.47L8.68 9.44L7.87 10.48L7.15 11.58L6.54 12.73L6.02 13.92L5.60 15.15L5.29 16.40L5.09 17.67L4.99 18.95L4.99 20.23L5.10 21.50L5.32 22.75L5.64 23.98L6.05 25.18L6.56 26.34L7.17 27.45L7.86 28.50L8.63 29.49L9.49 30.42L10.41 31.28L11.40 32.05L12.46 32.74L13.56 33.35L14.71 33.87L15.90 34.29L17.12 34.62L18.37 34.85L19.64 34.98L20.92 35.00L22.20 34.92L23.47 34.74L24.73 34.45L25.97 34.06L27.17 33.56L28.34 32.96L29.46 32.27L30.52 31.48L31.51 30.60L32.43 29.63L33.28 28.58L34.03 27.46L34.69 26.27L35.24 25.03L35.69 23.73L36.02 22.39L36.23 21.11L36.33 19.83L36.33 18.54L36.20 17.25Z" fill="currentColor"/>
+<path d="M 23.07 10.54 A 9.95 9.95 0 0 1 16.93 29.46 A 4.975 4.975 0 0 1 20.00 20.00 A 4.975 4.975 0 0 0 23.07 10.54 Z" fill="currentColor"/>
+<circle cx="21.55" cy="15.24" r="2.22" fill="var(--genshu-pivot,#dc6046)"/>
+<circle cx="18.45" cy="24.76" r="1.70" fill="var(--genshu-cutout,#141311)"/>
+</symbol>
+</defs></svg>
+<div id="stage">
+  <div id="bgWrap"><img id="bg" src="/dream/cover-m.webp" srcset="/dream/cover-s.webp 480w, /dream/cover-m.webp 768w, /dream/cover.webp 1152w" sizes="100vw" fetchpriority="high" decoding="async" alt="雲端夢境海關第十三號枕頭入境處，黃銅拱門與漂浮枕頭熱氣球" /></div>
+  <canvas id="dustFx" aria-hidden="true"></canvas>
+  <div id="tint"></div>
+
+  <header id="topbar">
+    <a id="brand" href="/" aria-label="GENSHU · 玄樞｜夢境海關（回首頁）"><svg class="gMark" viewBox="0 0 40 40" aria-hidden="true"><use href="#genshuDreamMark"/></svg><span class="brandText"><span class="brandRow"><span class="brandName">GENSHU</span><span class="gDiv" aria-hidden="true"></span><span class="brandZh">玄樞</span></span><small>夢境海關</small></span></a>
+    <div id="topRight">
+      <button type="button" id="topPassportBtn" class="topPassportBtn" hidden aria-label="開啟夢境入境護照">護照 0/3</button>
+      <div id="clock">00:13</div>
+      <button id="soundBtn" aria-label="開啟雲端風聲" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="wave" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" opacity=".35"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1 封面 -->
+  <section class="screen active" id="coverScreen">
+    <div class="coverInner">
+      <div class="coverBrand" aria-label="GENSHU · 玄樞"><svg class="gMark" viewBox="0 0 40 40" aria-hidden="true"><use href="#genshuDreamMark"/></svg><span class="cbName">GENSHU</span><span class="gDiv" aria-hidden="true"></span><span class="cbSub">玄樞</span></div>
+      <span class="eyebrow">第 十 三 號 枕 頭 入 境 處</span>
+      <h1 class="title">夢境海關</h1>
+      <p class="subtitle">睡著之前，先申報你的白天違禁品</p>
+      <p class="prologue">枕頭剛連上雲端機場，廣播叫你先別睡。<br>
+      這裡不查剪刀，也不管行動電源幾毫安，<br>
+      只查你<b>白天硬吞下去、睡前還在重播的事</b>。<br>
+      挑個窗口跟海關官聊五句，蓋完生辰章，拿了報告再去睡。</p>
+      <button class="bigBtn" id="enterBtn">領登機證・排隊過關</button>
+      <div class="coverInfoGrid" aria-label="今晚通關與限時免費說明">
+        <div class="coverTicketCard">
+          <div class="ctcMeta">
+            <svg class="freeStar" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z" fill="currentColor"/></svg>
+            <span>雲端贈票</span>
+            <span class="ctcDot" aria-hidden="true">·</span>
+            <s aria-label="原價399元">原價 NT$399</s>
+          </div>
+          <div class="ctcTitle">八章通關報告 · 限時免費</div>
+        </div>
+        <div class="coverRuleCard">
+          <div class="crcLabel">海關規定</div>
+          <div class="crcText">一次只報一件違禁品<br>五座真引擎本機算，不亂掰</div>
+        </div>
+      </div>
+      <div id="coverResumeBar" class="coverResumeBar" hidden>
+        <button type="button" class="resumePill" id="resumeReportBtn" hidden>續看上一張登機證</button>
+        <button type="button" class="passportPill" id="openPassportBtn" hidden>入境護照 · 0/3</button>
+      </div>
+      <p class="coverHint">沒講完的抱怨 · 突然想起來的舊人 · 逃跑白日夢 · 洗澡想到的怪點子</p>
+    </div>
+  </section>
+
+  <!-- 2 序章：申報違禁品 → 選通關窗口 -->
+  <section class="screen" id="prologueScreen" aria-label="入境申報">
+    <div class="proInner">
+      <div id="proMeta"><button class="metaBack" id="proMetaBack" aria-label="返回上一頁">← 返回</button><span id="proChapter"></span><span id="proDots"></span><button id="proSkip">快速通關</button></div>
+      <div class="proCard" id="proCard" tabindex="-1">
+        <p id="proTime"></p>
+        <h2 id="proTitle"></h2>
+        <p id="proText"></p>
+        <div id="proReply" aria-live="polite"></div>
+        <div id="proChoices"></div>
+        <p id="proChangeHint">選錯可以直接換，這邊不收手續費。</p>
+        <div id="proNextRow"><button class="bigBtn" id="proNext">繼續</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 航廈大廳：三座通關窗口 -->
+  <section class="screen" id="lobbyScreen">
+    <div class="lobbyInner">
+      <div class="screenBackRow"><button class="backPill" id="lobbyBack">← 返回申報單</button></div>
+      <div class="lobbyHead">
+        <h2>今晚要走哪個窗口？</h2>
+        <p>一班船只帶<b class="rule">一件行李</b>。失物招領幫你撈掉在路上的東西，X 光機看你夾層藏了什麼，轉機門可以偷看另一個你過得怎麼樣。<br>
+        走完五回合再交生辰，<b class="rule">五座真引擎本機算，不會隨便亂寫。</b><br>
+        櫃檯貼著一張紙條：<span class="rule">「少帶一點沒用的東西，比較好睡。」</span></p>
+        <div id="journey" aria-label="通關進度"><span>申報行李</span><i>→</i><span class="now">選窗口</span><i>→</i><span>過安檢</span><i>→</i><span>領報告</span></div>
+        <p id="bagThread"></p>
+        <div id="chartPills" aria-label="你的護照摘要"></div>
+      </div>
+      <div class="doors">
+        <button class="door" data-counter="lost">
+          <span class="doorBadge" id="badge-lost">八字 · 五行</span>
+          <img src="/dream/lost-s.webp" srcset="/dream/lost-s.webp 480w, /dream/lost-m.webp 768w" sizes="(max-width:760px) calc(100vw - 32px), 33vw" loading="lazy" decoding="async" alt="鐘錶鯨魚坐在發光水族箱窗後的失物招領處" />
+          <span class="recTag" aria-hidden="true">建議窗口</span>
+          <span class="doneTag">鯨</span>
+          <span class="doorBody">
+            <span class="doorNo">W I N D O W · 0 1</span>
+            <h3>失物招領處</h3>
+            <p>專門打撈你白天掉在捷運跟會議室裡的東西，順便看看五行缺了哪一塊。</p>
+            <span class="host">鐘錶鯨魚 · 阿刻：「坐。你昨天掉在手扶梯上的靈魂，剛剛有人撿來櫃檯。」</span>
+            <span class="doorCta">去失物招領 →</span>
+          </span>
+        </button>
+        <button class="door" data-counter="xray">
+          <span class="doorBadge" id="badge-xray">占星 × 塔羅</span>
+          <img src="/dream/xray-s.webp" srcset="/dream/xray-s.webp 480w, /dream/xray-m.webp 768w" sizes="(max-width:760px) calc(100vw - 32px), 33vw" loading="lazy" decoding="async" alt="紙鶴海關官戴著圓眼鏡檢查發光的透明行李箱" />
+          <span class="recTag" aria-hidden="true">建議窗口</span>
+          <span class="doneTag">鶴</span>
+          <span class="doorBody">
+            <span class="doorNo">W I N D O W · 0 2</span>
+            <h3>記憶 X 光機</h3>
+            <p>把行李放上輸送帶過一下光，看看你的塔羅牌跟藏在夾層裡的小秘密。</p>
+            <span class="host">紙鶴官 · 小摺：「別看我只是張紙，我折了三百次才考上公務員。百折不撓。」</span>
+            <span class="doorCta">推箱過 X 光 →</span>
+          </span>
+        </button>
+        <button class="door" data-counter="gate">
+          <span class="doorBadge" id="badge-gate">易經 × 盧恩</span>
+          <img src="/dream/gate-s.webp" srcset="/dream/gate-s.webp 480w, /dream/gate-m.webp 768w" sizes="(max-width:760px) calc(100vw - 32px), 33vw" loading="lazy" decoding="async" alt="雙面貓頭鷹守著三座通往不同星空的平行宇宙登機門" />
+          <span class="recTag" aria-hidden="true">建議窗口</span>
+          <span class="doneTag">梟</span>
+          <span class="doorBody">
+            <span class="doorNo">W I N D O W · 0 3</span>
+            <h3>平行宇宙轉機門</h3>
+            <p>透過登機門偷看另一個沒那麼糾結的你，順便領一組易經卦跟盧恩符。</p>
+            <span class="host">雙面貓頭鷹 · 莫比：「右臉說要穩紮穩打，左臉說先去買鹹酥雞。我們決定先買鹹酥雞。」</span>
+            <span class="doorCta">去轉機門看看 →</span>
+          </span>
+        </button>
+      </div>
+      <div id="lobbyFoot">
+        <button class="bigBtn" id="dawnBtn">辦好了，回陽台準備起床</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 五回合奇幻對話 -->
+  <section class="screen" id="storyScreen">
+    <button id="backBtn">← 回航廈</button>
+    <div class="storyInner">
+      <div id="sceneMeta"><span id="worldName"></span><span class="sceneProg"><span id="sceneCount"></span><span id="dots"></span></span></div>
+      <p id="storyThread"></p>
+      <div id="dialog" tabindex="-1">
+        <div class="dialogHead"><div class="speakerWrap"><img id="hostAvatar" class="hostAvatar" alt="" hidden /><span id="speaker" class="narr">廣播</span></div><button id="scenePrev" hidden>← 上一回合</button></div>
+        <p id="line" title="點一下看完這一句"></p><span class="srOnly" id="srLine" aria-live="polite"></span>
+        <p id="typeHint">點一下字幕，直接看完</p>
+        <div id="choices"></div>
+        <div id="nextRow"><button id="nextBtn">繼續</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 遞上生辰護照 -->
+  <section class="screen" id="birthScreen">
+    <div class="birthInner">
+      <div class="screenBackRow"><button class="backPill" id="birthBack">← 返回</button></div>
+      <div class="regCard">
+        <p class="regKicker">護 照 查 驗</p>
+        <h2 id="regTitle">安檢過了，<br>填一下出生資料吧</h2>
+        <p class="regLead" id="regLead"></p>
+        <p id="birthErr" role="alert">先填一下出生日期，不然海關查不到檔案。</p>
+        <div id="studioProfileBanner" class="studioBanner" hidden>
+          <span id="studioProfileText">偵測到你已儲存的玄樞命盤</span>
+          <button type="button" class="studioBannerBtn" id="applyStudioBtn">直接帶入我的命盤</button>
+        </div>
+        <div class="fieldRow">
+          <div class="field">
+            <label for="birthDate">出生日期 <small>（西元年月日）</small></label>
+            <input type="date" id="birthDate" autocomplete="bday" />
+          </div>
+          <div class="field">
+            <div class="timeFieldHead">
+              <label for="birthTime">出生時間 <small>（可留空）</small></label>
+              <button type="button" class="shichenBtn" id="shichenToggle">改選十二時辰</button>
+            </div>
+            <input type="time" id="birthTime" />
+            <select id="birthShichen" aria-label="選擇出生時辰" hidden>
+              <option value="">不確定時辰（留空）</option>
+              <option value="00:00">早子時 00:00–01:00</option>
+              <option value="02:00">丑時 01:00–03:00</option>
+              <option value="04:00">寅時 03:00–05:00</option>
+              <option value="06:00">卯時 05:00–07:00</option>
+              <option value="08:00">辰時 07:00–09:00</option>
+              <option value="10:00">巳時 09:00–11:00</option>
+              <option value="12:00">午時 11:00–13:00</option>
+              <option value="14:00">未時 13:00–15:00</option>
+              <option value="16:00">申時 15:00–17:00</option>
+              <option value="18:00">酉時 17:00–19:00</option>
+              <option value="20:00">戌時 19:00–21:00</option>
+              <option value="22:00">亥時 21:00–23:00</option>
+              <option value="23:30">晚子時 23:00–24:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="birthPlace">出發城市 <small>（自動校正真太陽時區）</small></label>
+          <select id="birthPlace">
+            <option value="0">台北 (121.56°E)</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="fieldLabel">你今晚入睡前的狀態（可不選）</span>
+          <div class="chips" id="moodChips">
+            <button class="chip" data-mood="hyper">腦袋停不下來</button>
+            <button class="chip" data-mood="drain">累到快斷電</button>
+            <button class="chip" data-mood="wander">很想換個地方待</button>
+            <button class="chip" data-mood="blank">純粹睡不著逛逛</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="fieldLabel">今晚申報的違禁品（可臨時換）</span>
+          <div class="chips" id="bagChips">
+            <button class="chip on" data-bag="rant">沒講出口的抱怨</button>
+            <button class="chip" data-bag="ex">突然想起來的舊人</button>
+            <button class="chip" data-bag="escape">想逃跑的白日夢</button>
+            <button class="chip" data-bag="weird">洗澡想到的怪點子</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="fieldLabel">性別（排八字大運順逆用）</span>
+          <div class="chips" id="genderChips">
+            <button class="chip on" data-gender="female">女</button>
+            <button class="chip" data-gender="male">男</button>
+          </div>
+        </div>
+        <label class="syncRow" for="syncStudioChk">
+          <input type="checkbox" id="syncStudioChk" checked />
+          <span>順便存到玄樞本機命盤（回主站看八字／塔羅／易經免重打）</span>
+        </label>
+        <div class="regBtns">
+          <button class="bigBtn" id="birthGo">遞交護照・看結果</button>
+          <button class="skipBtn" id="birthSkip">先不填，晚點再說</button>
+        </div>
+        <p class="regNote">出生資料只留在你這台裝置算，不會上傳。<br>判語免費；完整八章通關報告目前限時免費。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 海關入境判決 -->
+  <section class="screen" id="verdictScreen">
+    <div class="sheetInner">
+      <div class="sheetWrap">
+        <div class="screenBackRow"><button class="backPill" id="verdictBack">← 修改出生護照</button></div>
+        <div class="receipt" id="verdictCard" tabindex="-1"></div>
+        <div class="sheetBtns">
+          <button class="bigBtn ticketBtn" id="verdictDeep"><span class="ticketMain">蓋章領八章通關報告</span><span class="ticketStub"><svg class="freeStar" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z" fill="currentColor"/></svg><span>限時免費</span><s aria-label="原價399元">399</s></span></button>
+          <button class="ghostBtn" id="verdictShareBtn">製作登機證圖卡</button>
+          <button class="ghostBtn" id="verdictReceipt">先領精簡存根</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 八章通關報告 -->
+  <section class="screen" id="receiptScreen">
+    <div class="sheetInner">
+      <div class="sheetWrap">
+        <div class="screenBackRow"><button class="backPill" id="receiptBack">← 返回判決</button></div>
+        <div class="receipt" id="receiptCard" tabindex="-1"></div>
+        <div class="sheetBtns">
+          <button class="ghostBtn" id="copyBtn" aria-live="polite">複製通關摘要</button>
+          <button class="ghostBtn" id="shareBtn" style="display:none">製作登機證圖卡</button>
+          <button class="ghostBtn" id="printBtn" style="display:none">列印 / 存成 PDF</button>
+          <button class="ghostBtn" id="downloadBtn" style="display:none">下載完整報告</button>
+          <button class="bigBtn" id="receiptNext">飛回清晨陽台 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 清晨醒來陽台 -->
+  <section class="screen" id="epiScreen">
+    <div class="sheetInner">
+      <div class="sheetWrap">
+        <div class="screenBackRow"><button class="backPill" id="epiBack">← 返回報告</button></div>
+        <p class="epiText">雲層散開，飛行船停回陽台邊。<br>
+        手機顯示 <b>06:13</b>，鬧鐘再響一下就差不多該起床了。<br>
+        口袋裡多了一張蓋完章的登機證，記著昨晚丟掉的事，跟帶回來的東西。<br>
+        今天就這樣吧，早餐記得吃。</p>
+        <div class="receipt" id="epiCard" tabindex="-1"></div>
+        <div class="sheetBtns">
+          <button class="ghostBtn" id="copyEpiBtn" aria-live="polite">複製登機證</button>
+          <button class="ghostBtn" id="epiShareBtn">製作登機證圖卡</button>
+          <button class="ghostBtn" id="downloadEpiBtn" style="display:none">下載完整報告</button>
+          <button type="button" class="ghostBtn" id="epiPassportBtn" style="display:none">看入境護照</button>
+          <button class="ghostBtn" id="epiLobbyBtn">回航廈重逛</button>
+          <button class="ghostBtn" id="againBtn">再搭一班</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 蓋章啟封儀式 -->
+  <div id="ritual" role="dialog" aria-modal="true" aria-labelledby="ritualTitle">
+    <div class="ritualDim"></div>
+    <div class="ritualCard" id="ritualCard" tabindex="-1">
+      <button id="ritualX" aria-label="先回存根查看">×</button>
+      <img id="ritualImg" alt="" decoding="async" />
+      <p class="ritualKicker">海 關 放 行 印 章</p>
+      <h2 id="ritualTitle">蓋個章，準備放行</h2>
+      <p id="ritualText"></p>
+      <button id="sealBtn" aria-label="按下黃銅印章，核准放行">准</button>
+      <p class="ritualHint" id="ritualHint">點一下「准」，就可以看完整八章報告</p>
+      <button class="bigBtn ticketBtn" id="ritualGo"><span class="ticketMain">翻開八章通關報告</span><span class="ticketStub"><span>限時免費</span></span></button>
+      <button class="skipBtn" id="ritualBack">先回精簡存根</button>
+    </div>
+  </div>
+
+  <!-- 夢境入境護照彈窗 -->
+  <div id="passportModal" class="nightModal" role="dialog" aria-modal="true" aria-labelledby="passportTitle">
+    <div class="nightModalDim" id="passportDim"></div>
+    <div class="nightModalCard" id="passportCard" tabindex="-1">
+      <div class="nmHead">
+        <div>
+          <p class="nmKicker">夢 境 入 境 護 照 · 本 機 記 憶</p>
+          <h2 id="passportTitle">你收集的海關紀念章</h2>
+        </div>
+        <button type="button" class="nmClose" id="passportCloseX" aria-label="關閉夢境護照">×</button>
+      </div>
+      <p class="nmLead" id="passportLead">過完一個窗口就能蓋一個動物章。紀錄只存在這台裝置，不會上傳。</p>
+      <div class="passportGrid" id="passportGrid"></div>
+      <div class="passportBonus" id="passportBonus" hidden></div>
+      <div class="nmFoot">
+        <button type="button" class="ghostBtn" id="passportCloseBtn">返回航廈</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分享圖卡彈窗（3 版型） -->
+  <div id="shareModal" class="nightModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="nightModalDim" id="shareDim"></div>
+    <div class="nightModalCard shareCard" id="shareCard" tabindex="-1">
+      <div class="nmHead">
+        <div>
+          <p class="nmKicker">GENSHU · 夢 境 圖 卡</p>
+          <h2 id="shareTitle">印出你的夢境登機證</h2>
+        </div>
+        <button type="button" class="nmClose" id="shareCloseX" aria-label="關閉圖卡視窗">×</button>
+      </div>
+      <div class="shareTabs" role="tablist" aria-label="選擇圖卡版型">
+        <button type="button" class="shareTab on" data-share-tpl="boarding" role="tab" aria-selected="true">登機證 9:16</button>
+        <button type="button" class="shareTab" data-share-tpl="xray" role="tab" aria-selected="false">X 光清單 4:5</button>
+        <button type="button" class="shareTab" data-share-tpl="parallel" role="tab" aria-selected="false">平行宇宙 4:5</button>
+      </div>
+      <div class="sharePreviewWrap">
+        <canvas id="shareCanvas" width="1080" height="1920" aria-label="夢境圖卡預覽"></canvas>
+      </div>
+      <p class="shareHint">圖卡直接在這台裝置畫好，不會上傳。存下來就能丟限動或傳給朋友。</p>
+      <div class="nmFoot shareFoot">
+        <button type="button" class="bigBtn" id="shareDownloadBtn">下載 PNG 圖卡</button>
+        <button type="button" class="ghostBtn" id="shareCloseBtn">關閉返回</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>

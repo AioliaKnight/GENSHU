@@ -1,31 +1,63 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Calendar, Compass, Layers, ShieldAlert, Sparkles } from "lucide-react";
+import { Solar } from "lunar-typescript";
 import type { ZiWeiResult } from "@/lib/types";
 import {
   calculateZiWeiMonthlyHoroscope,
+  type ZiWeiMonthlySlot,
   type ZiWeiSiHuaSchool,
 } from "@/lib/engines/ziweiHoroscopeEngine";
+import { taipeiDateParts } from "@/lib/utils/taipeiTime";
 
 export function ZiWeiMonthlyHoroscopeCard({
   ziwei,
+  gender = "male",
+  activeMonthNumber,
   onSelectPalace,
+  onSelectMonthSlot,
 }: {
   ziwei: ZiWeiResult;
+  gender?: "male" | "female";
+  activeMonthNumber?: number | null;
   onSelectPalace?: (palaceIndex: number) => void;
+  onSelectMonthSlot?: (slot: ZiWeiMonthlySlot | null) => void;
 }) {
-  const [schoolMode, setSchoolMode] = useState<ZiWeiSiHuaSchool>("zhongzhou");
+  const [schoolMode, setSchoolMode] = useState<ZiWeiSiHuaSchool>(
+    ziwei.siHuaSchool === "quanshu" ? "quanshu" : "zhongzhou"
+  );
+  useEffect(() => {
+    setSchoolMode(ziwei.siHuaSchool === "quanshu" ? "quanshu" : "zhongzhou");
+  }, [ziwei.siHuaSchool]);
+
   const horoscope = useMemo(
-    () => calculateZiWeiMonthlyHoroscope(ziwei, "male", schoolMode),
-    [ziwei, schoolMode]
+    () => calculateZiWeiMonthlyHoroscope(ziwei, gender, schoolMode),
+    [ziwei, gender, schoolMode]
   );
-  const [selectedMonth, setSelectedMonth] = useState<number>(() =>
-    Math.min(12, Math.max(1, new Date().getMonth() + 1))
-  );
+
+  // SSR-safe default lunar month (synced on mount via Taipei timezone to avoid hydration mismatch)
+  const [selectedMonth, setSelectedMonth] = useState<number>(1);
+  useEffect(() => {
+    try {
+      const { year, month, day } = taipeiDateParts();
+      const lunarMonth = Math.abs(Solar.fromYmd(year, month, day).getLunar().getMonth());
+      if (lunarMonth >= 1 && lunarMonth <= 12) {
+        setSelectedMonth(lunarMonth);
+      }
+    } catch {
+      // Keep正月 fallback if lunar conversion fails
+    }
+  }, []);
 
   const activeSlot =
     horoscope.months.find((m) => m.month === selectedMonth) || horoscope.months[0];
+
+  const handlePickMonth = (slot: ZiWeiMonthlySlot, focusPalace = true) => {
+    setSelectedMonth(slot.month);
+    if (onSelectMonthSlot) onSelectMonthSlot(slot);
+    if (focusPalace && onSelectPalace) onSelectPalace(slot.palaceIndex);
+  };
 
   const activeSchoolMutagens =
     schoolMode === "zhongzhou"
@@ -133,11 +165,10 @@ export function ZiWeiMonthlyHoroscopeCard({
                   key={item.month}
                   type="button"
                   onClick={() => {
-                    setSelectedMonth(item.month);
                     const slot = horoscope.months.find((m) => m.month === item.month);
-                    if (slot && onSelectPalace) onSelectPalace(slot.palaceIndex);
+                    if (slot) handlePickMonth(slot, true);
                   }}
-                  className={`px-2 py-1 rounded-lg text-[length:var(--type-meta)] font-semibold border transition-all cursor-pointer touch-manipulation ${
+                  className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-[length:var(--type-meta)] font-semibold border transition-all cursor-pointer touch-manipulation ${
                     isCurrent
                       ? schoolMode === "quanshu"
                         ? "pill-indigo border-[var(--accent-indigo)]"
@@ -197,13 +228,12 @@ export function ZiWeiMonthlyHoroscopeCard({
             <button
               key={m.month}
               type="button"
-              onClick={() => {
-                setSelectedMonth(m.month);
-                if (onSelectPalace) onSelectPalace(m.palaceIndex);
-              }}
+              onClick={() => handlePickMonth(m, true)}
               className={`min-h-[84px] rounded-xl p-2.5 text-left border transition-all cursor-pointer touch-manipulation active:scale-[0.98] ${
                 isSel
                   ? "surface-card border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/30"
+                  : activeMonthNumber === m.month
+                  ? "surface-card border-[var(--accent-jade)] ring-1 ring-[var(--accent-jade)]/35"
                   : m.hasSchoolDiff
                   ? schoolMode === "quanshu"
                     ? "surface-elevated border-[var(--accent-indigo)]/50 hover:border-[var(--accent-indigo)]"
@@ -305,16 +335,27 @@ export function ZiWeiMonthlyHoroscopeCard({
             {activeSlot.classicalNote}
           </p>
         )}
-        {onSelectPalace && (
-          <button
-            type="button"
-            onClick={() => onSelectPalace(activeSlot.palaceIndex)}
-            className="inline-flex items-center gap-1 text-[length:var(--type-meta)] font-semibold tone-gold hover:underline cursor-pointer"
-          >
-            <Compass className="w-3 h-3" />
-            於上方命盤高亮【{activeSlot.palaceName}】
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          {onSelectPalace && (
+            <button
+              type="button"
+              onClick={() => handlePickMonth(activeSlot, true)}
+              className="min-h-[40px] px-3 rounded-full pill-jade inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer touch-manipulation"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              於上方命盤標記【{activeSlot.monthLabel}・{activeSlot.palaceName}】
+            </button>
+          )}
+          {activeMonthNumber != null && onSelectMonthSlot && (
+            <button
+              type="button"
+              onClick={() => onSelectMonthSlot(null)}
+              className="min-h-[40px] px-3 rounded-full btn-secondary text-xs font-semibold cursor-pointer touch-manipulation"
+            >
+              清除盤面月命標記
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

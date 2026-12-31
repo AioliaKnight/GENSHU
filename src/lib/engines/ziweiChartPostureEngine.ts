@@ -9,7 +9,10 @@
  */
 
 import type { ZiWeiPalaceView, ZiWeiResult } from "../types";
-import { analyzeZiWeiFlyingStarMaster } from "./ziweiFlyingStarMasterEngine";
+import {
+  analyzeZiWeiFlyingStarMaster,
+  type ZiWeiFlyingStarMasterReport,
+} from "./ziweiFlyingStarMasterEngine";
 import { formatZiWeiPalaceName } from "../data/ziweiSynthesisDB";
 
 export interface ZiWeiAxisDiagnostic {
@@ -206,14 +209,17 @@ function classifyMacroArchetype(ziwei: ZiWeiResult): ZiWeiChartPostureReport["ar
   }
   return {
     name: "多元複合星系盤局",
-    classicalBasis: "中州派星系論：「星曜無絕對吉凶，貴在三方中和、得運而發。」",
+    classicalBasis: "中州派星系論：「星曜無絕對順逆，貴在三方中和、得運而發。」",
     tempoTag: "剛柔並濟・跨界整合",
     summary: "命宮三方星曜兼具多維特質，能依不同大限與環境切換攻守姿態，在跨領域整合角色上具獨特優勢。",
     strategy: "依當前十年大限主星鎖定階段主軸，順應當運強宮發力、避開煞忌疊加區即可穩步上行。",
   };
 }
 
-export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureReport {
+export function analyzeZiWeiChartPosture(
+  ziwei: ZiWeiResult,
+  precomputedFlyingMaster?: ZiWeiFlyingStarMasterReport
+): ZiWeiChartPostureReport {
   const archetype = classifyMacroArchetype(ziwei);
 
   // 1. LaiYin Palace (欽天四化來因宮)
@@ -319,7 +325,7 @@ export function analyzeZiWeiChartPosture(ziwei: ZiWeiResult): ZiWeiChartPostureR
   const tensionAxis = sortedAxes[sortedAxes.length - 1].label;
 
   // 4. Current Decadal × Yearly Tactical Posture
-  const masterFly = analyzeZiWeiFlyingStarMaster(ziwei);
+  const masterFly = precomputedFlyingMaster ?? analyzeZiWeiFlyingStarMaster(ziwei);
   const highJiOverlays = masterFly.layeredOverlays.filter((o) => o.severity === "高壓疊忌");
   const doubleLuOverlays = masterFly.layeredOverlays.filter((o) => o.severity === "雙祿共振");
   const pressure = ziwei.targetYearInfo.pressureScore;
