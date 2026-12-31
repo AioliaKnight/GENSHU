@@ -376,7 +376,7 @@
       if (hint) hint.style.display = "block";
       var i = 0;
       typingTimer = setInterval(function () {
-        i += 2;
+        i += 1;
         if (i >= text.length) {
           clearInterval(typingTimer);
           lineEl.textContent = text;
@@ -386,7 +386,7 @@
         } else {
           lineEl.textContent = text.slice(0, i);
         }
-      }, 22);
+      }, 30);
     }
 
     function renderScene() {
