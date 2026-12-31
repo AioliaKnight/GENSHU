@@ -144,12 +144,12 @@ import { GENE_KEYS_64_DB } from "./geneKeys64DB";
 import { ELDER_FUTHARK_24 } from "./runesElderFutharkDB";
 import { QIZHENG_ELEVEN_STARS_DB, QIZHENG_CANON_RULES_12_DB } from "./qizhengSiyuCanonDB";
 import { YANGGONG_NINE_STAR_DRAGONS_DB, YANGGONG_LANDFORM_RULES_12_DB } from "./fengShuiYangGongCanonDB";
-import { LIUYAO_YONGSHEN_15_DB, LIUYAO_SIX_SPIRITS_12_DB, LIUYAO_IRON_RULES_12_DB } from "./liuyaoNajiaCanonDB";
+import { LIUYAO_YONGSHEN_15_DB, LIUYAO_SIX_SPIRITS_12_DB, LIUYAO_IRON_RULES_12_DB, LIUYAO_EVERYDAY_CASES_12_DB } from "./liuyaoNajiaCanonDB";
 import { VEDIC_DIVISIONAL_CHARTS_12_DB, VEDIC_BHAVA_STRENGTH_12_DB } from "./vedicDivisionalShadbalaDB";
 import { VEDIC_TARABALA_9_DB, VEDIC_CHANDRABALA_12_DB, VEDIC_PANCHANG_HORA_7_DB } from "./vedicTarabalaMuhurthaDB";
 import { ZODIACAL_RELEASING_12_SIGNS_DB, ZODIACAL_RELEASING_CONCEPTS_8_DB } from "./hellenisticZodiacalReleasingDB";
 import { HD_TWELVE_PROFILES_DEEP_DB, HD_CIRCUITRY_7_DB, HD_VARIABLES_CORE_8_DB } from "./humanDesignLinesAndVariablesDB";
-import { TAROT_COURT_ARCHETYPES_16_DB, TAROT_ELEMENTAL_DIGNITIES_12_DB } from "./tarotCourtAndSpreadArchetypesDB";
+import { TAROT_COURT_ARCHETYPES_16_DB, TAROT_ELEMENTAL_DIGNITIES_12_DB, TAROT_PAIR_CHEMISTRY_12_DB } from "./tarotCourtAndSpreadArchetypesDB";
 import { BAZI_TEN_ORTHODOX_PATTERNS_DB, BAZI_SPECIAL_PATTERNS_10_DB } from "./baziGejuAndYongShenCasesDB";
 import { GLOSSARY_LIST } from "../glossary";
 import { PLAIN_TERM_DICTIONARY } from "../plainGuides";
@@ -1264,6 +1264,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     if (
       ls.stage.includes(q) ||
       ls.classicalVerse.includes(q) ||
+      ls.everydayMetaphor.includes(q) ||
       ls.dayBranchInsight.includes(q) ||
       ls.citation.includes(q) ||
       q.includes("十二長生")
@@ -1273,7 +1274,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         source: `${ls.citation} · ${ls.energyTier}`,
         title: `十二長生・${ls.stage}`,
         subtitle: ls.classicalVerse,
-        snippet: `${ls.dayBranchInsight} ▸ ${ls.actionTip}`,
+        snippet: `${ls.everydayMetaphor} ${ls.dayBranchInsight} ▸ ${ls.actionTip}`,
         targetTab: "jiazi",
       });
     }
@@ -2791,6 +2792,28 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
     }
   }
 
+  for (const row of LIUYAO_EVERYDAY_CASES_12_DB) {
+    if (
+      row.topic.includes(q) ||
+      row.yongShen.includes(q) ||
+      row.everydayMetaphor.includes(q) ||
+      row.plainVerdict.includes(q) ||
+      q.includes("六爻") ||
+      q.includes("問事") ||
+      q.includes("案例") ||
+      q.includes("實戰")
+    ) {
+      hits.push({
+        id: `lyc-${row.ruleId}`,
+        source: row.citation,
+        title: `六爻日常 · ${row.topic}（用神：${row.yongShen}）`,
+        subtitle: row.everydayMetaphor,
+        snippet: `${row.plainVerdict} ${row.checkpoint}`,
+        targetTab: "iching",
+      });
+    }
+  }
+
   for (const row of VEDIC_DIVISIONAL_CHARTS_12_DB) {
     if (
       row.vargaCode.toLowerCase().includes(q) ||
@@ -2842,6 +2865,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
       row.enName.toLowerCase().includes(q) ||
       row.doubleElement.toLowerCase().includes(q) ||
       row.archetypeTitle.includes(q) ||
+      row.everydayMetaphor.includes(q) ||
       row.coreTrait.includes(q) ||
       row.shadowLoop.includes(q) ||
       q.includes("宮廷牌") ||
@@ -2855,7 +2879,7 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         source: row.citation,
         title: `塔羅宮廷 · ${row.zhName}（${row.archetypeTitle}）`,
         subtitle: `${row.enName} · ${row.doubleElement}`,
-        snippet: `${row.coreTrait} ${row.careerAndAction}`,
+        snippet: `${row.everydayMetaphor} ${row.coreTrait} ${row.careerAndAction}`,
         targetTab: "tarot78",
       });
     }
@@ -2876,6 +2900,27 @@ export function searchUnifiedKnowledge(rawQuery: string, limit = 18): UnifiedSea
         title: `塔羅元素尊貴 · ${row.pairLabel}`,
         subtitle: `${row.interaction} · ${row.classicalPrinciple}`,
         snippet: `${row.plainReading} ${row.spreadTip}`,
+        targetTab: "tarot78",
+      });
+    }
+  }
+
+  for (const row of TAROT_PAIR_CHEMISTRY_12_DB) {
+    if (
+      row.pairTitle.includes(q) ||
+      row.cardsInvolved.includes(q) ||
+      row.everydayMetaphor.includes(q) ||
+      row.plainReading.includes(q) ||
+      q.includes("雙牌") ||
+      q.includes("牌組互動") ||
+      q.includes("塔羅互動")
+    ) {
+      hits.push({
+        id: `tpair-${row.ruleId}`,
+        source: row.citation,
+        title: `塔羅雙牌互動 · ${row.pairTitle}（${row.cardsInvolved}）`,
+        subtitle: row.everydayMetaphor,
+        snippet: `${row.plainReading} ${row.actionCue}`,
         targetTab: "tarot78",
       });
     }

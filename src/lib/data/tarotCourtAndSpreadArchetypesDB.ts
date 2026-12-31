@@ -13,10 +13,21 @@ export interface TarotCourtArchetypeEntry {
   doubleElement: string;
   archetypeTitle: string;
   citation: string;
+  everydayMetaphor: string;
   coreTrait: string;
   relationalMirror: string;
   shadowLoop: string;
   careerAndAction: string;
+}
+
+export interface TarotPairChemistryEntry {
+  ruleId: string;
+  pairTitle: string;
+  cardsInvolved: string;
+  citation: string;
+  everydayMetaphor: string;
+  plainReading: string;
+  actionCue: string;
 }
 
 export interface TarotElementalDignityRule {
@@ -38,6 +49,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "火中之土（Earth of Fire）",
     archetypeTitle: "點火試探者",
     citation: "《黃金黎明 Book T・權杖宮廷》",
+    everydayMetaphor: "像剛拿到露營燈就迫不及待想搭帳篷的新手，熱度滿點、先試再說。",
     coreTrait: "帶著剛萌芽的熱情與好奇心，願意先用最小實驗把靈感落地測試。",
     relationalMirror: "互動充滿新鮮感與即時回饋，需要空間探索而不喜被冗長規條束縛。",
     shadowLoop: "三分鐘熱度、開了太多頭卻在遇到細節摩擦時轉身去追下一個亮點。",
@@ -51,8 +63,9 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "火中之火（Fire of Fire）",
     archetypeTitle: "破局先鋒",
     citation: "《黃金黎明 Book T・權杖宮廷》",
+    everydayMetaphor: "像綠燈一亮就搶第一個踩油門的跑車，爆發力超強，轉彎記得補煞車。",
     coreTrait: "行動速度極快、感染力強，擅長打破僵局與點燃團隊士氣。",
-    relationalMirror: "熱情直白、敢愛敢衝，但當雙方節奏不一致時容易显得急躁。",
+    relationalMirror: "熱情直白、敢愛敢衝，但當雙方節奏不一致時容易顯得急躁。",
     shadowLoop: "只顧加速卻忽略煞車與補給線，衝過頭才發現預算或體力見底。",
     careerAndAction: "把你的高動能用在攻克最難的第一關，同時指派檢查點確保後段收口。",
   },
@@ -64,6 +77,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "火中之水（Water of Fire）",
     archetypeTitle: "自信磁場主導者",
     citation: "《黃金黎明 Book T・權杖宮廷》",
+    everydayMetaphor: "像聚會裡不必搶麥克風、一進門就讓人感覺暖烘烘又很有主見的主辦人。",
     coreTrait: "兼具溫暖魅力與篤定自信，不靠大聲壓制就能自然成為全場核心。",
     relationalMirror: "大方真誠且欣賞彼此獨立，厭惡陰鬱試探與被動情緒勒索。",
     shadowLoop: "過度在意被看見或掌控場面，累了卻仍硬撐表現出無懈可擊。",
@@ -77,6 +91,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "火中之風（Air of Fire）",
     archetypeTitle: "願景統帥",
     citation: "《黃金黎明 Book T・權杖宮廷》",
+    everydayMetaphor: "像已經畫好路線圖的登山領隊，眼睛盯著山頂、腳步敢授權給隊友。",
     coreTrait: "能把熱情拉高成策略藍圖，擅長授權、號召資源並扛下最終方向責任。",
     relationalMirror: "重承諾、有格局，喜歡跟有共同目標的夥伴並肩前行。",
     shadowLoop: "過度相信自己的直覺而忽略細節回報，對反對意見顯得不耐煩。",
@@ -90,6 +105,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "水中之土（Earth of Water）",
     archetypeTitle: "敏感靈感接收器",
     citation: "《黃金黎明 Book T・聖杯宮廷》",
+    everydayMetaphor: "像突然傳一首剛好對味老歌給你的朋友，溫柔不打擾卻把你拉回真實心情。",
     coreTrait: "直覺細膩、富有想像力，常在不經意的日常畫面裡收到溫柔線索。",
     relationalMirror: "溫和真誠、重視情感安全感，願意用小小善意破冰修復氣氛。",
     shadowLoop: "過度解讀別人的表情或語氣，把未經證實的委屈往心裡堆。",
@@ -103,6 +119,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "水中之火（Fire of Water）",
     archetypeTitle: "美學與理想追求者",
     citation: "《黃金黎明 Book T・聖杯宮廷》",
+    everydayMetaphor: "像帶著手工花束敲門的咖啡師，氛圍拉滿，記得也帶一份清楚的行事曆。",
     coreTrait: "以審美、信念與情感共鳴為驅動力，擅長營造打動人心的敘事與氛圍。",
     relationalMirror: "浪漫體貼、擅長傾聽，重視精神契合勝過冰冷條件交換。",
     shadowLoop: "愛上理想化的投射而非眼前的真實條件，遇到現實枯燥期容易抽離。",
@@ -116,6 +133,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "水中之水（Water of Water）",
     archetypeTitle: "深層共情容器",
     citation: "《黃金黎明 Book T・聖杯宮廷》",
+    everydayMetaphor: "像深夜替你泡好熱可可、一句催促都不講就先安靜陪你坐十分鐘的知己。",
     coreTrait: "極具同理心與洞察力，能讀懂潛台詞並提供讓人卸下防備的穩定陪伴。",
     relationalMirror: "溫柔而有深度，但若沒守住情緒界線，很容易把別人的焦慮吸進自己身體裡。",
     shadowLoop: "習慣先照顧所有人感受而壓抑自身需求，累積久了突然選擇沉默抽離。",
@@ -129,6 +147,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "水中之風（Air of Water）",
     archetypeTitle: "情緒定錨大師",
     citation: "《黃金黎明 Book T・聖杯宮廷》",
+    everydayMetaphor: "像大雷雨時依舊穩穩播報路況的老船長，心裡有溫度、手上不慌亂。",
     coreTrait: "在風浪中央仍能保持慈悲與冷靜，懂得安撫人心同時做出穩重裁斷。",
     relationalMirror: "可靠、有包容度、不輕易情緒失控，是團隊與親密關係裡的定海神針。",
     shadowLoop: "過度習慣壓住波瀾而不願露出脆弱，讓身邊的人誤以為你不需要被照顧。",
@@ -142,6 +161,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "風中之土（Earth of Air）",
     archetypeTitle: "敏銳情報偵察員",
     citation: "《黃金黎明 Book T・寶劍宮廷》",
+    everydayMetaphor: "像買東西前先把評論區拉到底的偵探，眼神超快，記得也確認一下來源。",
     coreTrait: "觀察迅速、求知欲強，能第一時間察覺邏輯漏洞與市場風向變化。",
     relationalMirror: "喜歡智性對談與直球提問，但防備心重時容易語帶試探。",
     shadowLoop: "蒐集過量資訊卻遲遲不表態，或因一時嘴快講出傷人但未經核實的話。",
@@ -155,6 +175,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "風中之火（Fire of Air）",
     archetypeTitle: "銳利論辯劍客",
     citation: "《黃金黎明 Book T・寶劍宮廷》",
+    everydayMetaphor: "像兩句話就切掉會議廢話的快刀手，效率一流，但收刀時別劃傷隊友。",
     coreTrait: "思維切入極快、言辭俐落，能迅速砍掉冗餘前提直指核心真相。",
     relationalMirror: "欣賞坦率與高效率，最怕曖昧拖延與逃避問題。",
     shadowLoop: "贏了道理卻輸掉合作氣氛，過快下結論而漏掉人的感受成本。",
@@ -168,6 +189,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "風中之水（Water of Air）",
     archetypeTitle: "清醒邊界裁決者",
     citation: "《黃金黎明 Book T・寶劍宮廷》",
+    everydayMetaphor: "像一看合約就知道哪條有貓膩的資深顧問，清醒又講理、絕不隨便妥協。",
     coreTrait: "歷練過後仍保有清澈理智與高標準界線，不被情緒話術或糖衣迷惑。",
     relationalMirror: "重誠實、重分寸、尊重彼此獨立，寧缺勿濫也不委屈湊合。",
     shadowLoop: "用過度冷靜築起厚牆，把真心想靠近的善意也一起擋在門外。",
@@ -181,6 +203,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "風中之風（Air of Air）",
     archetypeTitle: "制度與邏輯仲裁官",
     citation: "《黃金黎明 Book T・寶劍宮廷》",
+    everydayMetaphor: "像把複雜爭執排成對照表、依證據拍板定案的總審計官，冷靜而公正。",
     coreTrait: "以原則、證據與長遠結構做判斷，具備高階策略視角與專業公信力。",
     relationalMirror: "講信用、重約定，溝通偏重理性拆解，較少流露戲劇化情緒。",
     shadowLoop: "把一切關係都當成是非題審判，忽略人情彈性與當下的真實處境。",
@@ -194,6 +217,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "土中之土（Earth of Earth）",
     archetypeTitle: "踏實學徒",
     citation: "《黃金黎明 Book T・錢幣宮廷》",
+    everydayMetaphor: "像每天固定存零錢又練滿三十分鐘筆記的實習生，看起來慢、後勁超驚人。",
     coreTrait: "專注把一門實用技能或理財習慣從零練到純熟，不求浮誇但求真本事。",
     relationalMirror: "慢熱卻可靠，表達重視的方式是準時赴約與實際幫忙。",
     shadowLoop: "因擔心準備不夠完美而過度拖延起跑，錯過邊做邊學的時機。",
@@ -207,6 +231,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "土中之火（Fire of Earth）",
     archetypeTitle: "耐力工匠",
     citation: "《黃金黎明 Book T・錢幣宮廷》",
+    everydayMetaphor: "像開了十年準點發車的老派區間車，風雨無阻、把每一件承諾穩穩送到。",
     coreTrait: "極具續航力與責任感，能日復一日把枯燥卻關鍵的流程做到滿分。",
     relationalMirror: "穩定、忠誠、說到做到，提供極高安全感，但較不習慣臨時變卦。",
     shadowLoop: "陷入慣性舒適圈與過度固執，對環境轉變反應偏慢。",
@@ -220,6 +245,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "土中之水（Water of Earth）",
     archetypeTitle: "豐盛管家與滋養者",
     citation: "《黃金黎明 Book T・錢幣宮廷》",
+    everydayMetaphor: "像把家裡冰箱、預算與燈光都打理得讓人一進門就想深呼吸的溫暖管家。",
     coreTrait: "善於把資源、空間與生活照顧得井然有序又溫暖從容，兼顧務實與質感。",
     relationalMirror: "務實疼惜、懂得經營日常儀式感，讓人待在你身邊就覺得安心踏實。",
     shadowLoop: "把過多瑣碎家務與團隊行政全攬在身上，忙到忘記替自己留白休息。",
@@ -233,6 +259,7 @@ export const TAROT_COURT_ARCHETYPES_16_DB: readonly TarotCourtArchetypeEntry[] =
     doubleElement: "土中之風（Air of Earth）",
     archetypeTitle: "長期資產建構者",
     citation: "《黃金黎明 Book T・錢幣宮廷》",
+    everydayMetaphor: "像早已鋪好三層護城河的穩健掌櫃，出手不吵不鬧、一落子就能撐十年。",
     coreTrait: "沉穩大氣、深諳複利與風險控制，能把專業信用轉化為穩固的事業版圖。",
     relationalMirror: "給出實質保障與長期承諾，以行動與擔當證明份量。",
     shadowLoop: "過度以帳面得失或控制感衡量一切，抗拒嘗試看似不確定的新事物。",
@@ -348,5 +375,117 @@ export const TAROT_ELEMENTAL_DIGNITIES_12_DB: readonly TarotElementalDignityRule
     classicalPrinciple: "大牌顯露深層人生課題與轉折節點，小牌呈現日常操作手段與可控調整。",
     plainReading: "當牌陣出現多張大牌，代表此事牽動長期價值觀與定位轉換，宜放慢腳步慎重以對。",
     spreadTip: "大牌定方向原則，小牌定本週具體動作，兩層分讀就不易被短期情緒帶偏。",
+  },
+];
+
+/** 塔羅雙牌互動化學反應十二組（視覺觀察法 × 生活隱喻） */
+export const TAROT_PAIR_CHEMISTRY_12_DB: readonly TarotPairChemistryEntry[] = [
+  {
+    ruleId: "TP-01",
+    pairTitle: "出發前先看裝備",
+    cardsInvolved: "愚者 × 錢幣八",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像背著小背包想環島，先學好換內胎跟看懂地圖再上路，玩得自由又不怕半路顧路。",
+    plainReading: "靈感與膽量已經到位，但這次不是裸辭豪賭，而是邊保持好奇心、邊把一門基本功練穩。",
+    actionCue: "先寫下你願意投入的試錯預算與三個月基本功清單，再出發。",
+  },
+  {
+    ruleId: "TP-02",
+    pairTitle: "把願景落到桌上",
+    cardsInvolved: "魔術師 × 皇帝",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像桌上擺滿好食材（魔術師）又拿到乾淨食譜與爐火（皇帝），一道招牌菜就真的端得上桌。",
+    plainReading: "資源、技能與執行紀律同時在場，只要把創意收束成清楚規則與分工，就能做出代表作。",
+    actionCue: "替本週最有把握的構想寫下負責人、截止日與驗收標準。",
+  },
+  {
+    ruleId: "TP-03",
+    pairTitle: "安靜聽完再決定",
+    cardsInvolved: "女祭司 × 寶劍二",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像關掉電視靜坐十分鐘，才聽見冰箱裡那杯氣泡水還在嘶嘶響——答案其實早就在你心裡。",
+    plainReading: "表面看起來像卡在兩難，實質上是資訊雜訊太多遮住了原本清澈的直覺。",
+    actionCue: "今天先暫停搜集新意見，留二十分鐘無螢幕散步再回頭看選項。",
+  },
+  {
+    ruleId: "TP-04",
+    pairTitle: "照耀也要留呼吸",
+    cardsInvolved: "太陽 × 聖杯四",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像晴天桌上放了三杯好喝的飲料卻一直提不起勁伸手，其實是累了或挑錯口味。",
+    plainReading: "外在條件與機會明明不錯，但內心對現有劇本有點審美疲勞，需要重新確認自己真正想要的。",
+    actionCue: "別急著逼自己立刻開心，先挑一件今天唯一真正讓你感興趣的小事去做。",
+  },
+  {
+    ruleId: "TP-05",
+    pairTitle: "鬆手才有新空間",
+    cardsInvolved: "死神 × 聖杯王牌",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像把穿不下的舊鞋清出玄關，門一打開才發現快遞早就把舒服的新球鞋送到門口。",
+    plainReading: "某個舊模式或耗神關係正走到自然句點，清爽收尾才能接住下一份更真誠的情感與新機會。",
+    actionCue: "先完成一個具體的告別動作（退群、整理舊物或說清立場），再迎接新邀約。",
+  },
+  {
+    ruleId: "TP-06",
+    pairTitle: "急衝與煞車合作",
+    cardsInvolved: "戰車 × 節制",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像開長途高速公路，油門穩穩踩、水杯不灑出來，反而比急煞急衝更快到達目的地。",
+    plainReading: "這段時間既有明確企圖心，也必須調整生活與資源的配速，避免衝太猛在終點前斷電。",
+    actionCue: "把本週衝刺任務與固定修復時段同時寫進行事曆，缺一不可。",
+  },
+  {
+    ruleId: "TP-07",
+    pairTitle: "看清繩子其實很鬆",
+    cardsInvolved: "惡魔 × 力量",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像以為自己被死死綁在椅子上，低頭一看只是鞋帶鬆鬆勾到椅腳——溫柔解開就能起身。",
+    plainReading: "令人糾結的習慣、執念或人際牽扯，未必靠硬碰硬對抗，而是用穩定自我覺察一點一點拿回主導權。",
+    actionCue: "觀察觸發你焦慮或衝動的那一秒，先深呼吸五次再決定要不要照舊反應。",
+  },
+  {
+    ruleId: "TP-08",
+    pairTitle: "風浪後先點燈",
+    cardsInvolved: "高塔 × 星星",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像暴雨停電後先點起一盞小夜燈，屋子雖然要重新收拾，但星空反而比平時亮十倍。",
+    plainReading: "突如其來的變動確實讓人錯愕，但它震落的是早就搖晃的舊框架，後方已露出新的長期希望。",
+    actionCue: "先整理眼下還能掌控的三件小事，給自己一點修復時間再重排藍圖。",
+  },
+  {
+    ruleId: "TP-09",
+    pairTitle: "熱鬧後需要獨處",
+    cardsInvolved: "聖杯三 × 隱者",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像剛辦完超嗨的聚會回家，洗完熱水澡一個人泡杯無糖茶，心才真正靜下來消化喜悅。",
+    plainReading: "這局提醒你在人際互動與自我沉澱之間切換比例，既有人陪伴支持，也需要關上門整理想法。",
+    actionCue: "聚會結束後替自己留一個安靜的隔天早晨，把別人的聲音過濾回自己的節奏。",
+  },
+  {
+    ruleId: "TP-10",
+    pairTitle: "想法跑太快先落地",
+    cardsInvolved: "權杖騎士 × 錢幣騎士",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像一位點子超多的企劃搭上一位超會排時程的製作人，一個衝前鋒、一個穩後防。",
+    plainReading: "牌面同時召喚速度與耐力：開局要果斷點火，後續交付則需要像老工匠一樣踏實檢查每個細節。",
+    actionCue: "用四十八小時啟動初版，再用固定每週檢核把它打磨到可以穩定交貨。",
+  },
+  {
+    ruleId: "TP-11",
+    pairTitle: "把擔心攤在燈下",
+    cardsInvolved: "月亮 × 寶劍王牌",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像半夜把衣架上的外套看成黑影，開燈走近一看就笑出來——把事實寫清楚，想像就散了。",
+    plainReading: "目前的不安大多源自資訊模糊與腦補推演，只要直接問清楚一個關鍵事實，局勢立刻明朗。",
+    actionCue: "寫下「已知事實」與「我的猜測」兩欄，只針對事實那欄採取行動。",
+  },
+  {
+    ruleId: "TP-12",
+    pairTitle: "公平交換才有長久",
+    cardsInvolved: "正義 × 錢幣六",
+    citation: "《偉特塔羅畫面觀察法》",
+    everydayMetaphor: "像跟好朋友輪流請喝咖啡，不必拿計算機算到一塊錢，但大家心裡都感覺彼此有來有往。",
+    plainReading: "關係或合作的關鍵在於資源、時間與情緒投入是否雙向對等，長期單向硬撐一定會失衡。",
+    actionCue: "重新盤點這段合作或關係裡各自付出了什麼，把期待大方講在檯面上。",
   },
 ];

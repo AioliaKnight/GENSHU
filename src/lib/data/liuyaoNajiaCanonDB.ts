@@ -393,3 +393,138 @@ export const LIUYAO_IRON_RULES_12_DB: readonly LiuYaoIronRule[] = [
     actionTip: "把等待化為主動節點管理：在關鍵時間窗前完成準備，屆時順勢敲門。",
   },
 ];
+
+export interface LiuYaoEverydayCase {
+  ruleId: string;
+  topic: string;
+  yongShen: "父母" | "兄弟" | "官鬼" | "妻財" | "子孫";
+  citation: string;
+  classicalRule: string;
+  everydayMetaphor: string;
+  plainVerdict: string;
+  checkpoint: string;
+}
+
+/** 六爻現代日常十二問白話實戰案庫（參考先排盤→再核盤→白話斷事工作流） */
+export const LIUYAO_EVERYDAY_CASES_12_DB: readonly LiuYaoEverydayCase[] = [
+  {
+    ruleId: "LY-C01",
+    topic: "轉職談薪",
+    yongShen: "官鬼",
+    citation: "《增刪卜易・求名章》",
+    classicalRule: "官鬼旺相生世、父母文書不空，職位與條件皆可實質落袋。",
+    everydayMetaphor: "像換跑道先確認新鞋子合不合腳，再看操場照明夠不夠亮——薪水數字只是鞋帶，職權範圍才是鞋底。",
+    plainVerdict: "官鬼生世且父母（錄取信）不逢空破時，勇敢談出市場行情；若父母逢空，口頭承諾先別當真。",
+    checkpoint: "等書面 offer 列清底薪、試用期考核與獎金算法，再向原公司提離職。",
+  },
+  {
+    ruleId: "LY-C02",
+    topic: "合夥分潤",
+    yongShen: "妻財",
+    citation: "《卜筮正宗・求財章》",
+    classicalRule: "世應相生且妻財旺而兄弟靜，合作能生財而不易起爭執。",
+    everydayMetaphor: "像兩個人一起開攤賣鹽酥雞，油鍋還沒熱就得先講好誰顧攤、誰採買、打烊怎麼分桶裡的零錢。",
+    plainVerdict: "財爻旺又無兄弟爻發動劫分時，最適合推進；若兄弟動旺，帳目與股權比例務必先寫清楚。",
+    checkpoint: "啟動前把出資額、退場贖回機制與每週工時分工寫成一頁共識單。",
+  },
+  {
+    ruleId: "LY-C03",
+    topic: "曖昧進退",
+    yongShen: "妻財",
+    citation: "《增刪卜易・婚姻章》",
+    classicalRule: "世應相合且用神不逢沖破，雙方意願對齊；逢空則一方仍在觀望。",
+    everydayMetaphor: "像丟球過去看對方怎麼接——一直原地撿球會很累，有來有往才叫做對接。",
+    plainVerdict: "世應有情且用神旺相，可以主動丟個明確約會邀請；若應爻逢空，先留一點體面距離讓彼此沉澱。",
+    checkpoint: "用一次具體邀約測試互動溫度，比起半夜反覆猜訊息已讀意義更省心。",
+  },
+  {
+    ruleId: "LY-C04",
+    topic: "租屋買房",
+    yongShen: "父母",
+    citation: "《卜筮正宗・家宅章》",
+    classicalRule: "父母爻安靜旺相、青龍臨宅，居住環境與產權手續穩妥。",
+    everydayMetaphor: "像挑一件每天要穿十小時的外套，裝潢漂不漂亮是領口，採光通風與漏水問題才是保暖層。",
+    plainVerdict: "父母爻得日月生扶且無官鬼動剋，適合推進簽約；若逢白虎或旬空，要特別留意管線修繕與合約押金條款。",
+    checkpoint: "不同時段（早上與雨後傍晚）各看屋一次，核對噪音、濕氣與社區管委會紀錄。",
+  },
+  {
+    ruleId: "LY-C05",
+    topic: "考證申學",
+    yongShen: "父母",
+    citation: "《增刪卜易・科舉章》",
+    classicalRule: "父母與官鬼並旺生世，臨朱雀或青龍，筆試面試皆有發揮。",
+    everydayMetaphor: "像煮一鍋高湯，臨考前狂塞新材料只會濁掉，先把核心骨頭熬清亮，上桌才喝得到功夫。",
+    plainVerdict: "用神旺而無財爻動剋時，實力容易正常發揮；若財爻發動，代表外務分心，須刻意砍掉雜事。",
+    checkpoint: "最後兩週停止買新參考書，改做考古題錯題複習與模擬作息。",
+  },
+  {
+    ruleId: "LY-C06",
+    topic: "接案報價",
+    yongShen: "妻財",
+    citation: "《卜筮正宗・交易章》",
+    classicalRule: "子孫（源頭）生妻財、應爻生世，客戶爽快且修改成本可控。",
+    everydayMetaphor: "像幫客人客製生日蛋糕，不先說清楚幾吋、能改幾次奶油配色，最後一定做到通宵又沒賺頭。",
+    plainVerdict: "妻財得子孫生扶時可穩守報價；若遇勾陳或伏吟，代表對方預算來回猶豫，報價應分段收款。",
+    checkpoint: "合約明訂修改次數上限、頭期訂金與驗收延遲處理方式。",
+  },
+  {
+    ruleId: "LY-C07",
+    topic: "小額試單",
+    yongShen: "妻財",
+    citation: "《增刪卜易・財物章》",
+    classicalRule: "妻財持世且不空破、忌神安靜，小規模進場回饋清楚。",
+    everydayMetaphor: "像進餐廳先點一道小菜試口味，好吃再加點整桌，既享受新鮮感又不怕踩雷浪費整頓預算。",
+    plainVerdict: "用神旺相但處初動階段，適合拿可承受的小部位試跑驗證；切忌因為一時亢奮就把底倉全押。",
+    checkpoint: "下單前先寫下「賺多少收割、虧多少停手」，觸發條件立刻照表執行。",
+  },
+  {
+    ruleId: "LY-C08",
+    topic: "出差遠行",
+    yongShen: "子孫",
+    citation: "《卜筮正宗・出行章》",
+    classicalRule: "子孫旺相而無騰蛇白虎交疊，行程順暢、平安收穫。",
+    everydayMetaphor: "像收拾登機箱，預留兩成空間給意外伴手禮與塞車緩衝，整趟旅程就從容得多。",
+    plainVerdict: "子孫爻解憂護身，旺則一路順風；若逢驛馬沖動或朱雀口舌，班機銜接與證件備份多檢查一遍。",
+    checkpoint: "提早確認保險、離線地圖與行程備案，把關鍵聯絡資訊留給信任的人。",
+  },
+  {
+    ruleId: "LY-C09",
+    topic: "專案救火",
+    yongShen: "子孫",
+    citation: "《增刪卜易・避患章》",
+    classicalRule: "子孫動能制官鬼，代表抓到問題根因、壓力得以鬆開。",
+    everydayMetaphor: "像廚房冒煙先關瓦斯開窗，不是先拍照討論誰忘記轉小火——止血之後再來開檢討會。",
+    plainVerdict: "子孫旺相時，果斷砍掉次要功能先保主線交付；若官鬼太旺，主動請求主管協助調度人手。",
+    checkpoint: "把眼前的亂象寫成「今天必須止血的一件事」與「明天才修的兩件事」。",
+  },
+  {
+    ruleId: "LY-C10",
+    topic: "催收款項",
+    yongShen: "妻財",
+    citation: "《卜筮正宗・追債章》",
+    classicalRule: "妻財旺相逢合、應爻生世，款項有機會在協商節點收回。",
+    everydayMetaphor: "像提醒朋友還借走的外套，直接給個具體時間地點（「這週五午休順路拿」），比天天暗示有效十倍。",
+    plainVerdict: "財爻不逢空破且逢沖開日，適合明確發出請款紀錄；若遇玄武暗耗，改採書面分期確認較穩妥。",
+    checkpoint: "保留往來發票、對話與交付證明，設定分期金額與自動提醒日。",
+  },
+  {
+    ruleId: "LY-C11",
+    topic: "副業試水",
+    yongShen: "子孫",
+    citation: "《增刪卜易・創業求財章》",
+    classicalRule: "子孫為財之源、臨青龍或旺相，代表市場接受度與延展性俱佳。",
+    everydayMetaphor: "像下班後在陽台試種幾盆香草，先確定自己澆水澆得開心、鄰居也願意買，再考慮去租農地。",
+    plainVerdict: "子孫旺而妻財得生時，很適合把專業縮小成第一件可販售產品；若父母壓抑子孫，注意別被法規文書拖垮熱情。",
+    checkpoint: "給自己九十天驗證期，不離職不舉債，用前三位付費客戶確認需求真偽。",
+  },
+  {
+    ruleId: "LY-C12",
+    topic: "作息調養",
+    yongShen: "子孫",
+    citation: "《卜筮正宗・養身章》",
+    classicalRule: "子孫為醫藥休養之神，旺相無剋代表身體自癒與節律恢復力在線。",
+    everydayMetaphor: "像手機電池掉到 20% 還開著導航和藍牙，再厲害的充電寶也比不上先關掉背景程式好好插上電。",
+    plainVerdict: "子孫得生扶時，規律作息就能快速回血；若官鬼疊臨白虎，記得給自己掛號檢查而非硬扛。",
+    checkpoint: "先連續七天固定起床與放下手機時間，不適持續就尋求專業醫療協助。",
+  },
+];
