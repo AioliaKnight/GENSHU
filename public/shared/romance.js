@@ -210,6 +210,100 @@
       ], end: "她說漏嘴了。明天來，假裝沒聽到——或者，提醒她。" }
     ]
   };
+
+  /* 第 3 批命盤觸發支線：condition 讀真引擎標籤，{basis} 由標籤依據填入並標來源流派。
+     無標籤（沒登記生辰或盤中無此訊號）保持鎖定，只顯示條件白話，不給判語。 */
+  var QUESTS = [
+    { id: "far-station", char: "xie", tag: "yima", title: "遠方的站",
+      lockHint: "命盤裡有遠行訊號的人，列車上會多一站。",
+      beats: [
+        { line: "今晚這班車，會經過一個地圖上沒有的站。你的盤裡有{basis}（{source}），難怪你總是坐不住，眼睛一直看窗外。",
+          choices: ["那站有什麼", "我確實常想出走", "（看窗外）"],
+          replies: ["有風，有沒見過的街，還有一個還沒決定的你。下車看看，不用買回程票，我等你。", "想出走不是不安分，是你的命盤在提醒你：換個地方，運就換了。", "看吧。窗外那片燈，就是你下一站的樣子。"] },
+        { line: "如果明天就能去一個沒去過的地方，你想去哪？不用想錢，想心。",
+          choices: ["靠海的小鎮", "很遠的城市", "有你的地方"],
+          replies: ["靠海好。你的遷移運走水邊最順，記得帶外套，海風涼。", "遠一點也好。你這種盤，越遠越有貴人。到了記得寄明信片給我。", "……這句話，我寫進票根裡了。那我們一起去，站名由你取。"],
+          spark: [null, null, "他把空白車票遞給你，目的地那欄空著。"] },
+        { line: "票給你，目的地你填。填好之前，這班車不會開。……我陪你想，不急。",
+          choices: ["填好了，出發", "再想一晚", "（把票收進口袋）"],
+          replies: ["好，出發。窗邊位置是你的，茶我泡。", "想一晚也好。明晚來告訴我，我幫你查時刻表。", "收好。想出走的時候，摸摸口袋，記得有人在等你回來。"] }
+      ], end: "遠方的站到了。他說下次來，告訴他你去了哪——或者，帶他一起去。" },
+    { id: "flower-voice", char: "shen", tag: "taohua", title: "花開的聲音",
+      lockHint: "命盤裡有桃花訊號的人，溫室裡有盆花只開給你看。",
+      beats: [
+        { line: "你聽，花開是有聲音的。你的盤裡有{basis}（{source}），所以這盆花，今晚只開給你看。",
+          choices: ["真的開了", "桃花是什麼意思", "（屏住呼吸）"],
+          replies: ["開了。有些緣分就是這樣，你不催它，它自己來。", "桃花不是招蜂引蝶，是你身上有讓人想靠近的光。記得把光留給對的人。", "噓，聽到了嗎？那是花開，也是心動的聲音。"] },
+        { line: "最近，有沒有一個人，讓你想到就會笑？不用告訴我名字，點頭就好。",
+          choices: ["（點頭）", "還沒有", "……是你"],
+          replies: ["點頭就好。好好對他，也好好對自己。花開的時候，別忘了澆水。", "還沒有也沒關係。花苞還在，季節到了自然開。我陪你等。", "……這句話，比花開還好聽。今晚的茶，我多放一片花瓣。"],
+          spark: [null, null, "她低頭聞花，耳根紅了。"] },
+        { line: "這朵花送你。插在書裡，或者放在枕邊。桃花運好的時候，記得先愛自己，再愛別人。",
+          choices: ["我會記得", "你幫我插在書裡", "（接過花）"],
+          replies: ["記得就好。明天來，告訴我花還香不香。", "好，我幫你。書籤的位置，我選最喜歡的那一頁。", "接好。手不要抖，花會知道的。"] }
+      ], end: "花開的聲音，你聽到了。明天來，她會問你，那個人有沒有再讓你笑。" },
+    { id: "wallet-hole", char: "azhao", tag: "wealth", title: "錢包的洞",
+      lockHint: "登記生辰後，食堂老闆會看你的錢包哪裡漏。",
+      beats: [
+        { line: "錢包拿來，我看看。……果然有洞。你的盤裡{basis}（{source}），錢進得來，就是留不住，漏在心軟和衝動上。",
+          choices: ["被你說中了", "那怎麼辦", "（把錢包藏起來）"],
+          replies: ["說中就好，怕的是不知道。洞找到了，就能補。先吃飯，邊吃邊補。", "怎麼辦？三件事：大錢分帳戶、小錢記下來、心軟之前先睡一覺。明天開始。", "藏什麼藏，我都看到了。拿來，我幫你縫，線我出。"] },
+        { line: "教你補錢包：每個月先存一筆「不准動」的，像我留員工餐一樣，先留自己的份，剩下的再花。懂嗎？",
+          choices: ["懂，先留自己的", "可是我常常忍不住", "你幫我管錢好了"],
+          replies: ["對。先餵飽自己，才有力氣餵別人。錢也一樣。", "忍不住就來吃湯，湯比購物車便宜，還暖。", "我管錢？我只管湯。不過你每次想亂花，先來問我，我罵醒你。"],
+          spark: [null, null, "他把「罵醒你」說得很兇，眼神卻很軟。"] },
+        { line: "縫好了。針腳有點醜，但牢。記住，錢包的洞補好了，心裡的洞也要慢慢補，別用花錢填。",
+          choices: ["謝謝你", "針腳很好看", "（摸摸錢包）"],
+          replies: ["謝什麼。下次來，告訴我存了多少，我檢查。", "好看？……你這個人，嘴比湯還甜。今晚免費。", "摸吧。摸到針腳，就想起今晚的話。"] }
+      ], end: "錢包補好了。他說下次來檢查存款——其實是想再見你一面。" },
+    { id: "get-off", char: "xie", tag: "career", title: "要不要下車",
+      lockHint: "命盤裡工作訊號強的人，列車上會停一站讓你想清楚。",
+      beats: [
+        { line: "這一站，車會停久一點。你的盤裡{basis}（{source}），工作這條線，你扛得很重，也走得很認真。",
+          choices: ["最近真的很累", "我還想再拚一下", "（靠著椅背）"],
+          replies: ["累就先坐著。車停著，不會把你丟下。想清楚再決定下不下車。", "拚可以，但記得吃飯睡覺。你的盤適合長跑，不適合燃燒。", "靠好。肩膀借你，站到了我叫你。"] },
+        { line: "問你一句真心的：現在這份工作，是你想要的，還是只是你習慣的？",
+          choices: ["是我想要的", "只是習慣了", "我不知道"],
+          replies: ["想要就繼續。我幫你看時刻表，陪你坐到那一站。", "習慣最可怕，它會讓人忘記自己還有選擇。今晚先記下這句話，明天慢慢想。", "不知道也沒關係。不知道的時候，先不要做大決定，先把今天過好。"],
+          spark: [null, "他把這句話寫在票根上，遞給你。", null] },
+        { line: "明天能做的一件小事：把最想做的那件事，寫下來，放在口袋。車開了，你的心就有方向了。",
+          choices: ["我會寫", "你陪我寫", "（點頭）"],
+          replies: ["好。寫好明天帶來給我看，我幫你打孔留念。", "陪你寫。筆給你，我看著你寫，不偷看。", "點頭算數。明天見，我檢查口袋。"] }
+      ], end: "車又開了。他說不管你下不下車，這個位置永遠留給你。" }
+  ];
+  function chartTags() {
+    var keys = ["genshu_night_passport_v1", "genshu_dream_passport_v1"], tags = {};
+    keys.forEach(function (k) {
+      try {
+        var p = JSON.parse(localStorage.getItem(k) || "null");
+        var chart = p && p.last && p.last.unlocked && p.last.chart;
+        if (!chart) return;
+        (chart.romanceTags || []).forEach(function (t) { if (t && t.id && t.basis) tags[t.id] = t; });
+        /* 舊護照無 romanceTags 時，只用既有真引擎欄位推導，依據必須存在才解鎖 */
+        (chart.shenSha || []).forEach(function (s) {
+          if (/驛馬/.test(s.name) && !tags.yima) tags.yima = { id: "yima", basis: s.pillar + "帶" + s.name, source: "八字神煞" };
+          if (/桃花|咸池|紅鸞|天喜/.test(s.name) && !tags.taohua) tags.taohua = { id: "taohua", basis: s.pillar + "帶" + s.name, source: "八字神煞" };
+        });
+        var fp = chart.focusPalaces || {};
+        if (!tags.yima && fp.travel && fp.travel.stars && fp.travel.stars.length)
+          tags.yima = { id: "yima", basis: "遷移宮" + fp.travel.branch + "宮坐" + fp.travel.stars.join("・"), source: "紫微斗數" };
+        if (!tags.taohua && fp.love && fp.love.stars && fp.love.stars.length)
+          tags.taohua = { id: "taohua", basis: "夫妻宮" + fp.love.branch + "宮坐" + fp.love.stars.join("・"), source: "紫微斗數" };
+        if (!tags.wealth && chart.wealthMode && chart.wealthMode.primaryTenGod)
+          tags.wealth = { id: "wealth", basis: "財星主導十神「" + chart.wealthMode.primaryTenGod + "」", source: "八字十神" };
+        var top = (chart.tenGodDistribution || []).slice().sort(function (a, b) { return b.pct - a.pct; })[0];
+        if (!tags.career && top && /正官|七殺|偏官/.test(top.shortName))
+          tags.career = { id: "career", basis: "主導十神「" + top.shortName + "」", source: "八字十神" };
+        if (!tags.career && fp.work && fp.work.stars && fp.work.stars.length)
+          tags.career = { id: "career", basis: "官祿宮" + fp.work.branch + "宮坐" + fp.work.stars.join("・"), source: "紫微斗數" };
+      } catch (e) {}
+    });
+    return tags;
+  }
+  function fillBasis(text, tag) {
+    return text.replace("{basis}", tag.basis).replace("{source}", tag.source);
+  }
+
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function stageOf(n) { return n >= 12 ? 3 : n >= 7 ? 2 : n >= 3 ? 1 : 0; }
@@ -237,7 +331,7 @@
       '<button type="button" class="romance-close" aria-label="關閉">✕</button>' +
       '<p class="romance-kicker">GENSHU · 深夜日常</p><h3>誰還醒著？</h3>' +
       '<p class="romance-sub">不用算命，不用想事情。今晚有一話故事，講完再走。</p>' +
-      '<div class="romance-chars"></div><div class="romance-stage" hidden></div></div>';
+      '<div class="romance-chars"></div><div class="romance-quests"></div><div class="romance-stage" hidden></div></div>';
     document.body.appendChild(wrap);
     wrap.querySelector(".romance-close").addEventListener("click", closeSheet);
     wrap.addEventListener("click", function (e) { if (e.target === wrap) closeSheet(); });
@@ -252,6 +346,22 @@
         '<small class="romance-stamps">印章 ' + "●".repeat(Math.min(rec.stamps || 0, 12)) + " · " + STAGES[stageOf(rec.stamps || 0)] + "</small></span>";
       b.addEventListener("click", function () { playEpisode(wrap, k, epIndexFor(k, load()[k] || {})); });
       box.appendChild(b);
+    });
+    var qbox = wrap.querySelector(".romance-quests");
+    var tags = chartTags();
+    var qh = document.createElement("p"); qh.className = "romance-qhead";
+    qh.textContent = "命盤支線 · 你的命盤寫的故事";
+    qbox.appendChild(qh);
+    QUESTS.forEach(function (q) {
+      var tag = tags[q.tag], done = st.quests && st.quests[q.id];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "romance-char romance-quest" + (tag ? "" : " is-locked");
+      b.innerHTML = '<img alt="" src="' + CHARS[q.char].img + '"><span><b>〈' + q.title + '〉</b>' +
+        '<small>' + CHARS[q.char].name + " · " + (tag ? "依據：" + tag.basis + "（" + tag.source + "）" : q.lockHint) + '</small>' +
+        '<small class="romance-stamps">' + (done ? "已完成 · 可再坐一次" : tag ? "已解鎖 · 今晚可走" : "未解鎖 · 先走完一扇門登記生辰") + "</small></span>";
+      if (tag) b.addEventListener("click", function () { playEpisode(wrap, q.char, 0, q, tag); });
+      else b.disabled = true;
+      qbox.appendChild(b);
     });
   }
   function closeSheet() { var w = document.getElementById("romanceSheet"); if (w) w.remove(); }
@@ -279,11 +389,12 @@
     if (key === "shen" && m["seed"]) mem = "種子發芽了嗎？慢慢來，不急。";
     return [g, mem].filter(Boolean).join("");
   }
-  function playEpisode(wrap, key, epIdx) {
+  function playEpisode(wrap, key, epIdx, quest, tag) {
     var st = load(), rec = st[key] || { stamps: 0, played: 0, memory: {}, last: null };
-    var ep = EPISODES[key][epIdx % EPISODES[key].length];
+    var ep = quest || EPISODES[key][epIdx % EPISODES[key].length];
     var stage = wrap.querySelector(".romance-stage");
     wrap.querySelector(".romance-chars").hidden = true;
+    var qb = wrap.querySelector(".romance-quests"); if (qb) qb.hidden = true;
     wrap.querySelector("h3").hidden = true;
     wrap.querySelector(".romance-sub").hidden = true;
     wrap.querySelector(".romance-kicker").hidden = true;
@@ -303,6 +414,7 @@
       var b = ep.beats[i];
       sparkEl.hidden = true; box.innerHTML = ""; foot.textContent = "";
       var text = b.lineVariants ? b.lineVariants[prevChoice] : b.line;
+      if (quest && tag) text = fillBasis(text, tag);
       if (i === 0) text = greetFor(key, rec) + text;
       typeInto(line, text, function () {
         b.choices.forEach(function (label, idx) {
@@ -330,6 +442,7 @@
     function finish() {
       var before = stageOf(rec.stamps || 0);
       rec.stamps = (rec.stamps || 0) + 1; rec.played = (rec.played || 0) + 1; rec.last = Date.now();
+      if (quest) { st.quests = st.quests || {}; st.quests[quest.id] = true; }
       st[key] = rec; save(st);
       var after = stageOf(rec.stamps);
       sparkEl.hidden = true; box.innerHTML = "";
@@ -338,7 +451,7 @@
           (after > before ? "。" + STAGE_UP[after] : "。明天來，有新的一話。");
         var again = document.createElement("button");
         again.type = "button"; again.className = "romance-choice";
-        again.textContent = "再坐一下，聽下一話";
+        again.textContent = quest ? "再坐一下，聽日常的一話" : "再坐一下，聽下一話";
         again.addEventListener("click", function () { playEpisode(wrap, key, epIdx + 1); });
         var back = document.createElement("button");
         back.type = "button"; back.className = "romance-choice";
@@ -351,5 +464,5 @@
   }
   var tries = 0;
   var timer = setInterval(function () { if (mount() || ++tries > 60) clearInterval(timer); }, 500);
-  window.__genshuRomance = { episodes: EPISODES, chars: CHARS, stageOf: stageOf };
+  window.__genshuRomance = { episodes: EPISODES, quests: QUESTS, chars: CHARS, stageOf: stageOf, chartTags: chartTags };
 })();
