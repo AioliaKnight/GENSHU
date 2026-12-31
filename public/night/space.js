@@ -461,7 +461,7 @@ function done(){clearInterval(state.typing);state.typingActive=false;finishTypin
 finishTyping=done;
 if(instant||reducedMotion()){done();return}
 state.typingActive=true;el.textContent="";syncChoiceState();var i=0;
-state.typing=setInterval(function(){i++;el.textContent=text.slice(0,i);if(i>=text.length)done()},11)}
+state.typing=setInterval(function(){i++;el.textContent=text.slice(0,i);if(i>=text.length)done()},32)}
 
 $("dialog").addEventListener("click",function(e){
 if(state.typingActive&&finishTyping&&!e.target.closest("button"))finishTyping()});
