@@ -120,8 +120,13 @@ export function calculateZiWeiStressHeatmap(
         overlapIndex += 0.7;
         triggers.push(alert.basis);
       } else if (
+        alert.basis.includes("同星雙忌") ||
+        alert.basis.includes("大限化忌")
+      ) {
+        overlapIndex += 1.2;
+        triggers.push(alert.basis);
+      } else if (
         alert.basis.includes("雙忌") ||
-        alert.basis.includes("大限化忌") ||
         alert.basis.includes("流年引動本命化忌軸")
       ) {
         overlapIndex += 1.0;

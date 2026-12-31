@@ -75,7 +75,7 @@ export function ZiWeiMonthlyHoroscopeCard({
             </h3>
           </div>
           <p className="text-xs text-[var(--text-muted)]">
-            流年命宮落【{horoscope.yearlyPalace}】・小限參考【{horoscope.smallLimitPalace}（{horoscope.smallLimitBranch}）】，點擊任一月份檢視當月流月四化落宮與本命祿忌疊加。
+            流年命宮落【{horoscope.yearlyPalace}】・流年斗君（正月起宮）【{horoscope.douJunPalace}（{horoscope.douJunBranch}）】・小限參考【{horoscope.smallLimitPalace}（{horoscope.smallLimitBranch}）】，點擊任一月份檢視當月流月四化落宮與本命祿忌疊加。
           </p>
         </div>
 

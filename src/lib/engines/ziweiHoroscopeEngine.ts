@@ -72,6 +72,8 @@ export interface ZiWeiMonthlyHoroscopeResult {
   year: number;
   yearlyStem: string;
   yearlyPalace: string;
+  douJunPalace: string;
+  douJunBranch: string;
   smallLimitBranch: string;
   smallLimitPalace: string;
   flowStars: ZiWeiFlowStarItem[];
@@ -185,15 +187,16 @@ export function calculateZiWeiMonthlyHoroscope(
     },
   ];
 
-  // Authentic Classical Small Limit (《紫微斗數全書》生年地支起小限，男順女逆行虛歲)
+  // Authentic Classical Small Limit (《紫微斗數全書》生年地支起小限，農曆生年算虛歲，男順女逆)
   const birthYearFromSolar = Number((ziwei.solarDate || "").split("-")[0]) || year - 30;
+  const lunarBirthYear = ziwei.lunarMeta?.lunarYear ?? birthYearFromSolar;
   const birthYearBranchCandidate = (ziwei.chineseDate || "").trim().slice(1, 2);
   const birthYearBranch = BRANCHES.includes(birthYearBranchCandidate as (typeof BRANCHES)[number])
     ? birthYearBranchCandidate
-    : BRANCHES[(((birthYearFromSolar - 4) % 12) + 12) % 12];
+    : BRANCHES[(((lunarBirthYear - 4) % 12) + 12) % 12];
   const smallStartBranch = SMALL_LIMIT_START_BRANCH[birthYearBranch] || "辰";
   const smallStartIdx = BRANCHES.indexOf(smallStartBranch as (typeof BRANCHES)[number]);
-  const nominalAge = Math.max(1, year - birthYearFromSolar + 1);
+  const nominalAge = Math.max(1, year - lunarBirthYear + 1);
   const stepOffset = (nominalAge - 1) % 12;
   const smallLimitBranchTarget =
     gender === "female"
@@ -201,6 +204,15 @@ export function calculateZiWeiMonthlyHoroscope(
       : BRANCHES[(smallStartIdx + stepOffset) % 12];
   const smallLimitObj =
     findPalaceByBranch(ziwei.palaces, smallLimitBranchTarget) || ziwei.palaces[0];
+
+  // Authentic DouJun (流年斗君：流年歲建起正月，逆數至農曆生月，再順數至生時定正月)
+  const effectiveLunarMonth = ziwei.lunarMeta?.effectiveLunarMonth;
+  const shichenBranchIdx = ziwei.lunarMeta?.shichenBranchIndex ?? 0;
+  const douJunIdx =
+    typeof effectiveLunarMonth === "number" && effectiveLunarMonth >= 1 && effectiveLunarMonth <= 12
+      ? (yearlyPalaceObj.index - (effectiveLunarMonth - 1) + shichenBranchIdx + 24) % 12
+      : yearlyPalaceObj.index;
+  const douJunObj = ziwei.palaces[douJunIdx] || yearlyPalaceObj;
 
   // Map yearly flow stars by branch for rich monthly collision commentary
   const flowStarsByBranch = new Map<string, string[]>();
@@ -230,7 +242,7 @@ export function calculateZiWeiMonthlyHoroscope(
   const months: ZiWeiMonthlySlot[] = Array.from({ length: 12 }, (_, mIdx) => {
     const monthStem = STEMS[(startStemIdx + mIdx) % 10];
     const monthBranch = BRANCHES[(2 + mIdx) % 12]; // 正月起寅
-    const pIdx = (yearlyPalaceObj.index + mIdx) % 12;
+    const pIdx = (douJunIdx + mIdx) % 12;
     const palace = ziwei.palaces[pIdx] || ziwei.palaces[0];
     const zzMonth = ZHONGZHOU_SIHUA[monthStem] || ZHONGZHOU_SIHUA["甲"];
     const qsMonth = QUANSHU_SIHUA[monthStem] || QUANSHU_SIHUA["甲"];
@@ -371,6 +383,8 @@ export function calculateZiWeiMonthlyHoroscope(
     year,
     yearlyStem,
     yearlyPalace: yearlyPalaceObj.name,
+    douJunPalace: douJunObj.name,
+    douJunBranch: douJunObj.earthlyBranch,
     smallLimitBranch: smallLimitObj.earthlyBranch,
     smallLimitPalace: smallLimitObj.name,
     flowStars,

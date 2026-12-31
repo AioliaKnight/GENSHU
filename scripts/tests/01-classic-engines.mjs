@@ -1316,6 +1316,135 @@ export async function run(ctx) {
       const pats = evaluateZiWei83Patterns(zw);
       assert.ok(Array.isArray(pats) && pats.length >= 1, "Must match at least one classical pattern on sample chart");
 
+      // Algorithm Regression Suite (DouJun, pre-CNY lunarYear, Traditional lunarDate, true clamp, borrowed isolation, P12/P21/天相夾忌, posture decay)
+      const { computeZiWeiPatternBadges } = await import("@/lib/engines/ziweiEngine");
+      const { calculateZiWeiMonthlyHoroscope } = await import("@/lib/engines/ziweiHoroscopeEngine");
+      const { matchZiWeiClassicalVerses } = await import("@/lib/data/ziweiClassicsCanonDB");
+      const { analyzeZiWeiChartPosture } = await import("@/lib/engines/ziweiChartPostureEngine");
+      const { astro } = await import("iztro");
+
+      // 1. Pre-CNY birth (1991-01-20 = 農曆 1990 庚午年臘月初五) & Traditional lunarDate
+      const preCny = calculateZiWei({
+        name: "年前生測試",
+        date: "1991-01-20",
+        time: "10:30",
+        gender: "male",
+        city: "台北",
+        longitude: 120.0,
+        latitude: 25.03,
+        timezoneOffset: 8,
+        targetYear: 2026,
+      });
+      assert.equal(preCny.lunarMeta?.lunarYear, 1990, "1991-01-20 must resolve lunarYear=1990");
+      assert.ok(!preCny.lunarDate.includes("腊") && !preCny.lunarDate.includes("闰"), "lunarDate must be Traditional Chinese (no 腊/闰)");
+      const preCnyHoro = calculateZiWeiMonthlyHoroscope(preCny, "male", "zhongzhou");
+      const iztroPre = astro.bySolar("1991-1-20", 5, "男", true, "zh-TW").horoscope("2026-02-20", 5);
+      assert.equal(
+        preCnyHoro.months[0].palaceIndex,
+        iztroPre.monthly.index,
+        "1991-01-20 2026 正月流月宮位必須對齊 iztro 流年斗君"
+      );
+
+      // 2. 1990-05-15 DouJun monthly index exact match with iztro
+      const may90 = calculateZiWei({
+        name: "斗君測試",
+        date: "1990-05-15",
+        time: "10:30",
+        gender: "male",
+        city: "台北",
+        longitude: 120.0,
+        latitude: 25.03,
+        timezoneOffset: 8,
+        targetYear: 2026,
+      });
+      const may90Horo = calculateZiWeiMonthlyHoroscope(may90, "male", "zhongzhou");
+      const iztroMay = astro.bySolar("1990-5-15", 5, "男", true, "zh-TW").horoscope("2026-02-20", 5);
+      assert.equal(
+        may90Horo.months[0].palaceIndex,
+        iztroMay.monthly.index,
+        "1990-05-15 2026 正月流月宮位必須對齊 iztro 流年斗君"
+      );
+
+      // 3. Synthetic single-side double輔 must NOT falsely trigger 左右夾命得助格
+      const synBase = (i, name, branch, extra = {}) => ({
+        index: i,
+        name,
+        heavenlyStem: "甲",
+        earthlyBranch: branch,
+        isBodyPalace: false,
+        isOriginalPalace: false,
+        isEmptyPalace: false,
+        majorStars: [{ name: "天府", brightness: "旺", borrowed: false }],
+        minorStars: [],
+        adjectiveStars: [],
+        decadalRange: [6 + i * 10, 15 + i * 10],
+        sanFangIndices: [i, (i + 6) % 12, (i + 4) % 12, (i + 8) % 12],
+        ...extra,
+      });
+      const branches12 = ["寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑"];
+      const singleSideClampPalaces = branches12.map((br, i) =>
+        synBase(i, i === 4 ? "命宮" : i === 3 ? "兄弟宮" : `宮${i}`, br, {
+          minorStars: i === 3 ? [{ name: "左輔" }, { name: "右弼" }] : [],
+        })
+      );
+      const singleBadges = computeZiWeiPatternBadges(singleSideClampPalaces);
+      assert.ok(!singleBadges.includes("左右夾命得助格"), "左輔右弼同坐單側鄰宮 must NOT trigger 左右夾命得助格");
+
+      // 4. Empty 午命 borrowing 陷太陽 from 子 must NOT falsely trigger 日麗中天
+      const emptyWuPalaces = branches12.map((br, i) =>
+        synBase(i, i === 4 ? "命宮" : i === 10 ? "遷移宮" : `宮${i}`, br, {
+          isEmptyPalace: i === 4,
+          borrowedFrom: i === 4 ? "遷移宮" : undefined,
+          majorStars:
+            i === 4
+              ? [{ name: "太陽", brightness: "陷", borrowed: true }]
+              : i === 10
+              ? [{ name: "太陽", brightness: "陷", borrowed: false }]
+              : [{ name: "天府", brightness: "平", borrowed: false }],
+        })
+      );
+      assert.ok(!computeZiWeiPatternBadges(emptyWuPalaces).includes("日麗中天尊榮格"), "空宮午命借子宮陷陽 must NOT trigger 日麗中天尊榮格");
+      assert.ok(!matchZiWeiClassicalVerses(emptyWuPalaces).matched.some((v) => v.id === "zw-rili"), "空宮午命借子宮陷陽 must NOT match zw-rili");
+
+      // 5. P12 三奇加會格 must require ALL THREE (祿+權+科), and 天相 without 忌/羊/刑 must NOT trigger zw-tianxiang-people
+      const onlyLuPalaces = branches12.map((br, i) =>
+        synBase(i, i === 0 ? "命宮" : `宮${i}`, br, {
+          majorStars: i === 0 ? [{ name: "天相", brightness: "旺", mutagen: "祿", borrowed: false }] : [{ name: "武曲", brightness: "平", borrowed: false }],
+        })
+      );
+      const onlyLuPats = evaluateZiWei83Patterns({ ...zw, palaces: onlyLuPalaces });
+      assert.ok(!onlyLuPats.some((p) => p.id === "P12"), "Only 化祿 in SanFang must NOT trigger P12 三奇加會格");
+      assert.ok(!matchZiWeiClassicalVerses(onlyLuPalaces).matched.some((v) => v.id === "zw-tianxiang-people"), "天相 without 化忌/擎羊/天刑 must NOT trigger zw-tianxiang-people");
+
+      // 6. Empty palace axis scoring must attenuate borrowed stars (score strictly lower than native 100%)
+      const nativeMingPosture = analyzeZiWeiChartPosture({
+        ...zw,
+        palaces: branches12.map((br, i) =>
+          synBase(i, i === 0 ? "命宮" : i === 6 ? "遷移宮" : `宮${i}`, br, {
+            majorStars: i === 0 || i === 6 ? [{ name: "太陽", brightness: "廟", mutagen: "祿", borrowed: false }] : [{ name: "天同", brightness: "平", borrowed: false }],
+          })
+        ),
+      });
+      const emptyMingPosture = analyzeZiWeiChartPosture({
+        ...zw,
+        palaces: branches12.map((br, i) =>
+          synBase(i, i === 0 ? "命宮" : i === 6 ? "遷移宮" : `宮${i}`, br, {
+            isEmptyPalace: i === 0,
+            borrowedFrom: i === 0 ? "遷移宮" : undefined,
+            majorStars:
+              i === 0
+                ? [{ name: "太陽", brightness: "廟", mutagen: "祿", borrowed: true }]
+                : i === 6
+                ? [{ name: "太陽", brightness: "廟", mutagen: "祿", borrowed: false }]
+                : [{ name: "天同", brightness: "平", borrowed: false }],
+          })
+        ),
+      });
+      assert.ok(
+        emptyMingPosture.axes[0].score < nativeMingPosture.axes[0].score,
+        "Empty Ming borrowing opposite 太陽廟祿 must score strictly lower than native double 廟祿"
+      );
+
       const twDst = detectHistoricalDst(1979, 8, 15, "台北", 121.56);
       assert.equal(twDst.isDstActive, true);
       assert.equal(twDst.offsetMinutes, -60);

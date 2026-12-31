@@ -464,7 +464,9 @@ export function analyzeZiWeiFlyingStarMaster(ziwei: ZiWeiResult): ZiWeiFlyingSta
   const targetYear = ziwei.targetYearInfo?.year || new Date().getFullYear();
   const yearlyStem =
     ziwei.targetYearInfo?.yearlyStem || STEMS[(((targetYear - 4) % 10) + 10) % 10];
-  const birthYear = Number((ziwei.solarDate || "").split("-")[0]) || targetYear - 30;
+  const birthYear =
+    ziwei.lunarMeta?.lunarYear ??
+    (Number((ziwei.solarDate || "").split("-")[0]) || targetYear - 30);
   const nominalAge = Math.max(1, targetYear - birthYear + 1);
   const firstDecadalStart = Math.min(
     ...palaces.map((p) => (p.decadalRange ? p.decadalRange[0] : 999))

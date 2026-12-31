@@ -218,11 +218,11 @@ export function MobileDisclosureSection({
       open={defaultOpen}
       className={`group surface-elevated rounded-xl border border-[var(--border-subtle)] overflow-hidden ${className}`}
     >
-      <summary className="list-none [&::-webkit-details-marker]:hidden min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer touch-manipulation select-none text-xs sm:text-[13px] font-semibold text-[var(--text-main)]">
-        <span className="inline-flex items-center gap-2 min-w-0">
-          <span className="truncate">{title}</span>
+      <summary className="list-none [&::-webkit-details-marker]:hidden min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer touch-manipulation select-none text-xs sm:text-[13px] font-medium text-[var(--text-main)]">
+        <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 flex-1">
+          <span className="break-words">{title}</span>
           {badge && (
-            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[length:var(--type-meta)] font-mono shrink-0">
+            <span className="px-1.5 py-0.5 rounded tier-tag-static text-[length:var(--type-meta)] font-mono max-w-full whitespace-normal break-words">
               {badge}
             </span>
           )}

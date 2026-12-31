@@ -89,7 +89,10 @@ const LAIYIN_MEANINGS: Record<string, string> = {
   父母宮: "來因在父母宮：師承長輩提攜、體制平台、學歷證照與合約公信力為一生重要起跳板。",
 };
 
-function scorePalaceEnergy(p: ZiWeiPalaceView): {
+function scorePalaceEnergy(
+  p: ZiWeiPalaceView,
+  palaces: ZiWeiPalaceView[]
+): {
   score: number;
   brightCount: number;
   dimCount: number;
@@ -106,24 +109,37 @@ function scorePalaceEnergy(p: ZiWeiPalaceView): {
   let hasLu = false;
   let hasJi = false;
 
-  if (p.isEmptyPalace) score -= 4;
+  // Compute borrowed-star attenuation factor (0.70 normal / 0.50 with opposite six-sha)
+  let borrowDecay = 1;
+  if (p.isEmptyPalace) {
+    const opp = palaces[(p.index + 6) % 12];
+    const oppHasSha = Boolean(
+      opp &&
+        [...opp.minorStars.map((m) => m.name), ...opp.adjectiveStars].some((n) =>
+          MALEFIC_SET.has(n)
+        )
+    );
+    borrowDecay = oppHasSha ? 0.5 : 0.7;
+    score -= oppHasSha ? 6 : 4;
+  }
 
   for (const s of p.majorStars) {
+    const weight = s.borrowed ? borrowDecay : 1;
     if (s.brightness === "廟" || s.brightness === "旺") {
-      score += 8;
-      brightCount += 1;
+      score += 8 * weight;
+      if (!s.borrowed) brightCount += 1;
     } else if (s.brightness === "不" || s.brightness === "陷") {
-      score -= 7;
-      dimCount += 1;
+      score -= 7 * weight;
+      if (!s.borrowed) dimCount += 1;
     }
     if (s.mutagen === "祿") {
-      score += 9;
-      hasLu = true;
+      score += 9 * weight;
+      if (!s.borrowed) hasLu = true;
     } else if (s.mutagen === "權" || s.mutagen === "科") {
-      score += 5;
+      score += 5 * weight;
     } else if (s.mutagen === "忌") {
-      score -= 8;
-      hasJi = true;
+      score -= 8 * weight;
+      if (!s.borrowed) hasJi = true;
     }
   }
 
@@ -282,8 +298,8 @@ export function analyzeZiWeiChartPosture(
   const axes: ZiWeiAxisDiagnostic[] = axisSpecs.map((sp) => {
     const pA = findByFull(sp.aName);
     const pB = findByFull(sp.bName);
-    const eA = scorePalaceEnergy(pA);
-    const eB = scorePalaceEnergy(pB);
+    const eA = scorePalaceEnergy(pA, ziwei.palaces);
+    const eB = scorePalaceEnergy(pB, ziwei.palaces);
     const avg = Math.round((eA.score + eB.score) / 2);
     const hasLu = eA.hasLu || eB.hasLu;
     const hasJi = eA.hasJi || eB.hasJi;
