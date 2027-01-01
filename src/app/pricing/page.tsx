@@ -4,7 +4,6 @@ import Link from "next/link";
 import { PublicSiteMasthead } from "@/components/layout/PublicSiteMasthead";
 import { PricingReturnBanner } from "@/components/common/PricingReturnBanner";
 import { PricingPlansClient } from "@/components/pricing/PricingPlansClient";
-import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { buildPricingMetadata } from "@/lib/seoRoutes";
 
 export const metadata: Metadata = buildPricingMetadata();
@@ -25,17 +24,18 @@ export default function PricingPage() {
         <header className="space-y-3">
           <p className="text-[length:var(--type-meta)] tracking-[0.18em] text-[var(--text-muted)]">GENSHU · 玄樞 — 方案與定價</p>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-medium tracking-[0.04em]">
-            先免費逛，需要再升級
+            免費先用，深度報告準備中
           </h1>
           <p className="text-sm text-[var(--text-secondary)] max-w-[56ch]">
-            免費排盤永遠保留。不限時、不逼單。價格以新台幣為準，實際扣款依結帳頁，隨時取消。
+            免費排盤永遠保留。目前不收款、不自動續訂；深度報告將採單次購買，收款準備中，開放前不會扣款。以下價格為規劃，先攤開給你看。
           </p>
         </header>
 
         <PricingPlansClient />
 
         <footer className="space-y-2.5 text-[13px] leading-[1.8] text-[var(--text-muted)]">
-          <p>{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
+          <p>目前不收款、不自動續訂。未來開放單次深度報告時，價格、內容與條款會在購買前清楚揭露。</p>
+          <p>客服聯絡：<a href="mailto:info@genshu.app" className="tone-brand hover:underline">info@genshu.app</a></p>
           <nav aria-label="定價頁尾連結" className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/terms#subscriptions" className="inline-flex min-h-[40px] items-center tone-brand hover:underline">訂閱條款</Link>
             <Link href="/trust" className="inline-flex min-h-[40px] items-center tone-brand hover:underline">信任與方法</Link>

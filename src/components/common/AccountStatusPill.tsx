@@ -38,8 +38,8 @@ export function AccountStatusPill({
 
   const radiusClass =
     variant === "studio"
-      ? "rounded-xl min-h-[40px] sm:min-h-[36px]"
-      : "rounded-full min-h-[40px] sm:min-h-[36px]";
+      ? "rounded-xl min-h-[40px] sm:min-h-[40px]"
+      : "rounded-full min-h-[40px] sm:min-h-[40px]";
 
   // 1. Signed in (live or instant sessionStorage hint) -> never show "登入"
   if (user) {

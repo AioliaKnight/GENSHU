@@ -1127,6 +1127,7 @@ export function AppHomeClient() {
                       morningTime={notifSettings.morningTime || "08:00"}
                       onOpenNotifications={() => setShowNotifModal(true)}
                       sealedTodayOverride={sealedToday}
+                      isDefaultSign={!natalSignId && !hasCustomSign}
                       onOpenSettlingRitual={() => setShowSettlingModal(true)}
                     />
                     <HomeLiveSkyStrip />

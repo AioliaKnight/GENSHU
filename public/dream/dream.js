@@ -739,10 +739,10 @@
 
       if (!state.unlocked) {
         $("receiptCard").innerHTML = header
-          + '<div class="lockedBox"><div class="lbHead">精簡入境存根 · 隨時可蓋章解鎖完整八章<span class="freeTicketPaper">' + FREE_STAR_SVG + '<span>限時免費</span><s>NT$399</s></span></div>'
+          + '<div class="lockedBox"><div class="lbHead">精簡入境存根 · 隨時可蓋章解鎖完整八章<span class="freeTicketPaper">' + FREE_STAR_SVG + '<span>目前免費</span></span></div>'
           + '<p>' + esc(verdictText(key)) + '</p>'
           + '<p>銷毀：' + esc(getLeftItem(key)) + ' ｜ 帶走：' + esc(getTakeItem(key)) + '</p>'
-          + '<button type="button" class="bigBtn ticketBtn" style="width:100%" data-open-ritual="1"><span class="ticketMain">按下印章・開啟八章報告</span><span class="ticketStub">限時免費</span></button></div>';
+          + '<button type="button" class="bigBtn ticketBtn" style="width:100%" data-open-ritual="1"><span class="ticketMain">按下印章・開啟八章報告</span><span class="ticketStub">目前免費</span></button></div>';
         $("shareBtn").style.display = "none";
         $("printBtn").style.display = "none";
         $("downloadBtn").style.display = "none";
@@ -750,7 +750,7 @@
       }
 
       $("receiptCard").innerHTML = header
-        + '<div class="deepBox"><div class="lbHead">完整八章通關報告 · 已放行<span class="freeTicketPaper">' + FREE_STAR_SVG + '<span>限時免費</span><s>NT$399</s></span></div>'
+        + '<div class="deepBox"><div class="lbHead">完整八章通關報告 · 已放行<span class="freeTicketPaper">' + FREE_STAR_SVG + '<span>目前免費</span></span></div>'
         + repNavHTML()
         + repSec("一", toc[0], ch1)
         + repSec("二", toc[1], buildCh2(key))

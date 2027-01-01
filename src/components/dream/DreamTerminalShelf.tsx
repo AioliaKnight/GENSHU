@@ -86,7 +86,7 @@ export function DreamTerminalShelf() {
                 </span>
               </h3>
               <span className="inline-flex items-center rounded-[6px] border border-[var(--gold-on-dark)]/55 bg-[var(--bg-page)] px-2.5 py-1 text-[12px] tracking-[0.06em] text-[var(--gold-on-dark)]">
-                今晚通關中 · 限時免費
+                今晚通關中 · 目前免費
               </span>
             </div>
             <p className="mt-2.5 text-[14.5px] leading-[1.9] text-[var(--text-secondary)]">

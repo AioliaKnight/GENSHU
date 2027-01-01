@@ -223,7 +223,7 @@ function ReversedMethodVisualCard({
               title={`檢視前位牌：${item.precedingCardLabel}`}
             >
               <div className="w-[74px] sm:w-[82px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b]">
-                <img
+                <img width={900} height={1539}
                   src={getTarotArtworkPath(item.precedingCardId)}
                   alt={item.precedingCardLabel || "前位牌"}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -248,7 +248,7 @@ function ReversedMethodVisualCard({
                 className="w-[74px] sm:w-[82px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
                 title="點擊翻轉正逆位對照"
               >
-                <img
+                <img width={900} height={1539}
                   src={getTarotArtworkPath(displayCardId)}
                   alt={displayCardLabel}
                   className={`w-full h-full object-cover transition-transform duration-500 ${
@@ -271,7 +271,7 @@ function ReversedMethodVisualCard({
                 aria-label={`翻轉 ${displayCardLabel} 觀察${isReversed ? "正位" : "逆位"}`}
                 className="w-[82px] sm:w-[88px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] cursor-pointer touch-manipulation"
               >
-                <img
+                <img width={900} height={1539}
                   src={getTarotArtworkPath(displayCardId)}
                   alt={displayCardLabel}
                   className={`w-full h-full object-cover transition-transform duration-500 ${
@@ -699,7 +699,7 @@ export function ReversedNineVisualSection() {
                     idx === 1 ? "ring-2 ring-[var(--gold-on-dark)]" : ""
                   }`}
                 >
-                  <img
+                  <img width={900} height={1539}
                     src={getTarotArtworkPath(cardId)}
                     alt={getCardName(cardId)}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -795,7 +795,7 @@ export function ReversedNineVisualSection() {
                         title={`查閱 ${getCardName(cid)}`}
                         className="w-10 aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b] hover:opacity-90 transition-opacity touch-manipulation"
                       >
-                        <img
+                        <img width={900} height={1539}
                           src={getTarotArtworkPath(cid)}
                           alt={getCardName(cid)}
                           className="w-full h-full object-cover"
@@ -913,7 +913,7 @@ export function ReversedNineVisualSection() {
               className="group text-left rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3 flex items-start gap-2.5 transition-colors touch-manipulation"
             >
               <div className="w-12 aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b] shrink-0">
-                <img
+                <img width={900} height={1539}
                   src={getTarotArtworkPath(cell.cardId)}
                   alt={cell.name}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"

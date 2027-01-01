@@ -14,11 +14,11 @@ export const GENSHU_CIS_VERSION = "v7.5" as const;
 
 /** Canvas/OG-safe solid colors (CSS var() is invalid in canvas fillStyle). */
 export const CANVAS_GOLD_ON_DARK = "#dfc79a";
-export const CANVAS_SEAL_BG = "#b8402f";
+export const CANVAS_SEAL_BG = "#b23a24"; // 印泥朱砂（globals --seal-cinnabar 同值）
 export const CANVAS_SEAL_INK = "#fdf8ef";
 
 /** Browser/PWA theme-color per Taiji face (meta content cannot use CSS var()). */
-export const THEME_COLOR = { yang: "#e8e1d5", yin: "#131210" } as const;
+export const THEME_COLOR = { yang: "#e3dcd0", yin: "#11100e" } as const; // 對齊 --bg-page（layout/PWA 同值）
 
 export const GENSHU_PALETTE = {
   yang: {

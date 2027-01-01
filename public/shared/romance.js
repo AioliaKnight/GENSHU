@@ -31,8 +31,10 @@
     imagesState = "loading";
     var sc = document.createElement("script");
     sc.src = "/shared/romance-images.js";
-    sc.onload = function () { imagesState = "done"; applyImages(); done(); };
-    sc.onerror = function () { imagesState = "failed"; done(); };
+    var settled = false;
+    var timer = setTimeout(function () { if (!settled) { settled = true; imagesState = "failed"; done(); } }, 8000);
+    sc.onload = function () { if (!settled) { settled = true; clearTimeout(timer); imagesState = "done"; applyImages(); done(); } };
+    sc.onerror = function () { if (!settled) { settled = true; clearTimeout(timer); imagesState = "failed"; done(); } };
     document.head.appendChild(sc);
   }
   var STAGES = ["初見", "熟客", "交心", "特別的人"];
@@ -303,17 +305,17 @@
     azhao: [
       { stage: 1, img: "/night/diner.webp", title: "打烊前的食堂", caption: "燈還亮著，湯還熱著。他記得你不吃什麼。" },
       { stage: 2, img: "/shared/romance/azhao-bowl.webp", title: "多擺的那副碗筷", caption: "員工餐多一個人。有些話，只跟你說。" },
-      { stage: 3, img: "/night/dawn.webp", title: "天亮前的一碗", caption: "打烊後，燈為你多留一盞。" }
+      { stage: 3, img: "/night/climax-diner.webp", title: "天亮前的一碗", caption: "打烊後，燈為你多留一盞。" }
     ],
     xie: [
       { stage: 1, img: "/night/train.webp", title: "你的位置", caption: "靠窗、避風、離門不遠。這個位置認人了。" },
       { stage: 2, img: "/shared/romance/xie-ticket.webp", title: "票根的約定", caption: "沒說出口的話，先讓紙替你記著。" },
-      { stage: 3, img: "/night/dawn.webp", title: "終點站的燈", caption: "不管你下不下車，這個位置永遠留給你。" }
+      { stage: 3, img: "/night/climax-train.webp", title: "終點站的燈", caption: "不管你下不下車，這個位置永遠留給你。" }
     ],
     shen: [
       { stage: 1, img: "/night/obs.webp", title: "窗邊的植物", caption: "葉子朝著你。她先聽你的星星，再泡茶。" },
       { stage: 2, img: "/shared/romance/shen-tea.webp", title: "花開的聲音", caption: "有些緣分不用催，它自己來。" },
-      { stage: 3, img: "/night/dawn.webp", title: "溫室的清晨", caption: "冬天是休息的季節，春天會來的。" }
+      { stage: 3, img: "/night/climax-obs.webp", title: "溫室的清晨", caption: "冬天是休息的季節，春天會來的。" }
     ]
   };
   /* 節氣限定：二十四節氣以日期推估（交界前後一兩天店裡都算數），
@@ -498,7 +500,7 @@
   function stageProgress(n) {
     var s = stageOf(n);
     if (s >= 3) return STAGES[3] + " · 燈為你多留一盞";
-    return STAGES[s] + " · 還差 " + (STAGE_NEED[s] - n) + " 晚到「" + STAGES[s + 1] + "」";
+    return STAGES[s] + " · " + ["慢慢坐，店裡會記得你", "他開始記得你的口味了", "有些話，他只跟你說"][s];
   }
   /* 記憶互斥：新選擇蓋掉舊的，不同時存在兩個相反記憶 */
   var MEMORY_GROUPS = [["cilantro-no", "cilantro-yes"], ["plant-flower", "plant-leaf", "plant-chosen"]];
@@ -509,7 +511,7 @@
     });
     rec.memory[flag] = true;
   }
-  function dayIndex() { return Math.floor(Date.now() / 86400000); }
+  function dayIndex() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); } /* 本地日，與 todayKey 同一隻鐘 */
   function reduced() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
   function epIndexFor(key, rec) { return (dayIndex() + (rec.played || 0)) % EPISODES[key].length; }
 
@@ -525,7 +527,18 @@
     return true;
   }
   function openSheet() {
-    if (!window.__romanceImages && imagesState !== "failed") { ensureImages(openSheet); return; }
+    if (!window.__romanceImages && imagesState !== "failed") {
+      var btn = document.getElementById("romanceBtn");
+      if (btn && !btn.disabled) {
+        btn.disabled = true; btn.setAttribute("aria-busy", "true");
+        btn.dataset.label = btn.textContent; btn.textContent = "正在推門…";
+      }
+      ensureImages(function () {
+        if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+        openSheet();
+      });
+      return;
+    }
     applyImages();
     closeSheet();
     var st = load();
@@ -635,6 +648,15 @@
       else b.disabled = true;
       qbox.appendChild(b);
     });
+    /* 大廳分層：角色與限定是主角，支線與圖鑑收次層，展開才看 */
+    var details = document.createElement("details");
+    details.className = "romance-details";
+    var summary = document.createElement("summary");
+    summary.textContent = "命盤支線與心動圖鑑";
+    details.appendChild(summary);
+    qbox.parentNode.insertBefore(details, qbox);
+    details.appendChild(qbox);
+    details.appendChild(cbox);
   }
   function closeSheet() { var w = document.getElementById("romanceSheet"); if (w) w.remove(); }
   function showCg(wrap, key, cg) {

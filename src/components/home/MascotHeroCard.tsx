@@ -132,17 +132,17 @@ export function MascotHeroCard({
           <div className="flex flex-wrap gap-2.5 pt-1">
             <button
               type="button"
-              onClick={() => (onOpenCompanion ? onOpenCompanion() : scrollTo("spirit-sanctuary"))}
+              onClick={() => (onOpenDaily ? onOpenDaily() : scrollTo("daily-hub"))}
               className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full bg-[var(--accent-brand)] px-5 py-2.5 text-sm font-medium text-white cursor-pointer touch-manipulation"
             >
-              陪{mascot.nameZh}互動
+              看今日運勢
             </button>
             <button
               type="button"
-              onClick={() => (onOpenDaily ? onOpenDaily() : scrollTo("daily-hub"))}
+              onClick={() => (onOpenCompanion ? onOpenCompanion() : scrollTo("spirit-sanctuary"))}
               className="btn-tactile min-h-[44px] whitespace-nowrap rounded-full border border-[var(--accent-brand)]/45 px-5 py-2.5 text-sm font-medium text-[var(--accent-brand)] hover:bg-[var(--accent-brand-bg)]/50 transition-colors cursor-pointer touch-manipulation"
             >
-              看今日運勢
+              陪{mascot.nameZh}互動
             </button>
           </div>
         </div>

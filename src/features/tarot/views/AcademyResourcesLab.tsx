@@ -84,7 +84,7 @@ export function RwsSymbolMotifsSection() {
                   className="group flex flex-col items-center gap-1 text-center touch-manipulation"
                 >
                   <div className="w-full max-w-[68px] aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b]">
-                    <img
+                    <img width={900} height={1539}
                       src={getTarotArtworkPath(cardId)}
                       alt={getCardName(cardId)}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -209,7 +209,7 @@ export function TarotBirthCardLab() {
                   className="group text-left rounded-[3px] bg-[var(--bg-reading-well)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-3.5 flex items-start gap-3 transition-colors touch-manipulation"
                 >
                   <div className="w-[64px] aspect-[100/171] rounded-[4px] overflow-hidden bg-[#0e0d0b] shrink-0">
-                    <img
+                    <img width={900} height={1539}
                       src={getTarotArtworkPath(card.id)}
                       alt={card.name}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

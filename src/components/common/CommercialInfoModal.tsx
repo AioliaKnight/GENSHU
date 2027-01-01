@@ -90,7 +90,7 @@ export function CommercialInfoModal({
           {(
             [
               ["brand", "關於GENSHU · 玄樞", Compass],
-              ["faq", "常見問題 FAQ", HelpCircle],
+              ["faq", "常見問題", HelpCircle],
               ["privacy", "隱私權政策", ShieldCheck],
               ["terms", "服務條款與免責", FileText],
             ] as const
