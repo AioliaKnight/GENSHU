@@ -648,9 +648,9 @@ box.innerHTML=(state.moodChosen?'<span class="cpill">今晚 · <b>'+MOODS[state.
 /* ---------- 6. 判語揭曉 ---------- */
 var RBRAND='<div class="rBrand" aria-label="GENSHU · 玄樞"><svg class="gMark" viewBox="0 0 40 40" aria-hidden="true"><use href="#genshuMark"/></svg><b>GENSHU</b><span class="gDiv" aria-hidden="true"></span><span>玄樞</span></div>';
 var FREE_STAR_SVG='<svg class="freeStar" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z" fill="currentColor"/></svg>';
-var FREE_BTN_HTML='<span class="ticketMain">解鎖今晚八章報告</span><span class="ticketStub">'+FREE_STAR_SVG+'<span>限時免費</span><s aria-label="原價399元">399</s></span>';
-var FREE_OPEN_HTML='<span class="ticketMain">翻開今晚八章報告</span><span class="ticketStub"><span>限時免費</span></span>';
-var FREE_PAPER_TICKET='<span class="freeTicketPaper"><span class="freeTicketMark">'+FREE_STAR_SVG+'<span>贈票</span></span><span class="freeTicketBody"><span>限時免費</span><s aria-label="原價399元">NT$399</s></span></span>';
+var FREE_BTN_HTML='<span class="ticketMain">解鎖今晚八章報告</span><span class="ticketStub">'+FREE_STAR_SVG+'<span>目前免費</span></span>';
+var FREE_OPEN_HTML='<span class="ticketMain">翻開今晚八章報告</span><span class="ticketStub"><span>目前免費</span></span>';
+var FREE_PAPER_TICKET='<span class="freeTicketPaper"><span class="freeTicketMark">'+FREE_STAR_SVG+'<span>贈票</span></span><span class="freeTicketBody"><span>目前免費</span></span></span>';
 
 function plateHTML(w,caption){return '<figure class="reportPlate"><img src="'+w.img.replace(".webp","-s.webp")+'" srcset="'+w.img.replace(".webp","-s.webp")+' 480w, '+w.img.replace(".webp","-m.webp")+' 828w" sizes="(max-width:760px) 240px, 640px" loading="lazy" decoding="async" alt="'+w.alt+'" /><span class="plateSeal" style="color:'+w.color+';border-color:'+w.color+'">'+w.stamp+'</span><figcaption>'+caption+'</figcaption></figure>'}
 
@@ -703,7 +703,7 @@ $("receiptCard").innerHTML=RBRAND+'<div class="rShop">夜間營業</div><div cla
 +'<p class="rText">'+w.endingText.replace(/\n/g,"<br>")+"</p><hr>"+threadHTML(key)+"<hr>"
 +'<ul class="rList">'+rows+"</ul><hr>"+deepHTML(key)+"<hr>"+(state.live?liveHTML()+"<hr>":"")
 +'<p class="bridgeLine">今晚這一件事，說到這裡。其他兩扇門留給下一個雨夜——<br>櫃檯那邊，燈已經調亮，天快亮了。</p><hr>'
-+'<p class="rFoot">謝謝你今晚來坐坐 · 雨夜再見<br>今晚八章深度報告限時免費解鎖，啟封後都在小票裡，慢慢看</p>';
++'<p class="rFoot">謝謝你今晚來坐坐 · 雨夜再見<br>今晚八章深度報告目前免費解鎖，啟封後都在小票裡，慢慢看</p>';
 $("downloadBtn").style.display=state.unlocked?"":"none";
 if($("shareBtn"))$("shareBtn").style.display=state.chart?"":"none";
 if($("printBtn"))$("printBtn").style.display=state.unlocked?"":"none";
@@ -1456,7 +1456,7 @@ function deepHTML(world){var w=WORLDS[world];
     +'<div><small>推 開 之 門</small><b>'+w.shortName+'</b></div>'
     +'<div><small>命 盤 錨 點</small><b>'+esc(anchor)+'</b></div>'
     +'</div>';
-  var openTicket='<span class="freeTicketPaper"><span class="freeTicketMark">'+FREE_STAR_SVG+'<span>贈票</span></span><span class="freeTicketBody"><span>限時免費已啟封</span></span></span>';
+  var openTicket='<span class="freeTicketPaper"><span class="freeTicketMark">'+FREE_STAR_SVG+'<span>贈票</span></span><span class="freeTicketBody"><span>目前免費已啟封</span></span></span>';
   return '<div class="deepBox"><div class="lbHead">'+LOCK_SVG+'今晚這一份報告 · 八章全開'+openTicket+'</div>'+meta+repNavHTML()
     +repSec("一",REPORT_TOC[world][0],letterHTML(world))
     +repSec("二",REPORT_TOC[world][1],basisHTML(world))
@@ -1600,7 +1600,7 @@ $("paywall").classList.remove("show");state.paying=false;
 $("ritualImg").src=imgVariant(w.img);$("ritualImg").alt=w.alt;
 $("ritualTitle").textContent=w.host+"的今晚八章報告，為你留好了";
 $("ritualText").innerHTML="掌櫃深讀、三脈交叉印證、專題雙面鏡、十二月真實流年曲線、心理畫像與七日實驗——<br>"+
-"一煩惱一報告，都寫在這一頁裡。"+(state.live?"<br>活盤也啟動了，明早開始陪你走。":"")+"目前限時免費解鎖，輕按印章，親手翻開。";
+"一煩惱一報告，都寫在這一頁裡。"+(state.live?"<br>活盤也啟動了，明早開始陪你走。":"")+"目前目前免費解鎖，輕按印章，親手翻開。";
 var seal=$("sealBtn");seal.className="";seal.textContent=w.stamp;seal.style.display="";
 $("ritualHint").textContent="輕按印章，把這一頁翻開";
 $("ritualGo").className="bigBtn ticketBtn";$("ritualGo").innerHTML=FREE_OPEN_HTML;

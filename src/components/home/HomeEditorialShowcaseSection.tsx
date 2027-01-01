@@ -153,7 +153,7 @@ export function HomeEditorialShowcaseSection({
       {/* Zone B: Featured 3-Column Gallery Experiences + Slim Ritual/Intent Bar */}
       <section aria-label="今晚精選體驗" className="space-y-3.5">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <h2 className="font-serif-editorial text-base font-medium text-[var(--text-main)] tracking-[0.02em]">
+          <h2 className="font-serif-editorial text-lg font-semibold text-[var(--text-main)] tracking-[0.02em]">
             今晚精選
           </h2>
           <Link
@@ -176,6 +176,8 @@ export function HomeEditorialShowcaseSection({
               <img
                 src="/night/cover-s.webp"
                 alt="雨夜巷子盡頭亮著溫暖燈光的三扇門"
+                width={480}
+                height={853}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -188,7 +190,7 @@ export function HomeEditorialShowcaseSection({
                     《夜間營業》
                   </span>
                   <span className="px-2 py-0.5 rounded-full pill-gold text-[11.5px] font-medium whitespace-nowrap">
-                    雨夜贈票・限時免費
+                    雨夜贈票・目前免費
                   </span>
                 </div>
                 <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)]">
@@ -212,6 +214,8 @@ export function HomeEditorialShowcaseSection({
               <img
                 src="/dream/cover-s.webp"
                 alt="雲端奇幻夢境海關入境大廳"
+                width={480}
+                height={600}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -224,7 +228,7 @@ export function HomeEditorialShowcaseSection({
                     《夢境海關》
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-[var(--accent-brand-bg)] text-[var(--accent-brand)] text-[11.5px] font-medium whitespace-nowrap">
-                    奇幻吐槽・限時免費
+                    奇幻吐槽・目前免費
                   </span>
                 </div>
                 <p className="text-[13px] leading-[1.65] text-[var(--text-secondary)]">

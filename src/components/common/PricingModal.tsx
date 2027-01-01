@@ -312,7 +312,7 @@ export function PricingModal({
                               plan.monthlyPriceTwd * 12 -
                               plan.yearlyPriceTwd
                             ).toLocaleString()} / 年）`
-                          : `約 ${plan.monthlyPriceUsd} USD / 月 · 自動續訂可隨時取消`}
+                          : enforced ? `約 ${plan.monthlyPriceUsd} USD / 月 · 自動續訂可隨時取消` : "規劃價格 · 收款準備中，尚未開放扣款"}
                       </div>
                     )}
                   </div>

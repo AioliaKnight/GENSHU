@@ -1628,58 +1628,58 @@ export function StudioAppClient({ initialTab = "overview" }: { initialTab?: TabK
                   <button
                     type="button"
                     onClick={() => setShowOnboardingTour(true)}
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer font-semibold tone-indigo touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer font-semibold tone-indigo touch-manipulation"
                   >
                     新手導覽
                   </button>
                   <Link
                     href="/home"
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)] touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)] touch-manipulation"
                   >
                     APP 首頁
                   </Link>
                   <Link
                     href="/brand"
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)] touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] font-semibold text-[var(--text-main)] touch-manipulation"
                   >
                     品牌介紹
                   </Link>
                   <button
                     type="button"
                     onClick={() => setLegalTab("faq")}
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer touch-manipulation"
                   >
-                    FAQ
+                    常見問題
                   </button>
                   <Link
                     href="/privacy"
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
                   >
                     隱私權政策
                   </Link>
                   <Link
                     href="/terms"
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
                   >
                     服務條款
                   </Link>
                   <Link
                     href="/support"
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] touch-manipulation"
                   >
                     支援與資料刪除
                   </Link>
                   <button
                     type="button"
                     onClick={() => setShowGlossary(true)}
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:text-[var(--accent-gold)] cursor-pointer touch-manipulation"
                   >
                     典籍百科
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowPricing(true)}
-                    className="inline-flex min-h-[40px] sm:min-h-[32px] items-center px-1.5 -mx-1.5 rounded-md hover:underline cursor-pointer font-semibold tone-brand touch-manipulation"
+                    className="inline-flex min-h-[40px] sm:min-h-[40px] items-center px-1.5 -mx-1.5 rounded-md hover:underline cursor-pointer font-semibold tone-brand touch-manipulation"
                   >
                     會員方案
                   </button>

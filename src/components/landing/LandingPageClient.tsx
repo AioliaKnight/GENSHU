@@ -23,7 +23,6 @@ import { NAV_GROUPS } from "@/components/layout/MobileBottomNav";
 import { BRAND_IDENTITY } from "@/lib/brand";
 import { SUB_BRAND_KILN_PALETTE } from "@/lib/palette";
 import { PRICING_PLANS } from "@/lib/entitlements";
-import { SUBSCRIPTION_COMPLIANCE_SUMMARY } from "@/lib/legal";
 import { KB_MANIFEST } from "@/lib/data/kbManifest.generated";
 import { getPathForTab, resolveTabFromLocation, STUDIO_ROUTES } from "@/lib/seoRoutes";
 import { STORAGE_KEYS, applySavedTheme } from "@/lib/storage";
@@ -407,7 +406,7 @@ export function LandingPageClient() {
                   <h1 className="font-serif-editorial text-[34px] sm:text-[48px] lg:text-[54px] font-bold tracking-[0.03em] leading-[1.2] text-[var(--text-main)] text-balance">
                     在喧囂的日常裡
                     <span className="block mt-2 font-serif-editorial font-medium tone-brand text-[24px] sm:text-[34px] lg:text-[38px] tracking-[0.06em] leading-[1.3]">
-                      留一面真正懂你的安靜明鏡
+                      看完命盤，關掉頁面，好好生活
                     </span>
                   </h1>
 
@@ -483,8 +482,7 @@ export function LandingPageClient() {
                       src="/brand/landing-hero-night.jpg"
                       alt="GENSHU 玄樞 — 松煙墨硯與銅金渾天儀星軌（陰面）"
                       fill
-                      loading="eager"
-                      fetchPriority="high"
+                      loading="lazy"
                       sizes="(max-width: 1024px) 100vw, 480px"
                       className="object-cover object-right brand-backdrop-night" />
                     <div className="absolute top-0 left-0 px-3 py-1.5 bg-[var(--bg-page)]/94 border-r border-b border-[var(--border-subtle)] rounded-br-lg text-[length:var(--type-meta)] font-mono tracking-[0.1em] text-[var(--text-secondary)]">
@@ -520,23 +518,23 @@ export function LandingPageClient() {
                         </div>
                       </div>
                       <span className="text-[length:var(--type-meta)] font-mono px-2 py-0.5 rounded-full pill-jade font-medium shrink-0">
-                        範例預覽 · 一致 92%
+                        範例預覽 · 兩邊並列看
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-[length:var(--type-meta)]">
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[length:var(--type-body)] text-[var(--text-muted)]">東方看大環境與時機</div>
-                        <div className="font-mono font-bold tone-jade mt-0.5">84 分 · 順風推進期</div>
+                        <div className="font-mono font-bold tone-jade mt-0.5">順風推進期</div>
                       </div>
                       <div className="rounded-xl px-3 py-2 surface-elevated border border-[var(--border-subtle)]">
                         <div className="text-[length:var(--type-body)] text-[var(--text-muted)]">西方看內心與狀態</div>
-                        <div className="font-mono font-bold tone-gold mt-0.5">79 分 · 能量穩定</div>
+                        <div className="font-mono font-bold tone-gold mt-0.5">能量穩定</div>
                       </div>
                     </div>
 
                     <p className="text-[length:var(--type-body)] leading-relaxed text-[var(--text-secondary)]">
-                      今年重心：把力氣留在最能發揮的舞台；提醒：簽約與重大決定前替自己多留一步緩衝。
+                      範例讀法：東方看時機、西方看狀態，兩邊講法不同就並列標明，不硬湊一個分數。輸入你的生辰後，這裡換成你的真盤面。
                     </p>
                   </div>
                 </div>
@@ -830,6 +828,21 @@ export function LandingPageClient() {
           </div>
         </section>
 
+        {/* Night public entrance (Lee 2027-01-01: /night 可公開) */}
+        <section aria-label="夜間營業" className="max-w-6xl mx-auto px-4 sm:px-6 pb-7 sm:pb-9">
+          <Link href="/night" className="group grid grid-cols-1 sm:grid-cols-[220px_1fr] overflow-hidden rounded-2xl border border-[var(--border-subtle)] surface-card hover:border-[var(--accent-gold)]/60 transition-colors">
+            <span className="relative block h-36 sm:h-full min-h-[144px] overflow-hidden bg-[var(--bg-card-elevated)]">
+              <Image src="/night/cover-s.webp" alt="雨夜巷子盡頭亮著溫暖燈光的三扇門" fill sizes="(max-width: 640px) 100vw, 220px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+            </span>
+            <span className="flex flex-col justify-center gap-2 p-5 sm:p-6">
+              <span className="text-[length:var(--type-meta)] font-mono tracking-[0.2em] tone-gold">夜間營業 · 目前免費完整開放</span>
+              <span className="font-serif-editorial text-xl sm:text-2xl font-bold text-[var(--text-main)]">睡不著，先進一扇門</span>
+              <span className="text-[13px] sm:text-sm leading-[1.8] text-[var(--text-secondary)]">一晚一煩惱，只走一扇門：深夜食堂看八字、夜行列車看紫微、屋頂溫室看占星。五幕對話後登記生辰，真盤面八章報告免費完整交付，不收款、不訂閱。</span>
+              <span className="text-xs font-semibold tone-brand inline-flex items-center gap-1">推門進去 <ArrowRight className="w-3.5 h-3.5" /></span>
+            </span>
+          </Link>
+        </section>
+
         {/* 7. Section 04: Transparent Pricing Plans */}
         <section
           id="pricing"
@@ -840,11 +853,11 @@ export function LandingPageClient() {
               <div className="text-[length:var(--type-meta)] font-mono tracking-[0.2em] uppercase tone-brand font-medium">
                 04 · 方案介紹
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
-                免費就能體驗核心功能，有需要再升級
+              <h2 className="font-serif-editorial text-[22px] sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+                免費先用，深度報告準備中
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-                免費版即可使用個人總覽、基礎排盤、塔羅易經與典籍百科；想把時間軸看長一點，再考慮升級。
+                免費排盤永久保留。目前不收款、不自動續訂；深度報告將採單次購買，收款準備中，開放前不會扣款。以下為規劃方案與價格，先攤開給你看。
               </p>
             </div>
 
@@ -891,7 +904,7 @@ export function LandingPageClient() {
                               </span>
                             </div>
                             <div className="text-[length:var(--type-meta)] font-mono text-[var(--text-muted)]">
-                              年繳 NT${plan.yearlyPriceTwd.toLocaleString()} / 年 · 約 {plan.monthlyPriceUsd} USD/mo
+                              規劃價格 · 收款準備中，尚未開放購買
                             </div>
                           </div>
                         )}
@@ -915,7 +928,7 @@ export function LandingPageClient() {
                         isHighlight ? "btn-imperial" : "btn-secondary"
                       }`}
                     >
-                      <span>{plan.ctaLabel}</span>
+                      <span>{plan.tier === "free" ? plan.ctaLabel : "收款準備中，先免費體驗"}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -925,7 +938,7 @@ export function LandingPageClient() {
 
             {/* Dual-Platform Store Subscription Disclosure */}
             <div className="reading-well rounded-xl border border-[var(--border-subtle)] p-4 text-[length:var(--type-body)] leading-[1.78] text-[var(--text-muted)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <p className="max-w-[70ch]">{SUBSCRIPTION_COMPLIANCE_SUMMARY}</p>
+              <p className="max-w-[70ch]">目前不收款、不自動續訂。未來開放單次深度報告時，價格、內容與條款會在購買前清楚揭露，買不買由你決定。</p>
               <div className="flex flex-wrap items-center gap-3 shrink-0 font-semibold">
                 <Link href="/terms#subscriptions" className="tone-brand hover:underline">
                   訂閱條款
@@ -946,9 +959,9 @@ export function LandingPageClient() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="space-y-2">
               <div className="text-[length:var(--type-meta)] font-mono tracking-[0.2em] uppercase tone-brand font-medium">
-                05 · 常見問題
+                05 · 先問清楚
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
+              <h2 className="font-serif-editorial text-[22px] sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--text-main)]">
                 常見問題
               </h2>
             </div>
@@ -992,7 +1005,7 @@ export function LandingPageClient() {
               <div className="flex justify-center">
                 <BrandLockup size="sm" variant="celadon-ground" layout="stacked" subtitle="WWW.GENSHU.APP" />
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-[32px] font-bold tracking-[0.03em] leading-snug text-[var(--panel-celadon-ink)]">
+              <h2 className="font-serif-editorial text-[22px] sm:text-[28px] font-bold tracking-[0.03em] leading-snug text-[var(--panel-celadon-ink)]">
                 準備好翻開你的個人使用說明書了嗎？
               </h2>
               <p className="text-[13px] sm:text-sm text-[var(--panel-celadon-soft)] max-w-lg mx-auto leading-[1.8]">
@@ -1107,6 +1120,15 @@ export function LandingPageClient() {
             <Link href="/tarot" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)]">
               偉特塔羅
             </Link>
+            <Link href="/night" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
+              夜間營業
+            </Link>
+            <Link href="/dream" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
+              夢境海關
+            </Link>
+            <a href="mailto:info@genshu.app" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
+              客服聯絡：info@genshu.app
+            </a>
             <span className="opacity-30 hidden sm:inline" aria-hidden="true">|</span>
             <Link href="/privacy" className="inline-flex min-h-[40px] items-center hover:text-[var(--text-main)] font-medium">
               隱私權政策

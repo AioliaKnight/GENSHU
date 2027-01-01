@@ -842,7 +842,7 @@ export function AcademyView() {
                   onClick={() => openAtlasSuit(p.suit)}
                   className="group text-left surface-card rounded-[3px] p-4 flex gap-3.5 items-start hover:border-[var(--accent-starlight)] transition-colors touch-manipulation"
                 >
-                  <img
+                  <img width={900} height={1539}
                     src={getTarotArtworkPath(p.sampleId)}
                     alt={p.title}
                     className="w-18 aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] shrink-0"
@@ -898,7 +898,7 @@ export function AcademyView() {
                           className="group flex flex-col items-center gap-1 touch-manipulation"
                         >
                           <div className="w-full max-w-[60px] aspect-[100/171] rounded-md overflow-hidden bg-[#0e0d0b]">
-                            <img
+                            <img width={900} height={1539}
                               src={getTarotArtworkPath(cid)}
                               alt={card.name}
                               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
@@ -1356,7 +1356,7 @@ export function AcademyView() {
                     }`}
                     title={selectedChoice ? `檢視 ${dynamicQuiz.target.name} 牌典` : undefined}
                   >
-                    <img
+                    <img width={900} height={1539}
                       src={getTarotArtworkPath(dynamicQuiz.target.id)}
                       alt="認牌題目"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -1491,7 +1491,7 @@ export function AcademyView() {
                         className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
                       >
                         <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
-                          <img
+                          <img width={900} height={1539}
                             src={getTarotArtworkPath(cardA.id)}
                             alt={cardA.name}
                             className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
@@ -1514,7 +1514,7 @@ export function AcademyView() {
                         className="group w-28 sm:w-32 text-center space-y-1.5 touch-manipulation"
                       >
                         <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
-                          <img
+                          <img width={900} height={1539}
                             src={getTarotArtworkPath(cardB.id)}
                             alt={cardB.name}
                             className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
@@ -1649,7 +1649,7 @@ export function AcademyView() {
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
                     <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
-                      <img
+                      <img width={900} height={1539}
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
                         className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
@@ -1776,7 +1776,7 @@ export function AcademyView() {
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
                     <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
-                      <img
+                      <img width={900} height={1539}
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -1900,7 +1900,7 @@ export function AcademyView() {
                     className="group w-40 shrink-0 text-center space-y-1.5 touch-manipulation"
                   >
                     <div className="w-full aspect-[100/171] rounded-[3px] overflow-hidden bg-[#0e0d0b]">
-                      <img
+                      <img width={900} height={1539}
                         src={getTarotArtworkPath(card.id)}
                         alt={card.name}
                         className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
@@ -2123,7 +2123,7 @@ export function AcademyView() {
                     <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
                       {!currentSprintQ.hideCardImage && (
                         <div className="flex items-center gap-2.5 shrink-0">
-                          <img
+                          <img width={900} height={1539}
                             src={getTarotArtworkPath(currentSprintQ.cardId)}
                             alt="考題牌面"
                             className={`w-36 sm:w-40 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] ${
@@ -2131,7 +2131,7 @@ export function AcademyView() {
                             }`}
                           />
                           {currentSprintQ.cardBId && (
-                            <img
+                            <img width={900} height={1539}
                               src={getTarotArtworkPath(currentSprintQ.cardBId)}
                               alt="考題第二張牌面"
                               className={`w-36 sm:w-40 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] ${
@@ -2298,7 +2298,7 @@ export function AcademyView() {
                                     key={item.q.uid}
                                     className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-elevated)] p-3.5 flex items-start gap-3"
                                   >
-                                    <img
+                                    <img width={900} height={1539}
                                       src={getTarotArtworkPath(c.id)}
                                       alt={c.name}
                                       className="w-12 aspect-[100/171] rounded-md object-cover bg-[#0e0d0b] shrink-0"

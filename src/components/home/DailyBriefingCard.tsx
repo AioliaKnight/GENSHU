@@ -29,6 +29,7 @@ interface DailyBriefingCardProps {
   morningTime: string;
   onOpenNotifications: () => void;
   sealedTodayOverride?: boolean;
+  isDefaultSign?: boolean;
   onOpenSettlingRitual?: () => void;
 }
 
@@ -43,6 +44,7 @@ export function DailyBriefingCard({
   morningTime,
   onOpenNotifications,
   sealedTodayOverride,
+  isDefaultSign,
   onOpenSettlingRitual,
 }: DailyBriefingCardProps) {
   const prefersReduced = useReducedMotion();
@@ -114,17 +116,17 @@ export function DailyBriefingCard({
   const safeSign = briefing?.sign ?? ZODIAC_SIGNS[4];
   const safeCompatSign = briefing?.compatibleSign ?? ZODIAC_SIGNS[0];
   const safeLuckyColor = briefing?.luckyColor ?? { name: "汝窯天青", hex: "#3A6D66" };
-  const safeOverallScore = Number.isFinite(briefing?.overallScore) ? briefing.overallScore : 78;
+  const safeOverallScore = Number.isFinite(briefing?.overallScore) ? briefing.overallScore : null;
   const safeScores = {
-    career: Number.isFinite(briefing?.scores?.career) ? briefing.scores.career : 78,
-    love: Number.isFinite(briefing?.scores?.love) ? briefing.scores.love : 76,
-    wellness: Number.isFinite(briefing?.scores?.wellness) ? briefing.scores.wellness : 80,
+    career: Number.isFinite(briefing?.scores?.career) ? briefing.scores.career : null,
+    love: Number.isFinite(briefing?.scores?.love) ? briefing.scores.love : null,
+    wellness: Number.isFinite(briefing?.scores?.wellness) ? briefing.scores.wellness : null,
   };
 
   // Circular score gauge geometry (radius 25, circumference ~157.08)
   const radius = 25;
   const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - Math.max(0, Math.min(100, safeOverallScore)) / 100);
+  const dashOffset = circumference * (1 - Math.max(0, Math.min(100, safeOverallScore ?? 0)) / 100);
 
   const relationToneClass =
     briefing.almanac.personalZodiacRelation.tone === "jade"
@@ -277,7 +279,7 @@ export function DailyBriefingCard({
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
                     <span className="font-mono text-lg font-bold text-[var(--text-main)] tabular-nums">
-                      {briefing.overallScore}
+                      {safeOverallScore ?? "—"}
                     </span>
                     <span className="text-[length:var(--type-meta)] font-serif-editorial text-[var(--text-muted)] mt-0.5">
                       綜合分
@@ -302,6 +304,9 @@ export function DailyBriefingCard({
                       <span className="text-xs font-mono text-[var(--text-muted)]">
                         {safeSign.elementLabel} · {safeSign.ruler}
                       </span>
+                      {isDefaultSign && (
+                        <span className="text-[length:var(--type-meta)] text-[var(--text-muted)]">預設範例 · 點選你的星座</span>
+                      )}
                     </div>
                     <Link
                       href="/natal"
@@ -327,14 +332,14 @@ export function DailyBriefingCard({
                     <div className="flex items-center justify-between text-[length:var(--type-meta)]">
                       <span className="text-[var(--text-muted)]">{dim.label}</span>
                       <span className="font-mono font-bold text-[var(--text-main)] tabular-nums">
-                        {dim.value}
+                        {dim.value ?? "—"}
                       </span>
                     </div>
                     <div className="h-1.5 rounded-full bg-[var(--bg-track)] overflow-hidden">
                       <m.div
                         className="h-full rounded-full"
                         initial={prefersReduced ? false : { width: "0%" }}
-                        animate={{ width: `${dim.value}%` }}
+                        animate={{ width: `${dim.value ?? 0}%` }}
                         transition={{ duration: 0.55, ease: SONG_EASE }}
                         style={{ backgroundColor: dim.color }}
                       />

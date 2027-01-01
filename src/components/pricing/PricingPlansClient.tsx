@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { PRICING_PLANS, type PricingPlan } from "@/lib/entitlements";
 
@@ -42,23 +42,23 @@ function PlanCard({ plan, yearly }: { plan: PricingPlan; yearly: boolean }) {
           </li>
         ))}
       </ul>
-      <p className="text-xs text-[var(--text-muted)]">約美元 {plan.monthlyPriceUsd}／月</p>
+      <p className="text-xs text-[var(--text-muted)]">{plan.tier === "free" ? "永久免費" : "規劃價格 · 尚未開放購買，不會扣款"}</p>
       <Link
-        href={plan.tier === "free" ? "/overview" : "/login?returnTo=/pricing"}
+        href="/overview"
         className={`mt-auto inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-full text-sm font-medium transition-colors ${
           isPro
             ? "btn-imperial"
             : "surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
         }`}
       >
-        {plan.tier === "free" ? plan.ctaLabel : "登入後查看升級方式"}
+        {plan.tier === "free" ? plan.ctaLabel : "收款準備中，先免費體驗"}
       </Link>
     </article>
   );
 }
 
 export function PricingPlansClient() {
-  const [yearly, setYearly] = useState(true);
+  const yearly = false; // 收款未開放且方向為單次報告，不顯示月/年繳切換
   const free = PRICING_PLANS.find((p) => p.tier === "free");
   const pro = PRICING_PLANS.find((p) => p.tier === "pro");
   const master = PRICING_PLANS.find((p) => p.tier === "master");
@@ -66,30 +66,6 @@ export function PricingPlansClient() {
 
   return (
     <div className="space-y-4">
-      <div
-        className="inline-flex rounded-full p-1 segmented-track text-sm"
-        role="group"
-        aria-label="繳費週期"
-      >
-        {(
-          [
-            [false, "月繳"],
-            [true, "年繳"],
-          ] as const
-        ).map(([value, label]) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={yearly === value}
-            onClick={() => setYearly(value)}
-            className={`min-h-[40px] min-w-[84px] px-5 rounded-full font-medium cursor-pointer touch-manipulation transition-colors ${
-              yearly === value ? "btn-imperial" : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
 
       <section aria-label="免費與深度探索方案" className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
         <PlanCard plan={free} yearly={yearly} />
@@ -117,10 +93,10 @@ export function PricingPlansClient() {
           </ul>
           <p className="text-xs text-[var(--text-muted)]">{yearly ? `年繳約 NT$${Math.round(master.yearlyPriceTwd / 12)}／月 · ` : ""}約美元 {master.monthlyPriceUsd}／月</p>
           <Link
-            href="/login?returnTo=/pricing"
+            href="/overview"
             className="inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium surface-elevated border border-[var(--border-subtle)] hover:border-[var(--accent-brand)] text-[var(--text-main)]"
           >
-            登入後查看升級方式
+            收款準備中，先免費體驗
           </Link>
         </div>
       </details>

@@ -566,7 +566,7 @@ export function AccountCloudDialog({
                               <button
                                 type="button"
                                 onClick={() => setConfirmOverwrite(false)}
-                                className="min-h-[34px] rounded-lg surface-elevated text-xs text-[var(--text-secondary)] cursor-pointer"
+                                className="min-h-[40px] rounded-lg surface-elevated text-xs text-[var(--text-secondary)] cursor-pointer"
                               >
                                 取消
                               </button>
@@ -574,7 +574,7 @@ export function AccountCloudDialog({
                                 type="button"
                                 disabled={busyAction !== null}
                                 onClick={() => void handleCloudRestore("overwrite")}
-                                className="min-h-[34px] rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
+                                className="min-h-[40px] rounded-lg btn-imperial text-xs font-semibold cursor-pointer"
                               >
                                 {busyAction === "restore_overwrite" ? "覆蓋中…" : "確認覆蓋"}
                               </button>
@@ -620,7 +620,7 @@ export function AccountCloudDialog({
                           <button
                             type="button"
                             onClick={() => setConfirmCloudDelete(false)}
-                            className="min-h-[34px] px-3 rounded-lg text-xs text-[var(--text-secondary)] cursor-pointer"
+                            className="min-h-[40px] px-3 rounded-lg text-xs text-[var(--text-secondary)] cursor-pointer"
                           >
                             取消
                           </button>

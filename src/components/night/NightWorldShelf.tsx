@@ -105,7 +105,7 @@ export function NightWorldShelf() {
                   <span>贈票</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 pl-2">
-                  <span>今晚營業中 · 限時免費</span>
+                  <span>今晚營業中 · 目前免費</span>
                   <s className="tabular-nums text-[11.5px] text-[var(--text-muted)]" aria-label="原價399元">
                     NT$399
                   </s>
@@ -113,7 +113,7 @@ export function NightWorldShelf() {
               </span>
             </div>
             <p className="mt-2.5 text-[14.5px] leading-[1.9] text-[var(--text-secondary)]">
-              一晚一煩惱，只走一扇門。八字、紫微、占星三扇門，完整八章個人化報告限時免費啟封。
+              一晚一煩惱，只走一扇門。八字、紫微、占星三扇門，完整八章個人化報告目前免費啟封。
             </p>
             <a
               href="#stage"

@@ -239,7 +239,7 @@ function CardDetailContent({
             onClick={onOpenLightbox}
             className="relative block w-full group rounded-[3px] overflow-hidden bg-[#0e0d0b] touch-manipulation"
           >
-            <img
+            <img width={900} height={1539}
               src={getTarotArtworkPath(card.id)}
               alt={`${card.name} (${card.nameEn})`}
               className={`w-full aspect-[100/171] object-cover transition-transform duration-500 ${
@@ -729,7 +729,7 @@ function CardDetailContent({
                 className="group text-left transition-transform active:scale-[0.98] touch-manipulation"
               >
                 <div className="overflow-hidden rounded-[4px] bg-[#0e0d0b]">
-                  <img
+                  <img width={900} height={1539}
                     src={getTarotArtworkPath(rel.id)}
                     alt={rel.name}
                     loading="lazy"
@@ -1336,7 +1336,7 @@ export function AtlasView() {
                           : ""
                       }`}
                     >
-                      <img
+                      <img width={900} height={1539}
                         src={getTarotArtworkPath(c.id)}
                         alt={`${c.name} ${c.nameEn}`}
                         loading="lazy"
@@ -1397,7 +1397,7 @@ export function AtlasView() {
                         : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
                     }`}
                   >
-                    <img
+                    <img width={900} height={1539}
                       src={getTarotArtworkPath(c.id)}
                       alt={c.name}
                       loading="lazy"
@@ -1614,7 +1614,7 @@ export function AtlasView() {
             >
               <X className="w-5 h-5" />
             </button>
-            <img
+            <img width={900} height={1539}
               src={getTarotArtworkPath(activeCard.id)}
               alt={activeCard.name}
               onClick={(e) => e.stopPropagation()}

@@ -32,7 +32,7 @@ These files exceed the context-hygiene floor. Do not dump them raw.
 | File | Lines |
 | :--- | ---: |
 | `scripts/tests/01-classic-engines.mjs` | 4031 |
-| `src/app/globals.css` | 3961 |
+| `src/app/globals.css` | 4001 |
 | `src/components/home/CompanionDockCard.tsx` | 1954 |
 | `src/components/onboarding/RitualOnboardingClient.tsx` | 1549 |
 | `src/components/panels/BaziPanel.tsx` | 1645 |

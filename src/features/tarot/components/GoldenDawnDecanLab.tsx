@@ -354,7 +354,7 @@ export function GoldenDawnDecanLab() {
                 title={`前往牌典查看 ${decanCard.name}`}
                 className="shrink-0 touch-manipulation group"
               >
-                <img
+                <img width={900} height={1539}
                   src={getTarotArtworkPath(decanCard.id)}
                   alt={decanCard.name}
                   className="w-24 sm:w-28 aspect-[100/171] rounded-[3px] object-cover bg-[#0e0d0b] transition-transform group-hover:scale-[1.03]"
@@ -399,7 +399,7 @@ export function GoldenDawnDecanLab() {
                     onClick={() => openAtlasCard(link.card.id)}
                     className="flex items-center gap-2.5 rounded-[3px] bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--accent-starlight)] p-2 text-left transition-colors touch-manipulation"
                   >
-                    <img
+                    <img width={900} height={1539}
                       src={getTarotArtworkPath(link.card.id)}
                       alt={link.card.name}
                       className="w-9 aspect-[100/171] rounded object-cover bg-[#0e0d0b] shrink-0"
@@ -520,7 +520,7 @@ export function GoldenDawnDecanLab() {
                     onClick={() => openAtlasCard(slot.card.id)}
                     className="shrink-0 touch-manipulation"
                   >
-                    <img
+                    <img width={900} height={1539}
                       src={getTarotArtworkPath(slot.card.id)}
                       alt={slot.card.name}
                       className={`w-16 aspect-[100/171] rounded-[4px] object-cover bg-[#0e0d0b] transition-transform ${

@@ -10,6 +10,8 @@ const FOOTER_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: "/pricing", label: "方案定價" },
   { href: "/privacy", label: "隱私權政策" },
   { href: "/terms", label: "服務條款" },
+  { href: "/night", label: "夜間營業" },
+  { href: "/dream", label: "夢境海關" },
   { href: "/support", label: "支援與資料刪除" },
 ];
 
@@ -41,7 +43,10 @@ export function PublicSiteFooter({
               {item.label}
             </Link>
           ))}
-        </nav>
+            <a href="mailto:info@genshu.app" className="inline-flex min-h-[40px] items-center font-medium text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">
+              客服聯絡：info@genshu.app
+            </a>
+          </nav>
       </div>
     </footer>
   );

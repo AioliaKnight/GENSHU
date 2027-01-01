@@ -341,7 +341,7 @@ export const CORE_PUBLIC_ROUTES = [
     name: "夢境海關・第十三號枕頭入境處",
     title: "夢境海關・第十三號枕頭入境處",
     description:
-      "睡前申報你的白天違禁品，走進雲端夢境海關：失物招領處（八字）、記憶 X 光機（占星×塔羅）、平行宇宙轉機櫃檯（易經×盧恩）。五幕奇幻對話後蓋章領取八章潛意識通關報告，限時免費，生辰只在你的裝置上計算。",
+      "睡前申報你的白天違禁品，走進雲端夢境海關：失物招領處（八字）、記憶 X 光機（占星×塔羅）、平行宇宙轉機櫃檯（易經×盧恩）。五幕奇幻對話後蓋章領取八章潛意識通關報告，目前免費完整開放，生辰只在你的裝置上計算。",
     priority: 0.88,
     changeFrequency: "weekly" as const,
   },
@@ -1158,8 +1158,9 @@ export function buildNightMetadata(): Metadata {
       siteName: SITE_BRAND,
       title: `${route.name}｜${SITE_BRAND}`,
       description: route.description,
+      images: [{ url: "/night/cover-m.webp", alt: "夜間營業・雨夜三扇門" }],
     },
-    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description },
+    twitter: { card: "summary_large_image", title: `${route.name}｜${SITE_BRAND}`, description: route.description, images: ["/night/cover-m.webp"] },
   };
 }
 
@@ -1169,7 +1170,7 @@ export function buildNightJsonLd() {
     ["《夜間營業》怎麼玩？", "一晚選一件煩惱、只走一扇門（深夜食堂八字、夜行列車紫微、屋頂溫室占星），五幕對話後登記生辰，判語由真盤面計算，免費完整交付。"],
     ["判語是 AI 編的嗎？", "不是。盤由 GENSHU 確定性引擎在你的裝置上計算，判語只整理真盤面欄位與你今晚的選擇，並標明流派來源。"],
     ["生辰資料去哪了？", "只在這台裝置上計算，不送出、不儲存、不給第三方，不用註冊。"],
-    ["完整八章報告怎麼買？", "今晚完整八章報告原價 NT$399，目前限時免費解鎖；生辰只留在你的裝置上計算，不收款、不訂閱。"],
+    ["完整八章報告怎麼買？", "今晚完整八章報告目前免費完整開放；生辰只留在你的裝置上計算，不收款、不訂閱。未來若收費，會在購買前清楚揭露。"],
   ] as const;
   return {
     "@context": "https://schema.org",
@@ -1229,11 +1230,13 @@ export function buildDreamMetadata(): Metadata {
       siteName: SITE_BRAND,
       title: `${route.name}｜${SITE_BRAND}`,
       description: route.description,
+      images: [{ url: "/dream/cover-m.webp", alt: "夢境海關・雲端入境大廳" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${route.name}｜${SITE_BRAND}`,
       description: route.description,
+      images: ["/dream/cover-m.webp"],
     },
   };
 }
@@ -1255,7 +1258,7 @@ export function buildDreamJsonLd() {
     ],
     [
       "八章通關報告怎麼收費？",
-      "目前限時免費開放啟封，不收款、不訂閱，完成後還能下載登機證／X 光清單／平行宇宙三款 PNG 分享圖卡。",
+      "目前免費完整開放啟封，不收款、不訂閱，完成後還能下載登機證／X 光清單／平行宇宙三款 PNG 分享圖卡。",
     ],
   ] as const;
   return {

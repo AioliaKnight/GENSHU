@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* Tailwind v4 token 接線（別名層）：只新增 utility 名稱指向既有品牌 token，
+   不覆寫 Tailwind 預設字級/字體（text-xs 等既有用法不變），色票維持宣紙陰陽。 */
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-card: var(--bg-card);
+  --color-card-elevated: var(--bg-card-elevated);
+  --color-reading-well: var(--bg-reading-well);
+  --color-ink: var(--text-main);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-brand: var(--accent-brand);
+  --color-brand-bg: var(--accent-brand-bg);
+  --color-gold: var(--accent-gold);
+  --color-cinnabar: var(--accent-cinnabar);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --text-caption: var(--type-caption);
+  --text-meta: var(--type-meta);
+  --text-body: var(--type-body);
+  --text-lead: var(--type-lead);
+  --font-sans-tc: var(--font-sans-tc);
+  --font-serif-tc: var(--font-serif);
+  --radius-card: 20px;
+  --radius-hero: 24px;
+  --radius-chip: 8px;
+  --ease-genshu: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Authentic Historical Runic Epigraphy Webfont (Erilaz, SIL OFL 1.1 — ristir/erilaz-runic-font)
    Scoped strictly to Unicode Runic Block U+16A0-16FF so it zero-impacts non-Runic pages */
 @font-face {
@@ -66,6 +94,21 @@
   /* Single Dominant Brand Signature: Soft Song Ru-Ware Celadon (天青軟玉) */
   --accent-brand: #3c6e67;
   --accent-brand-bg: rgba(60, 110, 103, 0.092);
+  /* 語意別名（指向既有品牌色，不引入新色相；資訊依 BRAND_CIS 為中性墨） */
+  --destructive: var(--wuxing-fire);
+  --success: var(--accent-brand);
+  --warning: var(--wuxing-earth);
+  --info: var(--text-secondary);
+  --ring: var(--accent-brand);
+  --input: var(--border-strong);
+  --popover: var(--bg-card);
+  --popover-foreground: var(--text-main);
+  --card-foreground: var(--text-main);
+  --muted-foreground: var(--text-muted);
+  --z-nav: 40;
+  --z-sheet: 90;
+  --z-dialog: 96;
+  --z-splash: 115;
 
   /* Song Dynasty Five-Kiln Distinct & Soft Five-Element Glazes (五方正色・宋瓷五行 — Yang)
      Every element is separated cleanly in both hue & temperature:
@@ -1295,6 +1338,7 @@ a.tag-slip:hover {
   border: 1px solid var(--border-strong);
   box-shadow: none;
   transition: border-color 150ms var(--ease-out-ui), background-color 150ms var(--ease-out-ui), color 150ms var(--ease-out-ui), transform 140ms var(--ease-out-ui);
+  min-height: 40px;
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-secondary:hover:not(:disabled) {
@@ -2393,11 +2437,7 @@ a,
 /* Global Non-Selectable / Anti-Copy Protection & Mobile Native Browsing Ergonomics */
 html,
 body {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+  /* 判語/報告/典籍可選取複製；互動面由下方 nav/button 規則與 select-none 兜底 */
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-x: none;
 }
