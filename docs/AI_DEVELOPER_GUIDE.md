@@ -3,7 +3,7 @@
 > **Purpose**: Developer playbooks and 20-page ownership for AI coding agents and human contributors. System architecture and the Layer DAG live in [`ARCHITECTURE.md`](../ARCHITECTURE.md). Task-to-file routing lives in [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md). Live counts live in [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) and [`docs/CODEBASE_MAP.generated.md`](./CODEBASE_MAP.generated.md).
 > **Companion Specs**: [`docs/README.md`](./README.md) ｜ [`AGENTS.md`](../AGENTS.md) ｜ [`docs/BRAND_VOICE_AND_TONE.md`](./BRAND_VOICE_AND_TONE.md) ｜ [`docs/ALGORITHM_SPEC_ATLAS.md`](./ALGORITHM_SPEC_ATLAS.md) ｜ [`skills/metaphysics-algorithms/SKILL.md`](../skills/metaphysics-algorithms/SKILL.md).
 <!-- AUTO-SYNC:DEV-BASELINE:START -->
-> **Live Baseline (v12.424 · `package.json 12.424.0` · SW `v88`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (249 public sitemap URLs), `/pricing`, `/research`, `/home-direction`, `/trust`, `/wiki`, `/onboarding`, `/story`, `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **21 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **106 Deterministic Engine Modules & 137 Modular Panel Components** ｜ **120 Audited Knowledge DBs (`kbManifest.generated.ts`: `4329 KB / 66,723 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 5 Modular Test Suites (37 tests) + story helper + Playwright Smoke Suite (`npm run test:e2e`)**.
+> **Live Baseline (v12.425 · `package.json 12.425.0` · SW `v89`)**: **3-Tier Top-Level Architecture (`/` Product Intro × `/home` APP Home × `/brand` Brand Story) + 6 Layers × 20 Canonical Studio Pages + `/tarot-app` + 78 static `/tarot-app/cards/[cardId]` pages (249 public sitemap URLs), `/pricing`, `/research`, `/home-direction`, `/trust`, `/wiki`, `/onboarding`, `/story`, `/login`, `/auth/callback`, `/privacy`, `/terms`, `/support`** ｜ **21 Serverless API Routes + `src/proxy.ts` (Supabase SSR Session Refresh)** ｜ **106 Deterministic Engine Modules & 137 Modular Panel Components** ｜ **120 Audited Knowledge DBs (`kbManifest.generated.ts`: `4329 KB / 66,723 lines`)** ｜ **GENSHU \| TAROT Standalone (`src/features/tarot/`, 78 Borderless Cards, 4 AI Audio Tracks, 132q Quiz + 36 Decans)** ｜ **15 Agent Skills & 5 Modular Test Suites (37 tests) + story helper + Playwright Smoke Suite (`npm run test:e2e`)**.
 <!-- AUTO-SYNC:DEV-BASELINE:END -->
 > **Single Source of Truth for Dynamic Counts**: Check [`src/lib/data/kbManifest.generated.ts`](../src/lib/data/kbManifest.generated.ts) and L0 snapshots. Do not copy stale counts from prose.
 
@@ -187,3 +187,11 @@ Public routes listed in L0 must stay pre-rendered. Detailed budgets:
 3. **Guard**: `npm run sync:audit` fails on SSOT drift, 78/78 practice DB gaps, 36/36 decan gaps, Zero-Emoji, or broken Markdown links.
 
 Task routing for SEO work: [`docs/AGENT_ROUTING.md`](./AGENT_ROUTING.md) row 7.
+
+## 10. Documentation Playbook（文件優化與防漂移）
+
+1. **先查 SSOT 再寫**：數字、版號、路由、測試項數只認 L0 快照與 `AUTO-SYNC` 區塊；散文引用數字時同時寫明「以 L0 為準」，或改成連結不重述。
+2. **同 PR 同步**：行為、路由、儲存鍵、定價、文案政策的變更，所屬文件在同一個 PR 更新（對照表見 `AGENTS.md` Documentation change protocol），不留「之後補文件」。
+3. **取代要明說**：舊段落被新決策取代時加 `> 已被 §X 取代（日期）` 標記；歷史細節進 archive，不與現行規格並排造成雙版本真相。
+4. **證據標籤**：商業與規劃文件區分 `實測`（附日期）／`假設`（待驗證）／`規劃`（未建置）；收款、定價、財測不得寫成已上線事實。
+5. **驗證誠實**：文件批跑 `npm run verify:fast`（只動快照跑 `docs:check`）；未實跑的閘門在 PR 內文明說，不宣稱綠燈。

@@ -1,15 +1,16 @@
 # GENSHU · 玄樞｜全平台架構演進、帳號登入、金流訂閱與台灣營運規劃書
 
-> **金流實作狀態（2026-12-28 對齊）**：藍新 NewebPay EPG 快速付款 checkout、AES/SHA256 webhook 與 return handler 已實作進 main（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`）；個人會員與商店「GENSHU　玄樞」已建立、收款帳戶已設定，2026-12-28 身份影像驗證曾失敗（姓名與證件相符確認）、同日 17:33 會員資料異動審核通過並生效；商店審核與正式收款尚無證據，不可宣稱已可收款；履約冪等與退款規則上線前須再驗。先只賣單次深度報告、免費排盤保留、不做自動續訂。**Paddle／Polar 不推**：兩者對命理／占卜類別有限制或禁止（2026-12-27 研究結論），不可包裝規避；Stripe 不支援台灣商家直接開戶。海外收款待有合規主體再議，下文 Paddle 字樣一律以本段為準。
+> **金流實作狀態（2027-01-01 對齊）**：藍新 NewebPay EPG 快速付款 checkout、AES/SHA256 webhook 與 return handler 已實作進 main（`src/lib/newebpay.ts`、`/api/webhooks/newebpay`、`/api/webhooks/newebpay/return`）；個人會員與商店「GENSHU　玄樞」已建立、收款帳戶已設定，身份影像驗證已於 2026-12-31 14:34 成功；商店審核待補件，唯一審核說明為「網站上客服聯絡資訊非藍新商店客服聯絡資訊」，須先把客服聯絡資訊對齊網站頁尾、再至會員中心送出補件。正式收款尚無證據通過，不可宣稱已可收款；履約冪等與退款規則上線前須再驗。先只賣單次深度報告、免費排盤保留、不做自動續訂。**Paddle／Polar 不推**：兩者對命理／占卜類別有限制或禁止（2026-12-27 研究結論），不可包裝規避；Stripe 不支援台灣商家直接開戶。海外收款待有合規主體再議，下文 Paddle 字樣一律以本段為準。
 
+> **證據標籤**：`實測`／`假設`／`規劃` 分列；Phase 內容未標實測者皆為規劃，不代表已上線。
 > **文件狀態**：規劃基準版（已同步至專案正式上線網域 `https://www.genshu.app/` 基準）  
 > **適用範圍**：Web（Next.js App Router PWA）＋ 未來雙系統 App（iOS / Android）之帳號體系、跨平台訂閱制、金流架構、前端演進與台灣營運主體決策參考。  
 > **文件導覽**：[全倉文件總索引 (`docs/README.md`)](./README.md) ｜ [品牌口吻與調性準則 (`BRAND_VOICE_AND_TONE.md`)](./BRAND_VOICE_AND_TONE.md) ｜ [AI 開發者圖譜 (`AI_DEVELOPER_GUIDE.md`)](./AI_DEVELOPER_GUIDE.md) ｜ [商業藍圖 (`BUSINESS_BLUEPRINT.md`)](./BUSINESS_BLUEPRINT.md)
 
 <!-- AUTO-SYNC:ROADMAP-BASELINE:START -->
-## 1. 現行系統基準（v12.424）與待解瓶頸
+## 1. 現行系統基準（v12.425）與待解瓶頸
 
-截至 `v12.424`（`package.json 12.424.0` · SW `v88` · 106 座引擎 · 120 座詞庫 `4329 KB / 66,723 行` · 249 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
+截至 `v12.425`（`package.json 12.425.0` · SW `v89` · 106 座引擎 · 120 座詞庫 `4329 KB / 66,723 行` · 249 個公開路由 · 21 支 API），專案已完成以下關鍵地基：
 <!-- AUTO-SYNC:ROADMAP-BASELINE:END -->
 
 - **零外部 AI 依賴的確定性架構**：全站已完全移除天機顧問（`/api/consult`、`MasterConsultantModal`）與外部 LLM（`OPENAI_*`）串接；核心排盤與塔羅占卜 100% 離線確定性運算，站內推演不呼叫外部 LLM、邊際 token 成本近零（固定成本見 §6.4）。
@@ -32,7 +33,7 @@
 
 ### Phase 1｜收費閉環（唯一 P0）＋免費排盤 SEO/GEO 累積＋單一雲端帳號
 
-> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋台灣金流 webhook 驗簽（藍新 NewebPay）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準（現行 247 路由），20 個模組持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費專注提供解讀深度與事件報告。
+> **優先序（2026-12-22 決策）**：Phase 1 唯一 P0 是**收費閉環**——後端權益帳本（`user_entitlements` 為唯一真相來源）＋台灣金流 webhook 驗簽（藍新 NewebPay）＋冪等入帳。免費排盤核心功能**不收窄**，定位為 SEO/GEO 流量累積引擎：公開路由數以 L0 [`docs/PROJECT_STATE.generated.md`](./PROJECT_STATE.generated.md) 為準（現行 249 路由），20 個模組持續收割自然搜尋，`/llms.txt` 與結構化資料搶佔 AI 回答引用。付費專注提供解讀深度與事件報告。
 
 **免費排盤 SEO/GEO 累積計畫（Phase 1 並行）**：
 - wiki 條目獨立網址（83 格局、14 主星、12 宮位等卡片由分頁改為可索引、可分享的條目頁，附出處版本與更新日期）。

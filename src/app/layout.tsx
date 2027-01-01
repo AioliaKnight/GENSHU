@@ -162,7 +162,7 @@ const JSON_LD = {
         {
           "@type": "ContactPoint",
           contactType: "customer support",
-          email: "support@genshu.app",
+          email: "info@genshu.app",
           availableLanguage: ["zh-Hant", "en"],
         },
       ],

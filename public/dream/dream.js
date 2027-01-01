@@ -821,6 +821,7 @@
         bonus.hidden = false;
         bonus.innerHTML = "<b>隱藏頭等艙徽章 · 已解鎖！</b><br>你已經集滿鯨魚阿刻、紙鶴小摺與貓頭鷹莫比的三枚章！下次來雲端海關，自動享有全航廈 VIP 夢境禮遇。";
       } else { bonus.hidden = true; }
+      var pCard = $("passportCard"); if (pCard) pCard.scrollTop = 0;
       $("passportModal").classList.add("show");
     }
 

@@ -43,12 +43,12 @@ GENSHU 希望被 AI 搜尋／問答引擎找到並引用（GEO），但不同意
 
 ## 3. Search Console／Bing 提交清單
 
-狀態（2026-12-29 對齊）：Google Search Console 已有資源並於 2026-12-28 發出 robots.txt 封鎖通知（受影響頁清單待查）；sitemap 現行 **247 URL**（以 L0 快照為準，下方 244 為 2026-12-23 歷史數字）。Bing 提交未確認。
+狀態（2026-12-29 對齊）：Google Search Console 已有資源並於 2026-12-28 發出 robots.txt 封鎖通知（受影響頁清單待查）；sitemap 現行 **249 URL**（以 L0 快照為準，下方 244 為 2026-12-23 歷史數字）。Bing 提交未確認。
 
 ### 提交資訊
 
 - 網站：`https://www.genshu.app/`
-- Sitemap URL：`https://www.genshu.app/sitemap.xml`（現行 247 URL，以 L0 為準）
+- Sitemap URL：`https://www.genshu.app/sitemap.xml`（現行 249 URL，以 L0 為準）
 - robots.txt：`https://www.genshu.app/robots.txt`（已宣告 sitemap）
 
 ### Google Search Console（待 Lee）
@@ -57,7 +57,7 @@ GENSHU 希望被 AI 搜尋／問答引擎找到並引用（GEO），但不同意
 2. 驗證方式（擇一，需 Lee 動手，鬥鬥無 DNS／帳號權限證據）：
    - DNS TXT 驗證（網域資源必用）：在域名註冊商／DNS 服務商新增 Google 提供的 TXT 紀錄。
    - 或「網址前置字元」資源 `https://www.genshu.app/`，用 HTML 檔案／meta 標籤驗證（此法需改程式部署，選定後交鬥鬥實作）。
-3. 驗證完成後：左側「Sitemap」→ 輸入 `sitemap.xml` → 提交，確認狀態「成功」且讀到約 247 個 URL（以 L0 為準）。
+3. 驗證完成後：左側「Sitemap」→ 輸入 `sitemap.xml` → 提交，確認狀態「成功」且讀到約 249 個 URL（以 L0 為準）。
 4. 「網址檢查」抽查 `/`、`/bazi`、`/wiki` 與一篇 wiki 文章，確認可索引；`/home` 應顯示 noindex（預期行為）。
 5. 之後每月看一次「成效」與「索引建立 > 網頁」，留意「已檢索但未建立索引」是否異常增加。
 
@@ -71,3 +71,10 @@ GENSHU 希望被 AI 搜尋／問答引擎找到並引用（GEO），但不同意
 ### 完成後回報格式
 
 Lee 完成後告訴鬥鬥：GSC 驗證方式與日期、sitemap 提交狀態與讀到的 URL 數、Bing 是否匯入。鬥鬥再把狀態寫回本文件，取代「未提交」。
+
+## 4. 發布新鮮度檢核（每次大改版）
+
+1. 新增或大改公開路由（新子站、首頁、情境頁）時，同批更新 `src/lib/seoRoutes.ts` 的 `SITE_RELEASE_LASTMOD`，不讓 sitemap 新鮮度落後內容。
+2. 新路由須有專屬 `title`／`description`／OG，不沿用全站通用文案；上線後實抓頁面確認 meta 已生效。
+3. `noindex` 頁（如 `/home`、`/login`）不進 sitemap；公開導流頁與站內曝光狀態須與產品公開決策一致，避免文件寫藏著、站內卻已露出。
+4. 提交狀態（GSC／Bing）有變動就回寫 §3，不保留過期的「未提交」敘述。

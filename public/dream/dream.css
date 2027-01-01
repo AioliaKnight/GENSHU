@@ -385,10 +385,10 @@
 .dreamSpace #ritualGo {display:none;width:100%}
 .dreamSpace #ritualGo.show {display:flex}
 
-.dreamSpace .nightModal {position:fixed;inset:0;height:var(--vvh);z-index:75;display:none;align-items:center;justify-content:center;padding:14px;overscroll-behavior:none}
+.dreamSpace .nightModal {position:fixed;inset:0;height:100svh;z-index:75;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 14px);overscroll-behavior:none}
 .dreamSpace .nightModal.show {display:flex}
 .dreamSpace .nightModalDim {position:absolute;inset:0;background:rgba(5,12,20,.82);backdrop-filter:blur(6px)}
-.dreamSpace .nightModalCard {position:relative;z-index:1;width:min(94vw,640px);max-height:calc(var(--vvh) * .92);overflow-y:auto;background:linear-gradient(180deg,#162a3d,#0c1824);border:1px solid rgba(233,185,110,.55);border-radius:20px;padding:18px 18px calc(var(--safe-b) + 16px);box-shadow:0 30px 80px rgba(0,0,0,.78)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.dreamSpace .nightModalCard {position:relative;z-index:1;width:min(100%,640px);max-height:calc(100svh - var(--safe-t) - var(--safe-b) - 28px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;animation:modalIn .35s cubic-bezier(.22,.9,.3,1) both;background:linear-gradient(180deg,#162a3d,#0c1824);border:1px solid rgba(233,185,110,.55);border-radius:20px;padding:18px 18px calc(var(--safe-b) + 16px);box-shadow:0 30px 80px rgba(0,0,0,.78)}
 .dreamSpace .nmHead {display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
 .dreamSpace .nmKicker {margin:0 0 3px;font-size:11.5px;letter-spacing:.22em;color:var(--sage)}
 .dreamSpace .nmHead h2 {margin:0;font-family:var(--font-serif,"Noto Serif TC",serif);font-size:21px;color:#f7f2e8}
@@ -442,7 +442,7 @@
   .dreamSpace .receipt {padding:20px 14px 20px}
 }
 @media(max-width:440px){.dreamSpace .coverInfoGrid {grid-template-columns:1fr;gap:8px}}
-@media(prefers-reduced-motion:reduce){.dreamSpace *,.dreamSpace *::before,.dreamSpace *::after {animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.dreamSpace .nightModalCard{animation:none!important}.dreamSpace *,.dreamSpace *::before,.dreamSpace *::after {animation:none!important;transition:none!important}}
 @media print {
   body {background:#fff!important;color:#1c1917!important}
   .dreamSpace #stage {height:auto!important;overflow:visible!important;background:#fff!important}

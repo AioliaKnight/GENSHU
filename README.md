@@ -4,12 +4,14 @@
 *The Human Operating Manual — East-West Scientific & Classical Synthesis*  
 **正式官網**：[https://www.genshu.app/](https://www.genshu.app/)  
 <!-- AUTO-SYNC:README-BASELINE:START -->
-**目前版本**：`v12.424`（`package.json 12.424.0` · SW `v88` · **106** 座確定性引擎 · **120** 座已稽核原典與敘事詞庫 `4329 KB / 66,723 行` · 主站 sitemap **249** 個公開 SEO/GEO 路由（story 子站另計） · **21** 支 API · **132** 題塔羅測驗）
+**目前版本**：`v12.425`（`package.json 12.425.0` · SW `v89` · **106** 座確定性引擎 · **120** 座已稽核原典與敘事詞庫 `4329 KB / 66,723 行` · 主站 sitemap **249** 個公開 SEO/GEO 路由（story 子站另計） · **21** 支 API · **132** 題塔羅測驗）
 <!-- AUTO-SYNC:README-BASELINE:END -->
 
 > **品牌核心宗旨**：**「一陽一陰謂之道，去繁存真謂之樞。」** **`GEN`** 代表出生原點與命理新世代（Generation），**`SHU`** 音同「書」（東西方活體百科）而字落「樞」（統籌串聯的核心中樞）。**GENSHU · 玄樞**以零誤差真太陽時與天文星曆實算立骨，整合 **逾百座東西方古典原典**（即時規模見 `kbManifest.generated.ts` 與頂部快照），讓東方五脈與西方五脈展開**跨文明交互驗證**；並透過**活盤實驗室長期回饋**與 **MCP AI 就緒事實層**，串連命理新世代，持續研發屬於 **AI 世代的新一代現代命理學**。
 
 > **文件與規範中心**：[全倉文件總索引 (`docs/README.md`)](./docs/README.md) ｜ [AI 代理契約 (`AGENTS.md`)](./AGENTS.md) ｜ [AI 開發者全庫導覽 (`docs/AI_DEVELOPER_GUIDE.md`)](./docs/AI_DEVELOPER_GUIDE.md) ｜ [系統架構白皮書 (`ARCHITECTURE.md`)](./ARCHITECTURE.md) ｜ [品牌識別指南 (`BRAND_CIS.md`)](./BRAND_CIS.md) ｜ [商業藍圖 (`docs/BUSINESS_BLUEPRINT.md`)](./docs/BUSINESS_BLUEPRINT.md) ｜ [12 頁募資簡報講稿 (`docs/PITCH_DECK_SCRIPT.md`)](./docs/PITCH_DECK_SCRIPT.md) ｜ [全平台演進規劃 (`docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md`)](./docs/PLATFORM_SCALE_AND_MONETIZATION_ROADMAP.md) ｜ [協作規範 (`CONTRIBUTING.md`)](./CONTRIBUTING.md) ｜ [更新日誌 (`CHANGELOG.md`)](./CHANGELOG.md)
+>
+> **閱讀路徑**：工程與 AI 代理先讀 `docs/PROJECT_STATE.generated.md`（L0 即時快照）→ `AGENTS.md`（契約）→ 依 `docs/AGENT_ROUTING.md` 只載入任務對應規格；商業與募資讀 `docs/BUSINESS_BLUEPRINT.md` 與 `docs/PITCH_DECK_SCRIPT.md`，其中財測為假設待驗證、收款狀態以藍圖檔頭為準。即時數字只認 L0 快照，本頁散文不另行維護一份。
 
 ---
 
@@ -33,7 +35,7 @@
 | **04 · 西方五脈** | 西洋星曆、原型與神秘學 | VSOP87 天文星盤×七政四餘×ACG×希臘黃道解放運×印度九宿擇時（`/natal`）、人類圖×基因天命×七大迴路與時間敏感度核對（`/humandesign`）、78 張實圖偉特塔羅（`/tarot` ＋ 獨立五分頁子品牌 App `/tarot-app` 與 78 張靜態牌典頁 `/tarot-app/cards/[cardId]`，含 132 題 11 模式學院、黃金黎明 36 旬度、3D SRS 翻卡、圖像化逆位九式與 4 軌 AI 無縫療癒配樂）、3D/2D 卡巴拉生命之樹×拉馬克換字數秘×陰影殼覺察×72 聖名（`/kabbalah`）、古弗薩克盧恩×畢達哥拉斯靈數（`/runes`，含 3×3 十字／奧丁九界／圓形擲石布／古諾斯發音） |
 | **05 · 典籍檢索** | 百科教育與工具總覽 | 全站逾百座古籍原典與 510 條術語／神煞百科速查（⌘K）、統一頂部導覽 `SiteMasthead`、活盤 52 題沉浸式儀式與白話張力詞庫、母子站 SSOT SEO×GEO（`src/lib/seoRoutes.ts` 統一同步所有公開主子站、78 張塔羅牌典頁與 `/wiki/[slug]` 百科文章至 `sitemap.xml`、`/llms.txt`、`/llms-full.txt`）、奇門・六壬・玄空羅盤（`/tools`） |
 | **06 · 命理小工具** | 高流量造物工坊與電商入口 | 開運水晶手串工坊（`/crystal`）、東西合璧符印鎖屏與微刺青工坊（`/bindrune`）、萬字級康熙五格、反通膨新生兒與公司品牌命名工坊（`/naming`）、家居方位命卦八宅（`/home-direction`，免費四好方位白話標籤、完整宅盤報告規劃中） |
-| **07 · 獨立子站** | 獨立入口、不進二十個工具導覽 | 《夜間營業》情境互動（`/night`，八字／紫微／占星三門 × 五幕連動 × 完整八章報告 × 分享圖卡與雨夜護照）、小說《玄樞 起源》（`story.genshu.app`，書架與閱讀器） |
+| **07 · 獨立子站** | 獨立入口、不進二十個工具導覽 | 《夜間營業》情境互動（`/night`，八字／紫微／占星三門 × 五幕連動 × 完整八章報告 × 分享圖卡與雨夜護照）、《夢境海關》情境互動（`/dream`，三路線接八字／占星×塔羅／易經×盧恩 × 夢境護照；與 `/night` 共用深夜戀愛養成 `public/shared/romance.js`）、小說《玄樞 起源》（`story.genshu.app`，書架與閱讀器） |
 
 ---
 

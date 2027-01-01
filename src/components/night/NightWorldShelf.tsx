@@ -106,9 +106,6 @@ export function NightWorldShelf() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 pl-2">
                   <span>今晚營業中 · 目前免費</span>
-                  <s className="tabular-nums text-[11.5px] text-[var(--text-muted)]" aria-label="原價399元">
-                    NT$399
-                  </s>
                 </span>
               </span>
             </div>

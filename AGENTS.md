@@ -43,7 +43,7 @@ This file is the vendor-neutral canonical agent contract for Muse, Gemini, Curso
 
 `npm run map:sync` regenerates [`docs/CODEBASE_MAP.generated.md`](./docs/CODEBASE_MAP.generated.md); `npm run map:check` fails on drift.
 
-`npm run build` is the Next.js production compile. `npm run test:e2e` is Playwright Desktop·Yang + Mobile·Yang (40 routes each) + Desktop·Yin sample (16 routes) + 5 interactive flows (101 checks total).
+`npm run build` is the Next.js production compile. `npm run test:e2e` is Playwright Desktop·Yang + Mobile·Yang (41 routes each) + Desktop·Yin sample (16 routes) + 5 interactive flows (103 checks total).
 
 Offline KB manifest: never hand-edit `src/lib/data/kbManifest.generated.ts`. Run `node scripts/sync-knowledge-db.mjs --manifest-only` (full `npm run kb:sync` needs `GITHUB_TOKEN` or `gh auth`).
 
@@ -62,6 +62,14 @@ System architecture and Layer DAG: [`ARCHITECTURE.md`](./ARCHITECTURE.md). Playb
 - Mascot lock: `xuanhu` for I-Ching/Tarot, `shuhe` for Onboarding. Unified `SiteMasthead.tsx`.
 - Surface `plainLanguageDigest` / `plainReason` ahead of raw jargon.
 - Do not fork repositories when extracting `GENSHU · TAROT` / `BAZI` / `ZIWEI`; keep `src/lib/{data,utils,engines,types}` portable to `packages/core`.
+
+## Documentation change protocol
+
+- One fact, one home: live counts, versions, routes, and test totals belong only to L0 snapshots and `AUTO-SYNC` blocks. Prose elsewhere must link to the SSOT instead of restating a number that will drift.
+- Every behaviour, route, storage-key, pricing, or policy change updates its owning document in the same PR: routes/persistence → `docs/FRONTEND_ROUTES_AND_PERSISTENCE.md`; copy policy → `docs/CONTENT_AND_COPY_ARCHITECTURE.md` + `docs/BRAND_VOICE_AND_TONE.md`; deliberate trade-offs → `docs/DEVIATIONS.md`; user-visible release → `CHANGELOG.md`.
+- Mark superseded material explicitly (`> 已被 §X 取代（日期）`) instead of leaving old and new statements side by side. Delete only when the archive already preserves the history.
+- Label evidence in business documents: `實測` (measured, with date), `假設` (assumption to validate), `規劃` (not yet built). Never present a plan, price, or forecast as live state.
+- Before claiming a docs batch done, run the gate for the change type above and report which checks actually ran; unrun checks are stated as unrun, not implied green.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -1600,7 +1600,7 @@ $("paywall").classList.remove("show");state.paying=false;
 $("ritualImg").src=imgVariant(w.img);$("ritualImg").alt=w.alt;
 $("ritualTitle").textContent=w.host+"的今晚八章報告，為你留好了";
 $("ritualText").innerHTML="掌櫃深讀、三脈交叉印證、專題雙面鏡、十二月真實流年曲線、心理畫像與七日實驗——<br>"+
-"一煩惱一報告，都寫在這一頁裡。"+(state.live?"<br>活盤也啟動了，明早開始陪你走。":"")+"目前目前免費解鎖，輕按印章，親手翻開。";
+"一煩惱一報告，都寫在這一頁裡。"+(state.live?"<br>活盤也啟動了，明早開始陪你走。":"")+"目前免費解鎖，輕按印章，親手翻開。";
 var seal=$("sealBtn");seal.className="";seal.textContent=w.stamp;seal.style.display="";
 $("ritualHint").textContent="輕按印章，把這一頁翻開";
 $("ritualGo").className="bigBtn ticketBtn";$("ritualGo").innerHTML=FREE_OPEN_HTML;
@@ -1636,6 +1636,7 @@ function selectMonth(idx){
 /* ---------- 9b. 雨夜護照與 3 款 Canvas 分享圖卡 ---------- */
 function openPassportModal(){
   var modal=$("passportModal"),grid=$("passportGrid"),bonus=$("passportBonus"),lead=$("passportLead");
+  var card=$("passportCard"); if(card)card.scrollTop=0;
   if(!modal||!grid)return;
   var p=loadPassport(),keys=["diner","train","obs"],litCount=0;
   grid.innerHTML=keys.map(function(k){
