@@ -43,10 +43,10 @@
 
 實作矩陣：
 
-- Desktop·Yang 1440×900：40 條路徑（26 canonical 路由含 `/night`、`/tarot-app`，加 `/home`、`/brand`、`/login`、`/onboarding`、`/privacy`、`/terms`、`/support`、`/wiki`、`/wiki/*`、`/story`、`/story/*`）
-- Mobile·Yang 390×844：同上 40 條路徑
+- Desktop·Yang 1440×900：41 條路徑（27 canonical 路由含 `/night`、`/dream`、`/tarot-app`，加 `/home`、`/brand`、`/login`、`/onboarding`、`/privacy`、`/terms`、`/support`、`/wiki`、`/wiki/*`、`/story`、`/story/*`）
+- Mobile·Yang 390×844：同上 41 條路徑
 - Desktop·Yin 1440×900：抽樣 16 條路徑
-- 核心互動流程：5 條（合計 **101 項**檢查）
+- 核心互動流程：5 條（合計 **103 項**檢查）
 
 檢查 HTTP 200、無 page／console 錯誤、無 hydration 警告、無水平溢位，並含陽陰主題切換。根契約所寫 Desktop／Mobile × Yang／Yin 是產品目標；腳本目前跑上述三組。
 
@@ -56,3 +56,10 @@
 
 - `npm run verify` = 5 項稽核並行（`kb:audit`、`tarot:audit`、`sync:audit`、`design:audit`、`brand:check`）→ `test:engines` → `tsc --noEmit`。
 - `npm run verify:fast` = 同一組 5 項稽核＋`tsc --noEmit`（略過 `test:engines`）。
+
+## 6. 失敗判讀與文件批驗證
+
+- **先分清失敗種類**：稽核漂移（文件與程式不一致）修文件或重跑 sync；引擎黃金案例失敗先查演算法與口徑，不改測試遷就結果；E2E 失敗先看是路由 404、console 錯誤、hydration 警告還是水平溢位，四者修法不同。
+- **數字不一致時以實作為準**：文件寫的測試項數、路由數與腳本實跑不同，先確認腳本矩陣（如 E2E 41＋41＋16＋5＝103），再改文件；不得為了對齊文件刪減檢查。
+- **文件專用批**至少跑 `npm run verify:fast`；只動產生快照時跑 `npm run docs:check`。沒跑的閘門在 PR 內文標「未實跑」，不以「應該會過」代替證據。
+- **真機體感不在自動化範圍**：E2E 通過不等於 iPhone Safari 體感通過；視覺與情境頁改版仍須 390 寬截圖與真機確認，PR 內文明說驗到哪一層。
